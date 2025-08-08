@@ -12,6 +12,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
@@ -259,7 +260,7 @@ public class NotificationService {
             // Calculate price difference percentage
             BigDecimal priceDifference = newPrice.subtract(oldPrice);
             BigDecimal percentageChange = priceDifference.multiply(new BigDecimal(100))
-                .divide(oldPrice, 2, BigDecimal.ROUND_HALF_UP);
+                .divide(oldPrice, 2, RoundingMode.HALF_UP);
             
             // Determine if it's a price increase or decrease
             String changeType = priceDifference.compareTo(BigDecimal.ZERO) >= 0 ? "increase" : "decrease";
