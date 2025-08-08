@@ -1,0 +1,644 @@
+[
+    {
+        "name": "LoggingConfiguration",
+        "package": "com.gradlemedium200.config",
+        "type": "configuration",
+        "description": "Configuration for centralized logging across the application",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "logLevel",
+                "type": "String",
+                "description": "Default log level for the application"
+            },
+            {
+                "name": "logFileLocation",
+                "type": "String",
+                "description": "Location for log files"
+            },
+            {
+                "name": "enableJsonLogging",
+                "type": "boolean",
+                "description": "Flag to enable JSON-formatted logging"
+            }
+        ],
+        "methods": [
+            {
+                "name": "loggerContext",
+                "returnType": "LoggerContext",
+                "parameters": [],
+                "description": "Configures logger context for the application"
+            },
+            {
+                "name": "asyncAppender",
+                "returnType": "AsyncAppender",
+                "parameters": [],
+                "description": "Creates async appender for better performance"
+            },
+            {
+                "name": "fileAppender",
+                "returnType": "FileAppender",
+                "parameters": [],
+                "description": "Creates file appender for log persistence"
+            }
+        ]
+    },
+    {
+        "name": "LoggingAspect",
+        "package": "com.gradlemedium200.aspect",
+        "type": "aspect",
+        "description": "AOP aspect for method-level logging and performance monitoring",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "logger",
+                "type": "Logger",
+                "description": "Logger instance for the aspect"
+            },
+            {
+                "name": "enablePerformanceLogging",
+                "type": "boolean",
+                "description": "Flag to enable performance logging"
+            }
+        ],
+        "methods": [
+            {
+                "name": "logExecutionTime",
+                "returnType": "Object",
+                "parameters": [
+                    {
+                        "name": "joinPoint",
+                        "type": "ProceedingJoinPoint"
+                    }
+                ],
+                "description": "Logs method execution time around joint points"
+            },
+            {
+                "name": "logMethodEntry",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "joinPoint",
+                        "type": "JoinPoint"
+                    }
+                ],
+                "description": "Logs method entry with parameters"
+            },
+            {
+                "name": "logMethodExit",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "joinPoint",
+                        "type": "JoinPoint"
+                    },
+                    {
+                        "name": "result",
+                        "type": "Object"
+                    }
+                ],
+                "description": "Logs method exit with return value"
+            }
+        ]
+    },
+    {
+        "name": "ExceptionHandlingAspect",
+        "package": "com.gradlemedium200.aspect",
+        "type": "aspect",
+        "description": "AOP aspect for centralized exception handling and logging",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "logger",
+                "type": "Logger",
+                "description": "Logger instance for exception logging"
+            },
+            {
+                "name": "notificationService",
+                "type": "NotificationService",
+                "description": "Service for sending error notifications"
+            }
+        ],
+        "methods": [
+            {
+                "name": "handleException",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "joinPoint",
+                        "type": "JoinPoint"
+                    },
+                    {
+                        "name": "exception",
+                        "type": "Exception"
+                    }
+                ],
+                "description": "Handles exceptions thrown by advised methods"
+            },
+            {
+                "name": "logException",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "exception",
+                        "type": "Exception"
+                    },
+                    {
+                        "name": "methodName",
+                        "type": "String"
+                    }
+                ],
+                "description": "Logs exception details with context information"
+            },
+            {
+                "name": "shouldNotifyOnException",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "exception",
+                        "type": "Exception"
+                    }
+                ],
+                "description": "Determines if an exception should trigger notifications"
+            }
+        ]
+    },
+    {
+        "name": "GlobalExceptionHandler",
+        "package": "com.gradlemedium200.exception",
+        "type": "controller",
+        "description": "Global exception handler for consistent error responses",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "logger",
+                "type": "Logger",
+                "description": "Logger for exception handling"
+            },
+            {
+                "name": "includeStackTrace",
+                "type": "boolean",
+                "description": "Flag to include stack traces in responses"
+            }
+        ],
+        "methods": [
+            {
+                "name": "handleApplicationException",
+                "returnType": "ResponseEntity<ErrorResponse>",
+                "parameters": [
+                    {
+                        "name": "ex",
+                        "type": "ApplicationException"
+                    }
+                ],
+                "description": "Handles custom application exceptions"
+            },
+            {
+                "name": "handleValidationException",
+                "returnType": "ResponseEntity<ErrorResponse>",
+                "parameters": [
+                    {
+                        "name": "ex",
+                        "type": "ValidationException"
+                    }
+                ],
+                "description": "Handles validation exceptions"
+            },
+            {
+                "name": "handleServiceUnavailableException",
+                "returnType": "ResponseEntity<ErrorResponse>",
+                "parameters": [
+                    {
+                        "name": "ex",
+                        "type": "ServiceUnavailableException"
+                    }
+                ],
+                "description": "Handles service unavailable exceptions"
+            },
+            {
+                "name": "handleGenericException",
+                "returnType": "ResponseEntity<ErrorResponse>",
+                "parameters": [
+                    {
+                        "name": "ex",
+                        "type": "Exception"
+                    }
+                ],
+                "description": "Handles all other unexpected exceptions"
+            }
+        ]
+    },
+    {
+        "name": "ApplicationException",
+        "package": "com.gradlemedium200.exception",
+        "type": "exception",
+        "description": "Base application exception class for custom exceptions",
+        "dependencies": [],
+        "implements": [],
+        "extends": "java.lang.RuntimeException",
+        "fields": [
+            {
+                "name": "errorCode",
+                "type": "String",
+                "description": "Specific error code for the exception"
+            },
+            {
+                "name": "severity",
+                "type": "String",
+                "description": "Severity level of the exception"
+            },
+            {
+                "name": "timestamp",
+                "type": "LocalDateTime",
+                "description": "Timestamp when the exception occurred"
+            }
+        ],
+        "methods": [
+            {
+                "name": "ApplicationException",
+                "returnType": "",
+                "parameters": [
+                    {
+                        "name": "message",
+                        "type": "String"
+                    }
+                ],
+                "description": "Constructor with message"
+            },
+            {
+                "name": "ApplicationException",
+                "returnType": "",
+                "parameters": [
+                    {
+                        "name": "message",
+                        "type": "String"
+                    },
+                    {
+                        "name": "cause",
+                        "type": "Throwable"
+                    }
+                ],
+                "description": "Constructor with message and cause"
+            },
+            {
+                "name": "ApplicationException",
+                "returnType": "",
+                "parameters": [
+                    {
+                        "name": "message",
+                        "type": "String"
+                    },
+                    {
+                        "name": "errorCode",
+                        "type": "String"
+                    }
+                ],
+                "description": "Constructor with message and error code"
+            }
+        ]
+    },
+    {
+        "name": "ServiceUnavailableException",
+        "package": "com.gradlemedium200.exception",
+        "type": "exception",
+        "description": "Exception thrown when a service is temporarily unavailable",
+        "dependencies": [],
+        "implements": [],
+        "extends": "com.gradlemedium200.exception.ApplicationException",
+        "fields": [
+            {
+                "name": "serviceName",
+                "type": "String",
+                "description": "Name of the unavailable service"
+            },
+            {
+                "name": "retryAfter",
+                "type": "long",
+                "description": "Suggested retry delay in milliseconds"
+            }
+        ],
+        "methods": [
+            {
+                "name": "ServiceUnavailableException",
+                "returnType": "",
+                "parameters": [
+                    {
+                        "name": "serviceName",
+                        "type": "String"
+                    }
+                ],
+                "description": "Constructor with service name"
+            },
+            {
+                "name": "ServiceUnavailableException",
+                "returnType": "",
+                "parameters": [
+                    {
+                        "name": "serviceName",
+                        "type": "String"
+                    },
+                    {
+                        "name": "retryAfter",
+                        "type": "long"
+                    }
+                ],
+                "description": "Constructor with service name and retry delay"
+            }
+        ]
+    },
+    {
+        "name": "ValidationException",
+        "package": "com.gradlemedium200.exception",
+        "type": "exception",
+        "description": "Exception thrown for validation errors",
+        "dependencies": [],
+        "implements": [],
+        "extends": "com.gradlemedium200.exception.ApplicationException",
+        "fields": [
+            {
+                "name": "fieldName",
+                "type": "String",
+                "description": "Name of the field that failed validation"
+            },
+            {
+                "name": "rejectedValue",
+                "type": "Object",
+                "description": "Value that was rejected during validation"
+            },
+            {
+                "name": "validationErrors",
+                "type": "List<String>",
+                "description": "List of validation error messages"
+            }
+        ],
+        "methods": [
+            {
+                "name": "ValidationException",
+                "returnType": "",
+                "parameters": [
+                    {
+                        "name": "message",
+                        "type": "String"
+                    }
+                ],
+                "description": "Constructor with validation message"
+            },
+            {
+                "name": "ValidationException",
+                "returnType": "",
+                "parameters": [
+                    {
+                        "name": "fieldName",
+                        "type": "String"
+                    },
+                    {
+                        "name": "rejectedValue",
+                        "type": "Object"
+                    }
+                ],
+                "description": "Constructor with field name and rejected value"
+            },
+            {
+                "name": "addValidationError",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "error",
+                        "type": "String"
+                    }
+                ],
+                "description": "Adds a validation error to the list"
+            }
+        ]
+    },
+    {
+        "name": "ApiResponse",
+        "package": "com.gradlemedium200.dto",
+        "type": "model",
+        "description": "Generic API response wrapper for consistent response format",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "success",
+                "type": "boolean",
+                "description": "Indicates if the request was successful"
+            },
+            {
+                "name": "message",
+                "type": "String",
+                "description": "Response message"
+            },
+            {
+                "name": "data",
+                "type": "Object",
+                "description": "Response data payload"
+            },
+            {
+                "name": "timestamp",
+                "type": "LocalDateTime",
+                "description": "Response timestamp"
+            },
+            {
+                "name": "requestId",
+                "type": "String",
+                "description": "Unique request identifier for tracing"
+            }
+        ],
+        "methods": [
+            {
+                "name": "success",
+                "returnType": "ApiResponse",
+                "parameters": [
+                    {
+                        "name": "data",
+                        "type": "Object"
+                    }
+                ],
+                "description": "Creates successful response with data"
+            },
+            {
+                "name": "success",
+                "returnType": "ApiResponse",
+                "parameters": [
+                    {
+                        "name": "message",
+                        "type": "String"
+                    },
+                    {
+                        "name": "data",
+                        "type": "Object"
+                    }
+                ],
+                "description": "Creates successful response with message and data"
+            },
+            {
+                "name": "error",
+                "returnType": "ApiResponse",
+                "parameters": [
+                    {
+                        "name": "message",
+                        "type": "String"
+                    }
+                ],
+                "description": "Creates error response with message"
+            }
+        ]
+    },
+    {
+        "name": "ErrorResponse",
+        "package": "com.gradlemedium200.dto",
+        "type": "model",
+        "description": "Error response model for API error responses",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "error",
+                "type": "String",
+                "description": "Error type or category"
+            },
+            {
+                "name": "message",
+                "type": "String",
+                "description": "Human-readable error message"
+            },
+            {
+                "name": "details",
+                "type": "String",
+                "description": "Detailed error information"
+            },
+            {
+                "name": "timestamp",
+                "type": "LocalDateTime",
+                "description": "Error occurrence timestamp"
+            },
+            {
+                "name": "path",
+                "type": "String",
+                "description": "Request path where error occurred"
+            },
+            {
+                "name": "requestId",
+                "type": "String",
+                "description": "Unique request identifier"
+            }
+        ],
+        "methods": [
+            {
+                "name": "ErrorResponse",
+                "returnType": "",
+                "parameters": [
+                    {
+                        "name": "error",
+                        "type": "String"
+                    },
+                    {
+                        "name": "message",
+                        "type": "String"
+                    }
+                ],
+                "description": "Constructor with error type and message"
+            },
+            {
+                "name": "ErrorResponse",
+                "returnType": "",
+                "parameters": [
+                    {
+                        "name": "error",
+                        "type": "String"
+                    },
+                    {
+                        "name": "message",
+                        "type": "String"
+                    },
+                    {
+                        "name": "path",
+                        "type": "String"
+                    }
+                ],
+                "description": "Constructor with error type, message and path"
+            }
+        ]
+    },
+    {
+        "name": "HealthStatus",
+        "package": "com.gradlemedium200.dto",
+        "type": "model",
+        "description": "Data transfer object for health check status information",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "status",
+                "type": "String",
+                "description": "Overall health status (UP, DOWN, OUT_OF_SERVICE)"
+            },
+            {
+                "name": "components",
+                "type": "Map<String, ComponentHealth>",
+                "description": "Health status of individual components"
+            },
+            {
+                "name": "timestamp",
+                "type": "LocalDateTime",
+                "description": "Health check timestamp"
+            },
+            {
+                "name": "version",
+                "type": "String",
+                "description": "Application version"
+            },
+            {
+                "name": "uptime",
+                "type": "long",
+                "description": "Application uptime in milliseconds"
+            }
+        ],
+        "methods": [
+            {
+                "name": "HealthStatus",
+                "returnType": "",
+                "parameters": [
+                    {
+                        "name": "status",
+                        "type": "String"
+                    }
+                ],
+                "description": "Constructor with status"
+            },
+            {
+                "name": "addComponent",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "name",
+                        "type": "String"
+                    },
+                    {
+                        "name": "health",
+                        "type": "ComponentHealth"
+                    }
+                ],
+                "description": "Adds component health information"
+            },
+            {
+                "name": "isHealthy",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Returns true if overall status is UP"
+            }
+        ]
+    }
+]

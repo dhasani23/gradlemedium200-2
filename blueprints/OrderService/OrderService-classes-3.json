@@ -1,0 +1,602 @@
+[
+    {
+        "name": "ProductDto",
+        "package": "com.gradlemedium200.orderservice.dto",
+        "type": "dto",
+        "description": "Data transfer object for product information",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "productId",
+                "type": "String",
+                "description": "Unique product identifier"
+            },
+            {
+                "name": "productName",
+                "type": "String",
+                "description": "Name of the product"
+            },
+            {
+                "name": "description",
+                "type": "String",
+                "description": "Product description"
+            },
+            {
+                "name": "price",
+                "type": "BigDecimal",
+                "description": "Current price of the product"
+            },
+            {
+                "name": "category",
+                "type": "String",
+                "description": "Product category"
+            },
+            {
+                "name": "isActive",
+                "type": "Boolean",
+                "description": "Whether product is active and available"
+            },
+            {
+                "name": "availableQuantity",
+                "type": "Integer",
+                "description": "Available quantity in stock"
+            }
+        ],
+        "methods": [
+            {
+                "name": "isAvailable",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Checks if product is available for purchase"
+            }
+        ]
+    },
+    {
+        "name": "NotificationDto",
+        "package": "com.gradlemedium200.orderservice.dto",
+        "type": "dto",
+        "description": "Data transfer object for notification messages",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "recipientId",
+                "type": "String",
+                "description": "Recipient identifier for notification"
+            },
+            {
+                "name": "subject",
+                "type": "String",
+                "description": "Notification subject"
+            },
+            {
+                "name": "message",
+                "type": "String",
+                "description": "Notification message content"
+            },
+            {
+                "name": "notificationType",
+                "type": "String",
+                "description": "Type of notification (ORDER_CONFIRMATION, STATUS_UPDATE, etc.)"
+            },
+            {
+                "name": "orderId",
+                "type": "String",
+                "description": "Related order identifier"
+            },
+            {
+                "name": "timestamp",
+                "type": "LocalDateTime",
+                "description": "Notification timestamp"
+            }
+        ],
+        "methods": [
+            {
+                "name": "validate",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Validates notification data"
+            }
+        ]
+    },
+    {
+        "name": "OrderEventDto",
+        "package": "com.gradlemedium200.orderservice.dto",
+        "type": "dto",
+        "description": "Data transfer object for order events in SQS messages",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "eventId",
+                "type": "String",
+                "description": "Unique event identifier"
+            },
+            {
+                "name": "orderId",
+                "type": "String",
+                "description": "Order identifier for the event"
+            },
+            {
+                "name": "customerId",
+                "type": "String",
+                "description": "Customer identifier"
+            },
+            {
+                "name": "eventType",
+                "type": "String",
+                "description": "Type of order event (CREATED, UPDATED, CANCELLED, etc.)"
+            },
+            {
+                "name": "eventData",
+                "type": "Map<String, Object>",
+                "description": "Additional event data"
+            },
+            {
+                "name": "timestamp",
+                "type": "LocalDateTime",
+                "description": "Event timestamp"
+            }
+        ],
+        "methods": [
+            {
+                "name": "validate",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Validates event data"
+            }
+        ]
+    },
+    {
+        "name": "OrderValidator",
+        "package": "com.gradlemedium200.orderservice.validator",
+        "type": "validator",
+        "description": "Validator for order data validation and business rules",
+        "dependencies": ["com.gradlemedium200.orderservice.model.Order"],
+        "implements": [],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "validateOrder",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "order",
+                        "type": "Order"
+                    }
+                ],
+                "description": "Validates order entity data"
+            },
+            {
+                "name": "validateOrderRequest",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "orderRequest",
+                        "type": "OrderRequestDto"
+                    }
+                ],
+                "description": "Validates order request DTO"
+            },
+            {
+                "name": "validateOrderItems",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "orderItems",
+                        "type": "List<OrderItemDto>"
+                    }
+                ],
+                "description": "Validates order items data"
+            },
+            {
+                "name": "validateBusinessRules",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "order",
+                        "type": "Order"
+                    }
+                ],
+                "description": "Validates business rules for order"
+            }
+        ]
+    },
+    {
+        "name": "CartValidator",
+        "package": "com.gradlemedium200.orderservice.validator",
+        "type": "validator",
+        "description": "Validator for cart data validation",
+        "dependencies": ["com.gradlemedium200.orderservice.model.ShoppingCart"],
+        "implements": [],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "validateCart",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "cart",
+                        "type": "ShoppingCart"
+                    }
+                ],
+                "description": "Validates shopping cart data"
+            },
+            {
+                "name": "validateCartRequest",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "cartRequest",
+                        "type": "CartRequestDto"
+                    }
+                ],
+                "description": "Validates cart request DTO"
+            },
+            {
+                "name": "validateCartItems",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "cartItems",
+                        "type": "List<CartItem>"
+                    }
+                ],
+                "description": "Validates cart items data"
+            }
+        ]
+    },
+    {
+        "name": "OrderMapper",
+        "package": "com.gradlemedium200.orderservice.mapper",
+        "type": "mapper",
+        "description": "Mapper for converting between order entities and DTOs",
+        "dependencies": ["com.gradlemedium200.orderservice.model.Order", "com.gradlemedium200.orderservice.dto.OrderResponseDto"],
+        "implements": [],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "toResponseDto",
+                "returnType": "OrderResponseDto",
+                "parameters": [
+                    {
+                        "name": "order",
+                        "type": "Order"
+                    }
+                ],
+                "description": "Converts order entity to response DTO"
+            },
+            {
+                "name": "toEntity",
+                "returnType": "Order",
+                "parameters": [
+                    {
+                        "name": "orderRequest",
+                        "type": "OrderRequestDto"
+                    }
+                ],
+                "description": "Converts order request DTO to entity"
+            },
+            {
+                "name": "toResponseDtoList",
+                "returnType": "List<OrderResponseDto>",
+                "parameters": [
+                    {
+                        "name": "orders",
+                        "type": "List<Order>"
+                    }
+                ],
+                "description": "Converts list of order entities to response DTOs"
+            }
+        ]
+    },
+    {
+        "name": "CartMapper",
+        "package": "com.gradlemedium200.orderservice.mapper",
+        "type": "mapper",
+        "description": "Mapper for converting between cart entities and DTOs",
+        "dependencies": ["com.gradlemedium200.orderservice.model.ShoppingCart", "com.gradlemedium200.orderservice.dto.CartResponseDto"],
+        "implements": [],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "toResponseDto",
+                "returnType": "CartResponseDto",
+                "parameters": [
+                    {
+                        "name": "cart",
+                        "type": "ShoppingCart"
+                    }
+                ],
+                "description": "Converts cart entity to response DTO"
+            },
+            {
+                "name": "toEntity",
+                "returnType": "ShoppingCart",
+                "parameters": [
+                    {
+                        "name": "cartRequest",
+                        "type": "CartRequestDto"
+                    }
+                ],
+                "description": "Converts cart request DTO to entity"
+            }
+        ]
+    },
+    {
+        "name": "OrderException",
+        "package": "com.gradlemedium200.orderservice.exception",
+        "type": "exception",
+        "description": "Custom exception for order-related errors",
+        "dependencies": [],
+        "implements": [],
+        "extends": "java.lang.RuntimeException",
+        "fields": [
+            {
+                "name": "errorCode",
+                "type": "String",
+                "description": "Error code for the exception"
+            }
+        ],
+        "methods": [
+            {
+                "name": "OrderException",
+                "returnType": "",
+                "parameters": [
+                    {
+                        "name": "message",
+                        "type": "String"
+                    }
+                ],
+                "description": "Constructor with error message"
+            },
+            {
+                "name": "OrderException",
+                "returnType": "",
+                "parameters": [
+                    {
+                        "name": "message",
+                        "type": "String"
+                    },
+                    {
+                        "name": "errorCode",
+                        "type": "String"
+                    }
+                ],
+                "description": "Constructor with error message and code"
+            },
+            {
+                "name": "getErrorCode",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Returns the error code"
+            }
+        ]
+    },
+    {
+        "name": "CartException",
+        "package": "com.gradlemedium200.orderservice.exception",
+        "type": "exception",
+        "description": "Custom exception for cart-related errors",
+        "dependencies": [],
+        "implements": [],
+        "extends": "java.lang.RuntimeException",
+        "fields": [
+            {
+                "name": "errorCode",
+                "type": "String",
+                "description": "Error code for the exception"
+            }
+        ],
+        "methods": [
+            {
+                "name": "CartException",
+                "returnType": "",
+                "parameters": [
+                    {
+                        "name": "message",
+                        "type": "String"
+                    }
+                ],
+                "description": "Constructor with error message"
+            },
+            {
+                "name": "CartException",
+                "returnType": "",
+                "parameters": [
+                    {
+                        "name": "message",
+                        "type": "String"
+                    },
+                    {
+                        "name": "errorCode",
+                        "type": "String"
+                    }
+                ],
+                "description": "Constructor with error message and code"
+            },
+            {
+                "name": "getErrorCode",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Returns the error code"
+            }
+        ]
+    },
+    {
+        "name": "PaymentException",
+        "package": "com.gradlemedium200.orderservice.exception",
+        "type": "exception",
+        "description": "Custom exception for payment-related errors",
+        "dependencies": [],
+        "implements": [],
+        "extends": "java.lang.RuntimeException",
+        "fields": [
+            {
+                "name": "errorCode",
+                "type": "String",
+                "description": "Error code for the exception"
+            },
+            {
+                "name": "paymentId",
+                "type": "String",
+                "description": "Payment ID related to the error"
+            }
+        ],
+        "methods": [
+            {
+                "name": "PaymentException",
+                "returnType": "",
+                "parameters": [
+                    {
+                        "name": "message",
+                        "type": "String"
+                    }
+                ],
+                "description": "Constructor with error message"
+            },
+            {
+                "name": "PaymentException",
+                "returnType": "",
+                "parameters": [
+                    {
+                        "name": "message",
+                        "type": "String"
+                    },
+                    {
+                        "name": "paymentId",
+                        "type": "String"
+                    }
+                ],
+                "description": "Constructor with error message and payment ID"
+            },
+            {
+                "name": "getErrorCode",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Returns the error code"
+            },
+            {
+                "name": "getPaymentId",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Returns the payment ID"
+            }
+        ]
+    },
+    {
+        "name": "GlobalExceptionHandler",
+        "package": "com.gradlemedium200.orderservice.exception",
+        "type": "handler",
+        "description": "Global exception handler for REST API error handling",
+        "dependencies": ["com.gradlemedium200.orderservice.exception.OrderException", "com.gradlemedium200.orderservice.exception.CartException"],
+        "implements": [],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "handleOrderException",
+                "returnType": "ResponseEntity<ErrorResponse>",
+                "parameters": [
+                    {
+                        "name": "ex",
+                        "type": "OrderException"
+                    }
+                ],
+                "description": "Handles order-related exceptions"
+            },
+            {
+                "name": "handleCartException",
+                "returnType": "ResponseEntity<ErrorResponse>",
+                "parameters": [
+                    {
+                        "name": "ex",
+                        "type": "CartException"
+                    }
+                ],
+                "description": "Handles cart-related exceptions"
+            },
+            {
+                "name": "handlePaymentException",
+                "returnType": "ResponseEntity<ErrorResponse>",
+                "parameters": [
+                    {
+                        "name": "ex",
+                        "type": "PaymentException"
+                    }
+                ],
+                "description": "Handles payment-related exceptions"
+            },
+            {
+                "name": "handleGenericException",
+                "returnType": "ResponseEntity<ErrorResponse>",
+                "parameters": [
+                    {
+                        "name": "ex",
+                        "type": "Exception"
+                    }
+                ],
+                "description": "Handles generic exceptions"
+            }
+        ]
+    },
+    {
+        "name": "DynamoDbConfig",
+        "package": "com.gradlemedium200.orderservice.config",
+        "type": "config",
+        "description": "Configuration class for DynamoDB setup and connection",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "awsRegion",
+                "type": "String",
+                "description": "AWS region for DynamoDB"
+            },
+            {
+                "name": "accessKey",
+                "type": "String",
+                "description": "AWS access key"
+            },
+            {
+                "name": "secretKey",
+                "type": "String",
+                "description": "AWS secret key"
+            }
+        ],
+        "methods": [
+            {
+                "name": "dynamoDBClient",
+                "returnType": "AmazonDynamoDB",
+                "parameters": [],
+                "description": "Creates and configures DynamoDB client"
+            },
+            {
+                "name": "dynamoDBMapper",
+                "returnType": "DynamoDBMapper",
+                "parameters": [
+                    {
+                        "name": "dynamoDBClient",
+                        "type": "AmazonDynamoDB"
+                    }
+                ],
+                "description": "Creates DynamoDB mapper with client"
+            },
+            {
+                "name": "awsCredentials",
+                "returnType": "AWSCredentials",
+                "parameters": [],
+                "description": "Creates AWS credentials for DynamoDB access"
+            }
+        ]
+    }
+]

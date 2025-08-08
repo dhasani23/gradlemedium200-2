@@ -1,0 +1,54 @@
+[
+    {
+        "name": "ApiGatewayControllerTest",
+        "package": "com.gradlemedium200.controller",
+        "type": "test",
+        "description": "Unit test for ApiGatewayController functionality",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "apiGatewayController",
+                "type": "ApiGatewayController",
+                "description": "Controller under test"
+            },
+            {
+                "name": "orchestrationService",
+                "type": "OrchestrationService",
+                "description": "Mocked orchestration service"
+            },
+            {
+                "name": "healthCheckService",
+                "type": "HealthCheckService",
+                "description": "Mocked health check service"
+            }
+        ],
+        "methods": [
+            {
+                "name": "testGetUsers",
+                "returnType": "void",
+                "parameters": [],
+                "description": "Tests user retrieval endpoint"
+            },
+            {
+                "name": "testGetProducts",
+                "returnType": "void",
+                "parameters": [],
+                "description": "Tests product retrieval endpoint"
+            },
+            {
+                "name": "testGetOrders",
+                "returnType": "void",
+                "parameters": [],
+                "description": "Tests order retrieval endpoint"
+            },
+            {
+                "name": "testGetHealth",
+                "returnType": "void",
+                "parameters": [],
+                "description": "Tests health check endpoint"
+            }
+        ]
+    }
+]

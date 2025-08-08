@@ -1,0 +1,286 @@
+{
+    "module": "NotificationService",
+    "description": "Handles all notification operations using AWS SNS for publishing notifications and SQS for reliable message delivery. Manages email notifications, SMS notifications, push notifications, and in-app notifications. Processes notification templates, handles notification preferences, and ensures reliable delivery of notifications to users. Supports various notification types including order confirmations, shipping updates, promotional messages, and system alerts.",
+    "file_count": 25,
+    "module_path": "notification-service",
+    "internal_dependencies": ["Common", "UserService", "OrderService"],
+    "external_dependencies": {
+        "spring-boot-starter-web": "2.0.3.RELEASE",
+        "spring-boot-starter-data-jpa": "2.0.3.RELEASE",
+        "spring-boot-starter-test": "2.0.3.RELEASE",
+        "junit": "4.12",
+        "aws-java-sdk-sns": "1.11.327",
+        "aws-java-sdk-sqs": "1.11.327",
+        "aws-java-sdk-dynamodb": "1.11.327",
+        "jackson-databind": "2.9.6",
+        "spring-cloud-aws-messaging": "2.0.1.RELEASE"
+    },
+    "classes": [
+        {
+            "name": "NotificationController",
+            "package": "com.gradlemedium200.notification.controller",
+            "type": "controller",
+            "description": "REST controller for handling notification-related HTTP requests including sending notifications, managing templates, and retrieving notification status",
+            "dependencies": ["com.gradlemedium200.notification.service.NotificationService", "com.gradlemedium200.notification.service.TemplateService"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "NotificationService",
+            "package": "com.gradlemedium200.notification.service",
+            "type": "service",
+            "description": "Main service for orchestrating notification operations, coordinating between different notification channels and managing notification lifecycle",
+            "dependencies": ["com.gradlemedium200.notification.service.EmailNotificationService", "com.gradlemedium200.notification.service.SmsNotificationService", "com.gradlemedium200.notification.service.PushNotificationService", "com.gradlemedium200.notification.repository.NotificationRepository"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "EmailNotificationService",
+            "package": "com.gradlemedium200.notification.service",
+            "type": "service",
+            "description": "Service responsible for handling email notification delivery through AWS SNS and SES integration",
+            "dependencies": ["com.gradlemedium200.notification.aws.SnsPublisher", "com.gradlemedium200.notification.model.EmailNotification"],
+            "implements": ["com.gradlemedium200.notification.service.NotificationChannel"],
+            "extends": ""
+        },
+        {
+            "name": "SmsNotificationService",
+            "package": "com.gradlemedium200.notification.service",
+            "type": "service",
+            "description": "Service responsible for handling SMS notification delivery through AWS SNS",
+            "dependencies": ["com.gradlemedium200.notification.aws.SnsPublisher", "com.gradlemedium200.notification.model.SmsNotification"],
+            "implements": ["com.gradlemedium200.notification.service.NotificationChannel"],
+            "extends": ""
+        },
+        {
+            "name": "PushNotificationService",
+            "package": "com.gradlemedium200.notification.service",
+            "type": "service",
+            "description": "Service responsible for handling push notification delivery to mobile devices through AWS SNS",
+            "dependencies": ["com.gradlemedium200.notification.aws.SnsPublisher", "com.gradlemedium200.notification.model.PushNotification"],
+            "implements": ["com.gradlemedium200.notification.service.NotificationChannel"],
+            "extends": ""
+        },
+        {
+            "name": "InAppNotificationService",
+            "package": "com.gradlemedium200.notification.service",
+            "type": "service",
+            "description": "Service responsible for handling in-app notifications stored in database for real-time user interface updates",
+            "dependencies": ["com.gradlemedium200.notification.repository.InAppNotificationRepository", "com.gradlemedium200.notification.model.InAppNotification"],
+            "implements": ["com.gradlemedium200.notification.service.NotificationChannel"],
+            "extends": ""
+        },
+        {
+            "name": "TemplateService",
+            "package": "com.gradlemedium200.notification.service",
+            "type": "service",
+            "description": "Service for managing notification templates, template processing, and dynamic content generation",
+            "dependencies": ["com.gradlemedium200.notification.repository.TemplateRepository", "com.gradlemedium200.notification.model.NotificationTemplate"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "NotificationPreferenceService",
+            "package": "com.gradlemedium200.notification.service",
+            "type": "service",
+            "description": "Service for managing user notification preferences and channel selection logic",
+            "dependencies": ["com.gradlemedium200.notification.repository.NotificationPreferenceRepository", "com.gradlemedium200.notification.model.NotificationPreference"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "NotificationChannel",
+            "package": "com.gradlemedium200.notification.service",
+            "type": "interface",
+            "description": "Interface defining contract for different notification delivery channels",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "SnsPublisher",
+            "package": "com.gradlemedium200.notification.aws",
+            "type": "service",
+            "description": "AWS SNS integration service for publishing messages to SNS topics",
+            "dependencies": ["com.amazonaws.services.sns.AmazonSNS"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "SqsConsumer",
+            "package": "com.gradlemedium200.notification.aws",
+            "type": "service",
+            "description": "AWS SQS integration service for consuming messages from SQS queues for retry and dead letter handling",
+            "dependencies": ["com.amazonaws.services.sqs.AmazonSQS", "com.gradlemedium200.notification.service.NotificationService"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "DynamoDbNotificationRepository",
+            "package": "com.gradlemedium200.notification.aws",
+            "type": "repository",
+            "description": "DynamoDB repository implementation for storing notification metadata and delivery status",
+            "dependencies": ["com.amazonaws.services.dynamodbv2.AmazonDynamoDB"],
+            "implements": ["com.gradlemedium200.notification.repository.NotificationRepository"],
+            "extends": ""
+        },
+        {
+            "name": "NotificationRepository",
+            "package": "com.gradlemedium200.notification.repository",
+            "type": "interface",
+            "description": "Repository interface for notification data access operations",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "TemplateRepository",
+            "package": "com.gradlemedium200.notification.repository",
+            "type": "interface",
+            "description": "Repository interface for notification template data access operations",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "NotificationPreferenceRepository",
+            "package": "com.gradlemedium200.notification.repository",
+            "type": "interface",
+            "description": "Repository interface for user notification preference data access operations",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "InAppNotificationRepository",
+            "package": "com.gradlemedium200.notification.repository",
+            "type": "interface",
+            "description": "Repository interface for in-app notification data access operations",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "Notification",
+            "package": "com.gradlemedium200.notification.model",
+            "type": "model",
+            "description": "Base notification model representing common properties of all notification types",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "EmailNotification",
+            "package": "com.gradlemedium200.notification.model",
+            "type": "model",
+            "description": "Email-specific notification model with email-related properties",
+            "dependencies": [],
+            "implements": [],
+            "extends": "com.gradlemedium200.notification.model.Notification"
+        },
+        {
+            "name": "SmsNotification",
+            "package": "com.gradlemedium200.notification.model",
+            "type": "model",
+            "description": "SMS-specific notification model with SMS-related properties",
+            "dependencies": [],
+            "implements": [],
+            "extends": "com.gradlemedium200.notification.model.Notification"
+        },
+        {
+            "name": "PushNotification",
+            "package": "com.gradlemedium200.notification.model",
+            "type": "model",
+            "description": "Push notification-specific model with push notification properties",
+            "dependencies": [],
+            "implements": [],
+            "extends": "com.gradlemedium200.notification.model.Notification"
+        },
+        {
+            "name": "InAppNotification",
+            "package": "com.gradlemedium200.notification.model",
+            "type": "model",
+            "description": "In-app notification model for notifications displayed within the application interface",
+            "dependencies": [],
+            "implements": [],
+            "extends": "com.gradlemedium200.notification.model.Notification"
+        },
+        {
+            "name": "NotificationTemplate",
+            "package": "com.gradlemedium200.notification.model",
+            "type": "model",
+            "description": "Model representing notification templates with placeholders and formatting information",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "NotificationPreference",
+            "package": "com.gradlemedium200.notification.model",
+            "type": "model",
+            "description": "Model representing user preferences for notification channels and types",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "NotificationStatus",
+            "package": "com.gradlemedium200.notification.model",
+            "type": "enum",
+            "description": "Enumeration defining possible notification delivery statuses",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "NotificationType",
+            "package": "com.gradlemedium200.notification.model",
+            "type": "enum",
+            "description": "Enumeration defining different types of notifications supported by the system",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        }
+    ],
+    "configFiles": [
+        {
+            "path": "notification-service/build.gradle",
+            "description": "Gradle build file for the NotificationService module with dependencies and build configuration"
+        },
+        {
+            "path": "notification-service/src/main/resources/application.yml",
+            "description": "Application configuration properties for the NotificationService module including AWS and database settings"
+        },
+        {
+            "path": "notification-service/src/main/resources/notification-templates.properties",
+            "description": "Default notification template configurations and message formats"
+        }
+    ],
+    "generationOrder": [
+        "com.gradlemedium200.notification.model.NotificationStatus",
+        "com.gradlemedium200.notification.model.NotificationType",
+        "com.gradlemedium200.notification.model.Notification",
+        "com.gradlemedium200.notification.model.EmailNotification",
+        "com.gradlemedium200.notification.model.SmsNotification",
+        "com.gradlemedium200.notification.model.PushNotification",
+        "com.gradlemedium200.notification.model.InAppNotification",
+        "com.gradlemedium200.notification.model.NotificationTemplate",
+        "com.gradlemedium200.notification.model.NotificationPreference",
+        "com.gradlemedium200.notification.repository.NotificationRepository",
+        "com.gradlemedium200.notification.repository.TemplateRepository",
+        "com.gradlemedium200.notification.repository.NotificationPreferenceRepository",
+        "com.gradlemedium200.notification.repository.InAppNotificationRepository",
+        "com.gradlemedium200.notification.service.NotificationChannel",
+        "com.gradlemedium200.notification.aws.SnsPublisher",
+        "com.gradlemedium200.notification.aws.DynamoDbNotificationRepository",
+        "com.gradlemedium200.notification.service.EmailNotificationService",
+        "com.gradlemedium200.notification.service.SmsNotificationService",
+        "com.gradlemedium200.notification.service.PushNotificationService",
+        "com.gradlemedium200.notification.service.InAppNotificationService",
+        "com.gradlemedium200.notification.service.TemplateService",
+        "com.gradlemedium200.notification.service.NotificationPreferenceService",
+        "com.gradlemedium200.notification.service.NotificationService",
+        "com.gradlemedium200.notification.aws.SqsConsumer",
+        "com.gradlemedium200.notification.controller.NotificationController"
+    ]
+}

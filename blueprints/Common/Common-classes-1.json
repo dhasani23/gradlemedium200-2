@@ -1,0 +1,794 @@
+[
+    {
+        "name": "BaseException",
+        "package": "com.gradlemedium200.common.exception",
+        "type": "exception",
+        "description": "Base exception class for all custom exceptions in the application",
+        "dependencies": ["com.gradlemedium200.common.constants.ErrorCodes"],
+        "implements": [],
+        "extends": "java.lang.RuntimeException",
+        "fields": [
+            {
+                "name": "errorCode",
+                "type": "ErrorCodes",
+                "description": "Error code associated with the exception"
+            },
+            {
+                "name": "context",
+                "type": "Map<String, Object>",
+                "description": "Additional context information"
+            },
+            {
+                "name": "timestamp",
+                "type": "Long",
+                "description": "Exception occurrence timestamp"
+            }
+        ],
+        "methods": [
+            {
+                "name": "BaseException",
+                "returnType": "BaseException",
+                "parameters": [
+                    {
+                        "name": "errorCode",
+                        "type": "ErrorCodes"
+                    },
+                    {
+                        "name": "message",
+                        "type": "String"
+                    }
+                ],
+                "description": "Constructor with error code and message"
+            },
+            {
+                "name": "BaseException",
+                "returnType": "BaseException",
+                "parameters": [
+                    {
+                        "name": "errorCode",
+                        "type": "ErrorCodes"
+                    },
+                    {
+                        "name": "message",
+                        "type": "String"
+                    },
+                    {
+                        "name": "cause",
+                        "type": "Throwable"
+                    }
+                ],
+                "description": "Constructor with error code, message, and cause"
+            },
+            {
+                "name": "getErrorCode",
+                "returnType": "ErrorCodes",
+                "parameters": [],
+                "description": "Get the error code"
+            },
+            {
+                "name": "addContext",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "key",
+                        "type": "String"
+                    },
+                    {
+                        "name": "value",
+                        "type": "Object"
+                    }
+                ],
+                "description": "Add context information"
+            }
+        ]
+    },
+    {
+        "name": "ValidationException",
+        "package": "com.gradlemedium200.common.exception",
+        "type": "exception",
+        "description": "Exception thrown when validation fails",
+        "dependencies": ["com.gradlemedium200.common.exception.BaseException"],
+        "implements": [],
+        "extends": "com.gradlemedium200.common.exception.BaseException",
+        "fields": [
+            {
+                "name": "fieldErrors",
+                "type": "Map<String, String>",
+                "description": "Field-specific validation errors"
+            }
+        ],
+        "methods": [
+            {
+                "name": "ValidationException",
+                "returnType": "ValidationException",
+                "parameters": [
+                    {
+                        "name": "message",
+                        "type": "String"
+                    }
+                ],
+                "description": "Constructor with validation message"
+            },
+            {
+                "name": "ValidationException",
+                "returnType": "ValidationException",
+                "parameters": [
+                    {
+                        "name": "fieldErrors",
+                        "type": "Map<String, String>"
+                    }
+                ],
+                "description": "Constructor with field errors"
+            },
+            {
+                "name": "getFieldErrors",
+                "returnType": "Map<String, String>",
+                "parameters": [],
+                "description": "Get field-specific errors"
+            },
+            {
+                "name": "addFieldError",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "field",
+                        "type": "String"
+                    },
+                    {
+                        "name": "error",
+                        "type": "String"
+                    }
+                ],
+                "description": "Add a field error"
+            }
+        ]
+    },
+    {
+        "name": "BusinessException",
+        "package": "com.gradlemedium200.common.exception",
+        "type": "exception",
+        "description": "Exception for business logic violations",
+        "dependencies": ["com.gradlemedium200.common.exception.BaseException"],
+        "implements": [],
+        "extends": "com.gradlemedium200.common.exception.BaseException",
+        "fields": [
+            {
+                "name": "businessRuleId",
+                "type": "String",
+                "description": "Identifier of the violated business rule"
+            },
+            {
+                "name": "severity",
+                "type": "String",
+                "description": "Severity level of the business exception"
+            }
+        ],
+        "methods": [
+            {
+                "name": "BusinessException",
+                "returnType": "BusinessException",
+                "parameters": [
+                    {
+                        "name": "message",
+                        "type": "String"
+                    }
+                ],
+                "description": "Constructor with business error message"
+            },
+            {
+                "name": "BusinessException",
+                "returnType": "BusinessException",
+                "parameters": [
+                    {
+                        "name": "businessRuleId",
+                        "type": "String"
+                    },
+                    {
+                        "name": "message",
+                        "type": "String"
+                    }
+                ],
+                "description": "Constructor with business rule ID and message"
+            },
+            {
+                "name": "getBusinessRuleId",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get the business rule ID"
+            },
+            {
+                "name": "getSeverity",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get the severity level"
+            }
+        ]
+    },
+    {
+        "name": "ResourceNotFoundException",
+        "package": "com.gradlemedium200.common.exception",
+        "type": "exception",
+        "description": "Exception thrown when requested resource is not found",
+        "dependencies": ["com.gradlemedium200.common.exception.BaseException"],
+        "implements": [],
+        "extends": "com.gradlemedium200.common.exception.BaseException",
+        "fields": [
+            {
+                "name": "resourceType",
+                "type": "String",
+                "description": "Type of resource that was not found"
+            },
+            {
+                "name": "resourceId",
+                "type": "String",
+                "description": "ID of the resource that was not found"
+            }
+        ],
+        "methods": [
+            {
+                "name": "ResourceNotFoundException",
+                "returnType": "ResourceNotFoundException",
+                "parameters": [
+                    {
+                        "name": "resourceType",
+                        "type": "String"
+                    },
+                    {
+                        "name": "resourceId",
+                        "type": "String"
+                    }
+                ],
+                "description": "Constructor with resource type and ID"
+            },
+            {
+                "name": "ResourceNotFoundException",
+                "returnType": "ResourceNotFoundException",
+                "parameters": [
+                    {
+                        "name": "message",
+                        "type": "String"
+                    }
+                ],
+                "description": "Constructor with custom message"
+            },
+            {
+                "name": "getResourceType",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get the resource type"
+            },
+            {
+                "name": "getResourceId",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get the resource ID"
+            }
+        ]
+    },
+    {
+        "name": "DateTimeUtil",
+        "package": "com.gradlemedium200.common.util",
+        "type": "utility",
+        "description": "Utility class for date and time operations, formatting, and conversion",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "DEFAULT_DATE_FORMAT",
+                "type": "DateFormat",
+                "description": "Default date format instance"
+            },
+            {
+                "name": "DEFAULT_DATETIME_FORMAT",
+                "type": "DateFormat",
+                "description": "Default datetime format instance"
+            },
+            {
+                "name": "UTC_TIMEZONE",
+                "type": "TimeZone",
+                "description": "UTC timezone instance"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getCurrentTimestamp",
+                "returnType": "Long",
+                "parameters": [],
+                "description": "Get current timestamp in milliseconds"
+            },
+            {
+                "name": "formatDate",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "date",
+                        "type": "Date"
+                    },
+                    {
+                        "name": "pattern",
+                        "type": "String"
+                    }
+                ],
+                "description": "Format date using specified pattern"
+            },
+            {
+                "name": "parseDate",
+                "returnType": "Date",
+                "parameters": [
+                    {
+                        "name": "dateString",
+                        "type": "String"
+                    },
+                    {
+                        "name": "pattern",
+                        "type": "String"
+                    }
+                ],
+                "description": "Parse date string using specified pattern"
+            },
+            {
+                "name": "addDays",
+                "returnType": "Date",
+                "parameters": [
+                    {
+                        "name": "date",
+                        "type": "Date"
+                    },
+                    {
+                        "name": "days",
+                        "type": "int"
+                    }
+                ],
+                "description": "Add days to a date"
+            },
+            {
+                "name": "isDateBetween",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "date",
+                        "type": "Date"
+                    },
+                    {
+                        "name": "startDate",
+                        "type": "Date"
+                    },
+                    {
+                        "name": "endDate",
+                        "type": "Date"
+                    }
+                ],
+                "description": "Check if date is between start and end dates"
+            }
+        ]
+    },
+    {
+        "name": "StringUtil",
+        "package": "com.gradlemedium200.common.util",
+        "type": "utility",
+        "description": "Utility class for string manipulation, validation, and formatting",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "isEmpty",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "str",
+                        "type": "String"
+                    }
+                ],
+                "description": "Check if string is null or empty"
+            },
+            {
+                "name": "isNotEmpty",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "str",
+                        "type": "String"
+                    }
+                ],
+                "description": "Check if string is not null and not empty"
+            },
+            {
+                "name": "isBlank",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "str",
+                        "type": "String"
+                    }
+                ],
+                "description": "Check if string is null, empty, or contains only whitespace"
+            },
+            {
+                "name": "trim",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "str",
+                        "type": "String"
+                    }
+                ],
+                "description": "Safely trim string, handling null values"
+            },
+            {
+                "name": "capitalize",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "str",
+                        "type": "String"
+                    }
+                ],
+                "description": "Capitalize first letter of string"
+            },
+            {
+                "name": "generateRandomString",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "length",
+                        "type": "int"
+                    }
+                ],
+                "description": "Generate random alphanumeric string"
+            },
+            {
+                "name": "maskSensitiveData",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "input",
+                        "type": "String"
+                    },
+                    {
+                        "name": "visibleChars",
+                        "type": "int"
+                    }
+                ],
+                "description": "Mask sensitive data keeping only specified number of visible characters"
+            }
+        ]
+    },
+    {
+        "name": "ValidationUtil",
+        "package": "com.gradlemedium200.common.util",
+        "type": "utility",
+        "description": "Utility class for common validation operations",
+        "dependencies": ["com.gradlemedium200.common.dto.ValidationResult"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "EMAIL_PATTERN",
+                "type": "Pattern",
+                "description": "Regular expression pattern for email validation"
+            },
+            {
+                "name": "PHONE_PATTERN",
+                "type": "Pattern",
+                "description": "Regular expression pattern for phone number validation"
+            }
+        ],
+        "methods": [
+            {
+                "name": "isValidEmail",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "email",
+                        "type": "String"
+                    }
+                ],
+                "description": "Validate email address format"
+            },
+            {
+                "name": "isValidPhoneNumber",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "phoneNumber",
+                        "type": "String"
+                    }
+                ],
+                "description": "Validate phone number format"
+            },
+            {
+                "name": "validateRequired",
+                "returnType": "ValidationResult",
+                "parameters": [
+                    {
+                        "name": "value",
+                        "type": "Object"
+                    },
+                    {
+                        "name": "fieldName",
+                        "type": "String"
+                    }
+                ],
+                "description": "Validate that required field is not null or empty"
+            },
+            {
+                "name": "validateLength",
+                "returnType": "ValidationResult",
+                "parameters": [
+                    {
+                        "name": "value",
+                        "type": "String"
+                    },
+                    {
+                        "name": "minLength",
+                        "type": "int"
+                    },
+                    {
+                        "name": "maxLength",
+                        "type": "int"
+                    },
+                    {
+                        "name": "fieldName",
+                        "type": "String"
+                    }
+                ],
+                "description": "Validate string length is within specified range"
+            },
+            {
+                "name": "validateRange",
+                "returnType": "ValidationResult",
+                "parameters": [
+                    {
+                        "name": "value",
+                        "type": "Number"
+                    },
+                    {
+                        "name": "min",
+                        "type": "Number"
+                    },
+                    {
+                        "name": "max",
+                        "type": "Number"
+                    },
+                    {
+                        "name": "fieldName",
+                        "type": "String"
+                    }
+                ],
+                "description": "Validate numeric value is within specified range"
+            }
+        ]
+    },
+    {
+        "name": "JsonUtil",
+        "package": "com.gradlemedium200.common.util",
+        "type": "utility",
+        "description": "Utility class for JSON serialization and deserialization operations",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "OBJECT_MAPPER",
+                "type": "ObjectMapper",
+                "description": "Jackson ObjectMapper instance for JSON operations"
+            }
+        ],
+        "methods": [
+            {
+                "name": "toJson",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "object",
+                        "type": "Object"
+                    }
+                ],
+                "description": "Convert object to JSON string"
+            },
+            {
+                "name": "fromJson",
+                "returnType": "T",
+                "parameters": [
+                    {
+                        "name": "json",
+                        "type": "String"
+                    },
+                    {
+                        "name": "clazz",
+                        "type": "Class<T>"
+                    }
+                ],
+                "description": "Convert JSON string to object of specified type"
+            },
+            {
+                "name": "isValidJson",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "json",
+                        "type": "String"
+                    }
+                ],
+                "description": "Check if string is valid JSON"
+            },
+            {
+                "name": "toPrettyJson",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "object",
+                        "type": "Object"
+                    }
+                ],
+                "description": "Convert object to pretty-formatted JSON string"
+            },
+            {
+                "name": "copyObject",
+                "returnType": "T",
+                "parameters": [
+                    {
+                        "name": "source",
+                        "type": "Object"
+                    },
+                    {
+                        "name": "targetClass",
+                        "type": "Class<T>"
+                    }
+                ],
+                "description": "Deep copy object using JSON serialization"
+            }
+        ]
+    },
+    {
+        "name": "CollectionUtil",
+        "package": "com.gradlemedium200.common.util",
+        "type": "utility",
+        "description": "Utility class for collection operations and manipulations",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "isEmpty",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "collection",
+                        "type": "Collection<?>"
+                    }
+                ],
+                "description": "Check if collection is null or empty"
+            },
+            {
+                "name": "isNotEmpty",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "collection",
+                        "type": "Collection<?>"
+                    }
+                ],
+                "description": "Check if collection is not null and not empty"
+            },
+            {
+                "name": "safeSize",
+                "returnType": "int",
+                "parameters": [
+                    {
+                        "name": "collection",
+                        "type": "Collection<?>"
+                    }
+                ],
+                "description": "Get size of collection, returning 0 for null collections"
+            },
+            {
+                "name": "partition",
+                "returnType": "List<List<T>>",
+                "parameters": [
+                    {
+                        "name": "list",
+                        "type": "List<T>"
+                    },
+                    {
+                        "name": "size",
+                        "type": "int"
+                    }
+                ],
+                "description": "Partition list into sublists of specified size"
+            },
+            {
+                "name": "intersection",
+                "returnType": "Set<T>",
+                "parameters": [
+                    {
+                        "name": "set1",
+                        "type": "Set<T>"
+                    },
+                    {
+                        "name": "set2",
+                        "type": "Set<T>"
+                    }
+                ],
+                "description": "Get intersection of two sets"
+            },
+            {
+                "name": "union",
+                "returnType": "Set<T>",
+                "parameters": [
+                    {
+                        "name": "set1",
+                        "type": "Set<T>"
+                    },
+                    {
+                        "name": "set2",
+                        "type": "Set<T>"
+                    }
+                ],
+                "description": "Get union of two sets"
+            }
+        ]
+    },
+    {
+        "name": "AwsConfig",
+        "package": "com.gradlemedium200.common.config",
+        "type": "configuration",
+        "description": "AWS configuration class for SNS, SQS, and DynamoDB clients",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "region",
+                "type": "String",
+                "description": "AWS region configuration"
+            },
+            {
+                "name": "accessKey",
+                "type": "String",
+                "description": "AWS access key"
+            },
+            {
+                "name": "secretKey",
+                "type": "String",
+                "description": "AWS secret key"
+            }
+        ],
+        "methods": [
+            {
+                "name": "snsClient",
+                "returnType": "AmazonSNS",
+                "parameters": [],
+                "description": "Create and configure SNS client bean"
+            },
+            {
+                "name": "sqsClient",
+                "returnType": "AmazonSQS",
+                "parameters": [],
+                "description": "Create and configure SQS client bean"
+            },
+            {
+                "name": "dynamoDbClient",
+                "returnType": "AmazonDynamoDB",
+                "parameters": [],
+                "description": "Create and configure DynamoDB client bean"
+            },
+            {
+                "name": "awsCredentials",
+                "returnType": "AWSCredentials",
+                "parameters": [],
+                "description": "Create AWS credentials from configuration"
+            },
+            {
+                "name": "clientConfiguration",
+                "returnType": "ClientConfiguration",
+                "parameters": [],
+                "description": "Create client configuration with timeouts and retry settings"
+            }
+        ]
+    }
+]

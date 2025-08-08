@@ -1,0 +1,431 @@
+{
+    "module": "ProductCatalog",
+    "description": "Manages product catalog including product information, categories, pricing, product images, and product search functionality. Handles product CRUD operations, category management, product filtering and sorting, product recommendations, and inventory tracking. Stores product data in DynamoDB for high performance and scalability. Provides RESTful APIs for product browsing, searching, and management operations used by both customers and administrators.",
+    "file_count": 35,
+    "module_path": "product-catalog",
+    "internal_dependencies": ["Common"],
+    "external_dependencies": {
+        "spring-boot-starter-web": "2.5.4",
+        "spring-boot-starter-data-dynamodb": "5.2.5",
+        "aws-java-sdk-dynamodb": "1.12.261",
+        "aws-java-sdk-sns": "1.12.261",
+        "aws-java-sdk-sqs": "1.12.261",
+        "junit": "4.13.2",
+        "spring-boot-starter-test": "2.5.4",
+        "jackson-databind": "2.12.5",
+        "spring-boot-starter-validation": "2.5.4",
+        "aws-java-sdk-s3": "1.12.261"
+    },
+    "classes": [
+        {
+            "name": "ProductController",
+            "package": "com.gradlemedium200.productcatalog.controller",
+            "type": "controller",
+            "description": "REST controller for product management operations including CRUD, search, and filtering",
+            "dependencies": ["com.gradlemedium200.productcatalog.service.ProductService", "com.gradlemedium200.productcatalog.dto.ProductDto"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "CategoryController",
+            "package": "com.gradlemedium200.productcatalog.controller",
+            "type": "controller",
+            "description": "REST controller for category management operations",
+            "dependencies": ["com.gradlemedium200.productcatalog.service.CategoryService", "com.gradlemedium200.productcatalog.dto.CategoryDto"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "SearchController",
+            "package": "com.gradlemedium200.productcatalog.controller",
+            "type": "controller",
+            "description": "REST controller for product search and filtering operations",
+            "dependencies": ["com.gradlemedium200.productcatalog.service.SearchService", "com.gradlemedium200.productcatalog.dto.SearchRequestDto"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "RecommendationController",
+            "package": "com.gradlemedium200.productcatalog.controller",
+            "type": "controller",
+            "description": "REST controller for product recommendation operations",
+            "dependencies": ["com.gradlemedium200.productcatalog.service.RecommendationService", "com.gradlemedium200.productcatalog.dto.RecommendationDto"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "InventoryController",
+            "package": "com.gradlemedium200.productcatalog.controller",
+            "type": "controller",
+            "description": "REST controller for inventory tracking and management",
+            "dependencies": ["com.gradlemedium200.productcatalog.service.InventoryService", "com.gradlemedium200.productcatalog.dto.InventoryDto"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "ProductService",
+            "package": "com.gradlemedium200.productcatalog.service",
+            "type": "service",
+            "description": "Service layer for product business logic and operations",
+            "dependencies": ["com.gradlemedium200.productcatalog.repository.ProductRepository", "com.gradlemedium200.productcatalog.service.NotificationService"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "CategoryService",
+            "package": "com.gradlemedium200.productcatalog.service",
+            "type": "service",
+            "description": "Service layer for category management and operations",
+            "dependencies": ["com.gradlemedium200.productcatalog.repository.CategoryRepository"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "SearchService",
+            "package": "com.gradlemedium200.productcatalog.service",
+            "type": "service",
+            "description": "Service layer for product search, filtering, and sorting operations",
+            "dependencies": ["com.gradlemedium200.productcatalog.repository.SearchRepository", "com.gradlemedium200.productcatalog.repository.ProductRepository"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "RecommendationService",
+            "package": "com.gradlemedium200.productcatalog.service",
+            "type": "service",
+            "description": "Service layer for product recommendation algorithms and logic",
+            "dependencies": ["com.gradlemedium200.productcatalog.repository.ProductRepository", "com.gradlemedium200.productcatalog.repository.UserActivityRepository"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "InventoryService",
+            "package": "com.gradlemedium200.productcatalog.service",
+            "type": "service",
+            "description": "Service layer for inventory tracking and stock management",
+            "dependencies": ["com.gradlemedium200.productcatalog.repository.InventoryRepository", "com.gradlemedium200.productcatalog.service.NotificationService"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "NotificationService",
+            "package": "com.gradlemedium200.productcatalog.service",
+            "type": "service",
+            "description": "Service for sending notifications via SNS and SQS for product events",
+            "dependencies": ["com.gradlemedium200.productcatalog.config.AwsConfig"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "ImageService",
+            "package": "com.gradlemedium200.productcatalog.service",
+            "type": "service",
+            "description": "Service for managing product images and S3 storage operations",
+            "dependencies": ["com.gradlemedium200.productcatalog.config.AwsConfig"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "ProductRepository",
+            "package": "com.gradlemedium200.productcatalog.repository",
+            "type": "repository",
+            "description": "Repository interface for product data access operations in DynamoDB",
+            "dependencies": ["com.gradlemedium200.productcatalog.model.Product"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "CategoryRepository",
+            "package": "com.gradlemedium200.productcatalog.repository",
+            "type": "repository",
+            "description": "Repository interface for category data access operations in DynamoDB",
+            "dependencies": ["com.gradlemedium200.productcatalog.model.Category"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "SearchRepository",
+            "package": "com.gradlemedium200.productcatalog.repository",
+            "type": "repository",
+            "description": "Repository for advanced search and filtering operations in DynamoDB",
+            "dependencies": ["com.gradlemedium200.productcatalog.model.Product"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "InventoryRepository",
+            "package": "com.gradlemedium200.productcatalog.repository",
+            "type": "repository",
+            "description": "Repository interface for inventory data access operations in DynamoDB",
+            "dependencies": ["com.gradlemedium200.productcatalog.model.Inventory"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "UserActivityRepository",
+            "package": "com.gradlemedium200.productcatalog.repository",
+            "type": "repository",
+            "description": "Repository for tracking user activity data for recommendations",
+            "dependencies": ["com.gradlemedium200.productcatalog.model.UserActivity"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "Product",
+            "package": "com.gradlemedium200.productcatalog.model",
+            "type": "model",
+            "description": "Entity model representing a product with all its attributes",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "Category",
+            "package": "com.gradlemedium200.productcatalog.model",
+            "type": "model",
+            "description": "Entity model representing a product category",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "Inventory",
+            "package": "com.gradlemedium200.productcatalog.model",
+            "type": "model",
+            "description": "Entity model representing inventory information for products",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "UserActivity",
+            "package": "com.gradlemedium200.productcatalog.model",
+            "type": "model",
+            "description": "Entity model for tracking user interactions with products",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "ProductImage",
+            "package": "com.gradlemedium200.productcatalog.model",
+            "type": "model",
+            "description": "Entity model representing product images and their metadata",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "Price",
+            "package": "com.gradlemedium200.productcatalog.model",
+            "type": "model",
+            "description": "Entity model representing product pricing information",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "ProductDto",
+            "package": "com.gradlemedium200.productcatalog.dto",
+            "type": "dto",
+            "description": "Data transfer object for product information",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "CategoryDto",
+            "package": "com.gradlemedium200.productcatalog.dto",
+            "type": "dto",
+            "description": "Data transfer object for category information",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "SearchRequestDto",
+            "package": "com.gradlemedium200.productcatalog.dto",
+            "type": "dto",
+            "description": "Data transfer object for search request parameters",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "SearchResponseDto",
+            "package": "com.gradlemedium200.productcatalog.dto",
+            "type": "dto",
+            "description": "Data transfer object for search response with results",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "RecommendationDto",
+            "package": "com.gradlemedium200.productcatalog.dto",
+            "type": "dto",
+            "description": "Data transfer object for product recommendations",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "InventoryDto",
+            "package": "com.gradlemedium200.productcatalog.dto",
+            "type": "dto",
+            "description": "Data transfer object for inventory information",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "DynamoDbConfig",
+            "package": "com.gradlemedium200.productcatalog.config",
+            "type": "config",
+            "description": "Configuration class for DynamoDB connection and settings",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "AwsConfig",
+            "package": "com.gradlemedium200.productcatalog.config",
+            "type": "config",
+            "description": "Configuration class for AWS services (SNS, SQS, S3)",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "ProductCatalogApplication",
+            "package": "com.gradlemedium200.productcatalog",
+            "type": "application",
+            "description": "Main Spring Boot application class for ProductCatalog module",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "GlobalExceptionHandler",
+            "package": "com.gradlemedium200.productcatalog.exception",
+            "type": "exception",
+            "description": "Global exception handler for REST API error responses",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "ProductNotFoundException",
+            "package": "com.gradlemedium200.productcatalog.exception",
+            "type": "exception",
+            "description": "Custom exception for product not found scenarios",
+            "dependencies": [],
+            "implements": [],
+            "extends": "RuntimeException"
+        },
+        {
+            "name": "CategoryNotFoundException",
+            "package": "com.gradlemedium200.productcatalog.exception",
+            "type": "exception",
+            "description": "Custom exception for category not found scenarios",
+            "dependencies": [],
+            "implements": [],
+            "extends": "RuntimeException"
+        },
+        {
+            "name": "InsufficientInventoryException",
+            "package": "com.gradlemedium200.productcatalog.exception",
+            "type": "exception",
+            "description": "Custom exception for insufficient inventory scenarios",
+            "dependencies": [],
+            "implements": [],
+            "extends": "RuntimeException"
+        },
+        {
+            "name": "ErrorResponse",
+            "package": "com.gradlemedium200.productcatalog.dto",
+            "type": "dto",
+            "description": "Data transfer object for standardized error responses",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "PaginatedSearchResult",
+            "package": "com.gradlemedium200.productcatalog.dto",
+            "type": "dto",
+            "description": "Data transfer object for paginated search results with metadata",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "ProductMapper",
+            "package": "com.gradlemedium200.productcatalog.mapper",
+            "type": "mapper",
+            "description": "Mapper utility for converting between Product entities and DTOs",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        }
+    ],
+    "configFiles": [
+        {
+            "path": "product-catalog/build.gradle",
+            "description": "Gradle build file for the ProductCatalog module"
+        },
+        {
+            "path": "product-catalog/src/main/resources/application.properties",
+            "description": "Configuration properties for the ProductCatalog module including AWS and DynamoDB settings"
+        },
+        {
+            "path": "product-catalog/src/main/resources/application-dev.properties",
+            "description": "Development environment specific configuration"
+        },
+        {
+            "path": "product-catalog/src/main/resources/application-prod.properties",
+            "description": "Production environment specific configuration"
+        }
+    ],
+    "generationOrder": [
+        "com.gradlemedium200.productcatalog.exception.ProductNotFoundException",
+        "com.gradlemedium200.productcatalog.exception.CategoryNotFoundException",
+        "com.gradlemedium200.productcatalog.exception.InsufficientInventoryException",
+        "com.gradlemedium200.productcatalog.model.Product",
+        "com.gradlemedium200.productcatalog.model.Category",
+        "com.gradlemedium200.productcatalog.model.Inventory",
+        "com.gradlemedium200.productcatalog.model.UserActivity",
+        "com.gradlemedium200.productcatalog.model.ProductImage",
+        "com.gradlemedium200.productcatalog.model.Price",
+        "com.gradlemedium200.productcatalog.dto.ProductDto",
+        "com.gradlemedium200.productcatalog.dto.CategoryDto",
+        "com.gradlemedium200.productcatalog.dto.SearchRequestDto",
+        "com.gradlemedium200.productcatalog.dto.SearchResponseDto",
+        "com.gradlemedium200.productcatalog.dto.RecommendationDto",
+        "com.gradlemedium200.productcatalog.dto.InventoryDto",
+        "com.gradlemedium200.productcatalog.dto.ErrorResponse",
+        "com.gradlemedium200.productcatalog.dto.PaginatedSearchResult",
+        "com.gradlemedium200.productcatalog.mapper.ProductMapper",
+        "com.gradlemedium200.productcatalog.config.DynamoDbConfig",
+        "com.gradlemedium200.productcatalog.config.AwsConfig",
+        "com.gradlemedium200.productcatalog.repository.ProductRepository",
+        "com.gradlemedium200.productcatalog.repository.CategoryRepository",
+        "com.gradlemedium200.productcatalog.repository.SearchRepository",
+        "com.gradlemedium200.productcatalog.repository.InventoryRepository",
+        "com.gradlemedium200.productcatalog.repository.UserActivityRepository",
+        "com.gradlemedium200.productcatalog.service.NotificationService",
+        "com.gradlemedium200.productcatalog.service.ImageService",
+        "com.gradlemedium200.productcatalog.service.ProductService",
+        "com.gradlemedium200.productcatalog.service.CategoryService",
+        "com.gradlemedium200.productcatalog.service.SearchService",
+        "com.gradlemedium200.productcatalog.service.RecommendationService",
+        "com.gradlemedium200.productcatalog.service.InventoryService",
+        "com.gradlemedium200.productcatalog.controller.ProductController",
+        "com.gradlemedium200.productcatalog.controller.CategoryController",
+        "com.gradlemedium200.productcatalog.controller.SearchController",
+        "com.gradlemedium200.productcatalog.controller.RecommendationController",
+        "com.gradlemedium200.productcatalog.controller.InventoryController",
+        "com.gradlemedium200.productcatalog.exception.GlobalExceptionHandler",
+        "com.gradlemedium200.productcatalog.ProductCatalogApplication"
+    ]
+}

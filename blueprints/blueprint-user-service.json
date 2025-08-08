@@ -1,0 +1,383 @@
+{
+    "module": "UserService",
+    "description": "Handles user authentication, authorization, user profile management, and user preferences. Manages user registration, login/logout functionality, password reset, email verification, and user role management. Integrates with Spring Security for authentication and authorization. Stores user data in DynamoDB for scalability and provides RESTful APIs for user-related operations. Includes user session management and JWT token handling.",
+    "file_count": 30,
+    "module_path": "user-service",
+    "internal_dependencies": ["Common"],
+    "external_dependencies": {
+        "spring-boot-starter-web": "2.7.0",
+        "spring-boot-starter-security": "2.7.0",
+        "spring-boot-starter-data-jpa": "2.7.0",
+        "spring-boot-starter-validation": "2.7.0",
+        "spring-boot-starter-test": "2.7.0",
+        "junit": "4.13.2",
+        "aws-java-sdk-dynamodb": "1.12.261",
+        "aws-java-sdk-sns": "1.12.261",
+        "aws-java-sdk-sqs": "1.12.261",
+        "jjwt": "0.9.1",
+        "spring-security-crypto": "5.7.2",
+        "commons-validator": "1.7"
+    },
+    "classes": [
+        {
+            "name": "UserController",
+            "package": "com.gradlemedium200.userservice.controller",
+            "type": "controller",
+            "description": "REST controller handling user-related HTTP requests including registration, authentication, profile management, and user preferences",
+            "dependencies": ["com.gradlemedium200.userservice.service.UserService", "com.gradlemedium200.userservice.service.AuthService", "com.gradlemedium200.userservice.dto.UserDto", "com.gradlemedium200.userservice.dto.AuthRequest", "com.gradlemedium200.userservice.dto.AuthResponse"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "AuthController",
+            "package": "com.gradlemedium200.userservice.controller",
+            "type": "controller",
+            "description": "REST controller handling authentication and authorization requests including login, logout, token refresh, and password reset",
+            "dependencies": ["com.gradlemedium200.userservice.service.AuthService", "com.gradlemedium200.userservice.service.TokenService", "com.gradlemedium200.userservice.dto.AuthRequest", "com.gradlemedium200.userservice.dto.AuthResponse"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "UserService",
+            "package": "com.gradlemedium200.userservice.service",
+            "type": "service",
+            "description": "Service layer handling business logic for user management including profile updates, user preferences, and user data validation",
+            "dependencies": ["com.gradlemedium200.userservice.repository.UserRepository", "com.gradlemedium200.userservice.model.User", "com.gradlemedium200.userservice.dto.UserDto", "com.gradlemedium200.userservice.service.NotificationService"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "AuthService",
+            "package": "com.gradlemedium200.userservice.service",
+            "type": "service",
+            "description": "Service handling authentication logic including user registration, login validation, password management, and email verification",
+            "dependencies": ["com.gradlemedium200.userservice.repository.UserRepository", "com.gradlemedium200.userservice.service.TokenService", "com.gradlemedium200.userservice.service.EmailService", "com.gradlemedium200.userservice.model.User", "com.gradlemedium200.userservice.security.PasswordEncoder"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "TokenService",
+            "package": "com.gradlemedium200.userservice.service",
+            "type": "service",
+            "description": "Service managing JWT token creation, validation, refresh, and expiration for user sessions",
+            "dependencies": ["com.gradlemedium200.userservice.model.User", "com.gradlemedium200.userservice.security.JwtUtil"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "EmailService",
+            "package": "com.gradlemedium200.userservice.service",
+            "type": "service",
+            "description": "Service handling email operations including verification emails, password reset emails, and notifications via AWS SNS",
+            "dependencies": ["com.gradlemedium200.userservice.config.AwsSnsConfig", "com.gradlemedium200.userservice.model.EmailTemplate"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "NotificationService",
+            "package": "com.gradlemedium200.userservice.service",
+            "type": "service",
+            "description": "Service managing user notifications and messaging through AWS SQS and SNS integration",
+            "dependencies": ["com.gradlemedium200.userservice.config.AwsSqsConfig", "com.gradlemedium200.userservice.config.AwsSnsConfig", "com.gradlemedium200.userservice.model.Notification"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "UserRepository",
+            "package": "com.gradlemedium200.userservice.repository",
+            "type": "repository",
+            "description": "Repository interface for user data access operations with DynamoDB integration",
+            "dependencies": ["com.gradlemedium200.userservice.model.User"],
+            "implements": ["org.springframework.data.repository.CrudRepository"],
+            "extends": ""
+        },
+        {
+            "name": "UserRoleRepository",
+            "package": "com.gradlemedium200.userservice.repository",
+            "type": "repository",
+            "description": "Repository interface for user role management and access control data operations",
+            "dependencies": ["com.gradlemedium200.userservice.model.UserRole"],
+            "implements": ["org.springframework.data.repository.CrudRepository"],
+            "extends": ""
+        },
+        {
+            "name": "UserSessionRepository",
+            "package": "com.gradlemedium200.userservice.repository",
+            "type": "repository",
+            "description": "Repository interface for managing user session data and tracking active sessions",
+            "dependencies": ["com.gradlemedium200.userservice.model.UserSession"],
+            "implements": ["org.springframework.data.repository.CrudRepository"],
+            "extends": ""
+        },
+        {
+            "name": "User",
+            "package": "com.gradlemedium200.userservice.model",
+            "type": "model",
+            "description": "Entity model representing a user with all profile information, credentials, and preferences",
+            "dependencies": ["com.gradlemedium200.userservice.model.UserRole", "com.gradlemedium200.userservice.model.UserPreference"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "UserRole",
+            "package": "com.gradlemedium200.userservice.model",
+            "type": "model",
+            "description": "Entity model representing user roles and permissions for authorization",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "UserSession",
+            "package": "com.gradlemedium200.userservice.model",
+            "type": "model",
+            "description": "Entity model representing active user sessions with token and expiration information",
+            "dependencies": ["com.gradlemedium200.userservice.model.User"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "UserPreference",
+            "package": "com.gradlemedium200.userservice.model",
+            "type": "model",
+            "description": "Entity model storing user preferences and settings",
+            "dependencies": ["com.gradlemedium200.userservice.model.User"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "EmailTemplate",
+            "package": "com.gradlemedium200.userservice.model",
+            "type": "model",
+            "description": "Entity model representing email templates for various notification types",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "Notification",
+            "package": "com.gradlemedium200.userservice.model",
+            "type": "model",
+            "description": "Entity model representing notifications to be sent to users",
+            "dependencies": ["com.gradlemedium200.userservice.model.User"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "UserDto",
+            "package": "com.gradlemedium200.userservice.dto",
+            "type": "dto",
+            "description": "Data transfer object for user information in API requests and responses",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "AuthRequest",
+            "package": "com.gradlemedium200.userservice.dto",
+            "type": "dto",
+            "description": "Data transfer object for authentication requests containing credentials",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "AuthResponse",
+            "package": "com.gradlemedium200.userservice.dto",
+            "type": "dto",
+            "description": "Data transfer object for authentication responses containing tokens and user info",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "UserRegistrationRequest",
+            "package": "com.gradlemedium200.userservice.dto",
+            "type": "dto",
+            "description": "Data transfer object for user registration requests",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "PasswordResetRequest",
+            "package": "com.gradlemedium200.userservice.dto",
+            "type": "dto",
+            "description": "Data transfer object for password reset requests",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "SecurityConfig",
+            "package": "com.gradlemedium200.userservice.config",
+            "type": "configuration",
+            "description": "Spring Security configuration class defining authentication and authorization rules",
+            "dependencies": ["com.gradlemedium200.userservice.security.JwtAuthenticationFilter", "com.gradlemedium200.userservice.security.CustomUserDetailsService"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "DynamoDbConfig",
+            "package": "com.gradlemedium200.userservice.config",
+            "type": "configuration",
+            "description": "Configuration class for DynamoDB client and table setup",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "AwsSnsConfig",
+            "package": "com.gradlemedium200.userservice.config",
+            "type": "configuration",
+            "description": "Configuration class for AWS SNS client setup and topic management",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "AwsSqsConfig",
+            "package": "com.gradlemedium200.userservice.config",
+            "type": "configuration",
+            "description": "Configuration class for AWS SQS client setup and queue management",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "JwtUtil",
+            "package": "com.gradlemedium200.userservice.security",
+            "type": "utility",
+            "description": "Utility class for JWT token operations including creation, validation, and parsing",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "PasswordEncoder",
+            "package": "com.gradlemedium200.userservice.security",
+            "type": "utility",
+            "description": "Utility class for password hashing and validation using Spring Security crypto",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "JwtAuthenticationFilter",
+            "package": "com.gradlemedium200.userservice.security",
+            "type": "filter",
+            "description": "Authentication filter for validating JWT tokens in incoming requests",
+            "dependencies": ["com.gradlemedium200.userservice.security.JwtUtil", "com.gradlemedium200.userservice.security.CustomUserDetailsService"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "CustomUserDetailsService",
+            "package": "com.gradlemedium200.userservice.security",
+            "type": "service",
+            "description": "Custom implementation of UserDetailsService for Spring Security integration",
+            "dependencies": ["com.gradlemedium200.userservice.repository.UserRepository", "com.gradlemedium200.userservice.model.User"],
+            "implements": ["org.springframework.security.core.userdetails.UserDetailsService"],
+            "extends": ""
+        },
+        {
+            "name": "UserNotFoundException",
+            "package": "com.gradlemedium200.userservice.exception",
+            "type": "exception",
+            "description": "Custom exception thrown when a user is not found in the system",
+            "dependencies": [],
+            "implements": [],
+            "extends": "java.lang.RuntimeException"
+        },
+        {
+            "name": "InvalidCredentialsException",
+            "package": "com.gradlemedium200.userservice.exception",
+            "type": "exception",
+            "description": "Custom exception thrown when invalid credentials are provided during authentication",
+            "dependencies": [],
+            "implements": [],
+            "extends": "java.lang.RuntimeException"
+        },
+        {
+            "name": "GlobalExceptionHandler",
+            "package": "com.gradlemedium200.userservice.exception",
+            "type": "exception",
+            "description": "Global exception handler for handling and formatting application exceptions",
+            "dependencies": ["com.gradlemedium200.userservice.exception.UserNotFoundException", "com.gradlemedium200.userservice.exception.InvalidCredentialsException"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "UserValidationUtil",
+            "package": "com.gradlemedium200.userservice.util",
+            "type": "utility",
+            "description": "Utility class for user data validation operations",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "DateTimeUtil",
+            "package": "com.gradlemedium200.userservice.util",
+            "type": "utility",
+            "description": "Utility class for date and time operations",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        }
+    ],
+    "configFiles": [
+        {
+            "path": "user-service/build.gradle",
+            "description": "Gradle build file for the UserService module with dependencies and build configuration"
+        },
+        {
+            "path": "user-service/src/main/resources/application.yml",
+            "description": "Main application configuration file with Spring Boot and AWS settings"
+        },
+        {
+            "path": "user-service/src/main/resources/application-dev.yml",
+            "description": "Development environment specific configuration"
+        },
+        {
+            "path": "user-service/src/main/resources/application-prod.yml",
+            "description": "Production environment specific configuration"
+        }
+    ],
+    "generationOrder": [
+        "com.gradlemedium200.userservice.model.UserRole",
+        "com.gradlemedium200.userservice.model.EmailTemplate",
+        "com.gradlemedium200.userservice.model.UserPreference",
+        "com.gradlemedium200.userservice.model.User",
+        "com.gradlemedium200.userservice.model.UserSession",
+        "com.gradlemedium200.userservice.model.Notification",
+        "com.gradlemedium200.userservice.dto.UserDto",
+        "com.gradlemedium200.userservice.dto.AuthRequest",
+        "com.gradlemedium200.userservice.dto.AuthResponse",
+        "com.gradlemedium200.userservice.dto.UserRegistrationRequest",
+        "com.gradlemedium200.userservice.dto.PasswordResetRequest",
+        "com.gradlemedium200.userservice.exception.UserNotFoundException",
+        "com.gradlemedium200.userservice.exception.InvalidCredentialsException",
+        "com.gradlemedium200.userservice.exception.GlobalExceptionHandler",
+        "com.gradlemedium200.userservice.util.UserValidationUtil",
+        "com.gradlemedium200.userservice.util.DateTimeUtil",
+        "com.gradlemedium200.userservice.security.JwtUtil",
+        "com.gradlemedium200.userservice.security.PasswordEncoder",
+        "com.gradlemedium200.userservice.config.DynamoDbConfig",
+        "com.gradlemedium200.userservice.config.AwsSnsConfig",
+        "com.gradlemedium200.userservice.config.AwsSqsConfig",
+        "com.gradlemedium200.userservice.repository.UserRepository",
+        "com.gradlemedium200.userservice.repository.UserRoleRepository",
+        "com.gradlemedium200.userservice.repository.UserSessionRepository",
+        "com.gradlemedium200.userservice.security.CustomUserDetailsService",
+        "com.gradlemedium200.userservice.security.JwtAuthenticationFilter",
+        "com.gradlemedium200.userservice.config.SecurityConfig",
+        "com.gradlemedium200.userservice.service.TokenService",
+        "com.gradlemedium200.userservice.service.EmailService",
+        "com.gradlemedium200.userservice.service.NotificationService",
+        "com.gradlemedium200.userservice.service.AuthService",
+        "com.gradlemedium200.userservice.service.UserService",
+        "com.gradlemedium200.userservice.controller.AuthController",
+        "com.gradlemedium200.userservice.controller.UserController"
+    ]
+}

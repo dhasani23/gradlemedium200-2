@@ -1,0 +1,777 @@
+[
+    {
+        "name": "ProductNotFoundException",
+        "package": "com.gradlemedium200.productcatalog.exception",
+        "type": "exception",
+        "description": "Custom exception thrown when a product is not found in the catalog",
+        "dependencies": [],
+        "implements": [],
+        "extends": "RuntimeException",
+        "fields": [
+            {
+                "name": "productId",
+                "type": "String",
+                "description": "The ID of the product that was not found"
+            }
+        ],
+        "methods": [
+            {
+                "name": "ProductNotFoundException",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "String"
+                    }
+                ],
+                "description": "Constructor with product ID"
+            },
+            {
+                "name": "ProductNotFoundException",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "message",
+                        "type": "String"
+                    }
+                ],
+                "description": "Constructor with custom message"
+            },
+            {
+                "name": "getProductId",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get the product ID that was not found"
+            }
+        ]
+    },
+    {
+        "name": "CategoryNotFoundException",
+        "package": "com.gradlemedium200.productcatalog.exception",
+        "type": "exception",
+        "description": "Custom exception thrown when a category is not found",
+        "dependencies": [],
+        "implements": [],
+        "extends": "RuntimeException",
+        "fields": [
+            {
+                "name": "categoryId",
+                "type": "String",
+                "description": "The ID of the category that was not found"
+            }
+        ],
+        "methods": [
+            {
+                "name": "CategoryNotFoundException",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "categoryId",
+                        "type": "String"
+                    }
+                ],
+                "description": "Constructor with category ID"
+            },
+            {
+                "name": "CategoryNotFoundException",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "message",
+                        "type": "String"
+                    }
+                ],
+                "description": "Constructor with custom message"
+            },
+            {
+                "name": "getCategoryId",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get the category ID that was not found"
+            }
+        ]
+    },
+    {
+        "name": "InsufficientInventoryException",
+        "package": "com.gradlemedium200.productcatalog.exception",
+        "type": "exception",
+        "description": "Custom exception thrown when there is insufficient inventory for a product",
+        "dependencies": [],
+        "implements": [],
+        "extends": "RuntimeException",
+        "fields": [
+            {
+                "name": "productId",
+                "type": "String",
+                "description": "The ID of the product with insufficient inventory"
+            },
+            {
+                "name": "requestedQuantity",
+                "type": "int",
+                "description": "The requested quantity that caused the exception"
+            },
+            {
+                "name": "availableQuantity",
+                "type": "int",
+                "description": "The available quantity in inventory"
+            }
+        ],
+        "methods": [
+            {
+                "name": "InsufficientInventoryException",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "String"
+                    },
+                    {
+                        "name": "requestedQuantity",
+                        "type": "int"
+                    },
+                    {
+                        "name": "availableQuantity",
+                        "type": "int"
+                    }
+                ],
+                "description": "Constructor with inventory details"
+            },
+            {
+                "name": "getProductId",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get the product ID"
+            },
+            {
+                "name": "getRequestedQuantity",
+                "returnType": "int",
+                "parameters": [],
+                "description": "Get the requested quantity"
+            },
+            {
+                "name": "getAvailableQuantity",
+                "returnType": "int",
+                "parameters": [],
+                "description": "Get the available quantity"
+            }
+        ]
+    },
+    {
+        "name": "Product",
+        "package": "com.gradlemedium200.productcatalog.model",
+        "type": "model",
+        "description": "Entity model representing a product with all its attributes including DynamoDB annotations",
+        "dependencies": ["com.amazonaws.services.dynamodbv2.datamodeling.DynamoDBTable", "com.amazonaws.services.dynamodbv2.datamodeling.DynamoDBHashKey"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "productId",
+                "type": "String",
+                "description": "Unique identifier for the product"
+            },
+            {
+                "name": "name",
+                "type": "String",
+                "description": "Product name"
+            },
+            {
+                "name": "description",
+                "type": "String",
+                "description": "Detailed product description"
+            },
+            {
+                "name": "categoryId",
+                "type": "String",
+                "description": "ID of the category this product belongs to"
+            },
+            {
+                "name": "price",
+                "type": "BigDecimal",
+                "description": "Product price"
+            },
+            {
+                "name": "currency",
+                "type": "String",
+                "description": "Currency code for the price"
+            },
+            {
+                "name": "sku",
+                "type": "String",
+                "description": "Stock Keeping Unit identifier"
+            },
+            {
+                "name": "brand",
+                "type": "String",
+                "description": "Product brand"
+            },
+            {
+                "name": "imageUrls",
+                "type": "List<String>",
+                "description": "List of product image URLs"
+            },
+            {
+                "name": "tags",
+                "type": "Set<String>",
+                "description": "Product tags for search and categorization"
+            },
+            {
+                "name": "status",
+                "type": "String",
+                "description": "Product status (ACTIVE, INACTIVE, DISCONTINUED)"
+            },
+            {
+                "name": "createdAt",
+                "type": "LocalDateTime",
+                "description": "Product creation timestamp"
+            },
+            {
+                "name": "updatedAt",
+                "type": "LocalDateTime",
+                "description": "Product last update timestamp"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getProductId",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get product ID"
+            },
+            {
+                "name": "setProductId",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "String"
+                    }
+                ],
+                "description": "Set product ID"
+            },
+            {
+                "name": "getName",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get product name"
+            },
+            {
+                "name": "setName",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "name",
+                        "type": "String"
+                    }
+                ],
+                "description": "Set product name"
+            },
+            {
+                "name": "isActive",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Check if product is active"
+            }
+        ]
+    },
+    {
+        "name": "Category",
+        "package": "com.gradlemedium200.productcatalog.model",
+        "type": "model",
+        "description": "Entity model representing a product category with hierarchical structure",
+        "dependencies": ["com.amazonaws.services.dynamodbv2.datamodeling.DynamoDBTable"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "categoryId",
+                "type": "String",
+                "description": "Unique identifier for the category"
+            },
+            {
+                "name": "name",
+                "type": "String",
+                "description": "Category name"
+            },
+            {
+                "name": "description",
+                "type": "String",
+                "description": "Category description"
+            },
+            {
+                "name": "parentCategoryId",
+                "type": "String",
+                "description": "ID of parent category for hierarchical structure"
+            },
+            {
+                "name": "level",
+                "type": "int",
+                "description": "Category level in hierarchy (0 = root)"
+            },
+            {
+                "name": "sortOrder",
+                "type": "int",
+                "description": "Sort order for category display"
+            },
+            {
+                "name": "isActive",
+                "type": "boolean",
+                "description": "Whether category is active"
+            },
+            {
+                "name": "createdAt",
+                "type": "LocalDateTime",
+                "description": "Category creation timestamp"
+            },
+            {
+                "name": "updatedAt",
+                "type": "LocalDateTime",
+                "description": "Category last update timestamp"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getCategoryId",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get category ID"
+            },
+            {
+                "name": "setCategoryId",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "categoryId",
+                        "type": "String"
+                    }
+                ],
+                "description": "Set category ID"
+            },
+            {
+                "name": "getName",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get category name"
+            },
+            {
+                "name": "setName",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "name",
+                        "type": "String"
+                    }
+                ],
+                "description": "Set category name"
+            },
+            {
+                "name": "isRootCategory",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Check if category is root level"
+            }
+        ]
+    },
+    {
+        "name": "Inventory",
+        "package": "com.gradlemedium200.productcatalog.model",
+        "type": "model",
+        "description": "Entity model representing inventory information for products with stock tracking",
+        "dependencies": ["com.amazonaws.services.dynamodbv2.datamodeling.DynamoDBTable"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "inventoryId",
+                "type": "String",
+                "description": "Unique identifier for inventory record"
+            },
+            {
+                "name": "productId",
+                "type": "String",
+                "description": "ID of the product this inventory tracks"
+            },
+            {
+                "name": "warehouseId",
+                "type": "String",
+                "description": "ID of the warehouse where inventory is stored"
+            },
+            {
+                "name": "quantityAvailable",
+                "type": "int",
+                "description": "Available quantity in stock"
+            },
+            {
+                "name": "quantityReserved",
+                "type": "int",
+                "description": "Reserved quantity for pending orders"
+            },
+            {
+                "name": "reorderLevel",
+                "type": "int",
+                "description": "Minimum stock level that triggers reorder"
+            },
+            {
+                "name": "maxStockLevel",
+                "type": "int",
+                "description": "Maximum stock level"
+            },
+            {
+                "name": "lastRestockedAt",
+                "type": "LocalDateTime",
+                "description": "Last restock timestamp"
+            },
+            {
+                "name": "updatedAt",
+                "type": "LocalDateTime",
+                "description": "Last inventory update timestamp"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getInventoryId",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get inventory ID"
+            },
+            {
+                "name": "setInventoryId",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "inventoryId",
+                        "type": "String"
+                    }
+                ],
+                "description": "Set inventory ID"
+            },
+            {
+                "name": "getTotalAvailable",
+                "returnType": "int",
+                "parameters": [],
+                "description": "Get total available quantity (available - reserved)"
+            },
+            {
+                "name": "isLowStock",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Check if inventory is below reorder level"
+            },
+            {
+                "name": "reserveQuantity",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "quantity",
+                        "type": "int"
+                    }
+                ],
+                "description": "Reserve specified quantity if available"
+            }
+        ]
+    },
+    {
+        "name": "UserActivity",
+        "package": "com.gradlemedium200.productcatalog.model",
+        "type": "model",
+        "description": "Entity model for tracking user interactions with products for recommendation engine",
+        "dependencies": ["com.amazonaws.services.dynamodbv2.datamodeling.DynamoDBTable"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "activityId",
+                "type": "String",
+                "description": "Unique identifier for the activity record"
+            },
+            {
+                "name": "userId",
+                "type": "String",
+                "description": "ID of the user who performed the activity"
+            },
+            {
+                "name": "productId",
+                "type": "String",
+                "description": "ID of the product involved in the activity"
+            },
+            {
+                "name": "activityType",
+                "type": "String",
+                "description": "Type of activity (VIEW, PURCHASE, ADD_TO_CART, WISHLIST, SEARCH)"
+            },
+            {
+                "name": "categoryId",
+                "type": "String",
+                "description": "Category of the product for activity tracking"
+            },
+            {
+                "name": "sessionId",
+                "type": "String",
+                "description": "User session ID when activity occurred"
+            },
+            {
+                "name": "deviceType",
+                "type": "String",
+                "description": "Type of device used (MOBILE, DESKTOP, TABLET)"
+            },
+            {
+                "name": "timestamp",
+                "type": "LocalDateTime",
+                "description": "When the activity occurred"
+            },
+            {
+                "name": "metadata",
+                "type": "Map<String, String>",
+                "description": "Additional metadata about the activity"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getActivityId",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get activity ID"
+            },
+            {
+                "name": "setActivityId",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "activityId",
+                        "type": "String"
+                    }
+                ],
+                "description": "Set activity ID"
+            },
+            {
+                "name": "getUserId",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get user ID"
+            },
+            {
+                "name": "setUserId",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "String"
+                    }
+                ],
+                "description": "Set user ID"
+            },
+            {
+                "name": "isRecentActivity",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "hours",
+                        "type": "int"
+                    }
+                ],
+                "description": "Check if activity occurred within specified hours"
+            }
+        ]
+    },
+    {
+        "name": "ProductImage",
+        "package": "com.gradlemedium200.productcatalog.model",
+        "type": "model",
+        "description": "Entity model representing product images and their metadata stored in S3",
+        "dependencies": ["com.amazonaws.services.dynamodbv2.datamodeling.DynamoDBTable"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "imageId",
+                "type": "String",
+                "description": "Unique identifier for the image"
+            },
+            {
+                "name": "productId",
+                "type": "String",
+                "description": "ID of the product this image belongs to"
+            },
+            {
+                "name": "imageUrl",
+                "type": "String",
+                "description": "S3 URL of the image"
+            },
+            {
+                "name": "imageType",
+                "type": "String",
+                "description": "Type of image (PRIMARY, THUMBNAIL, GALLERY, ZOOM)"
+            },
+            {
+                "name": "altText",
+                "type": "String",
+                "description": "Alternative text for accessibility"
+            },
+            {
+                "name": "sortOrder",
+                "type": "int",
+                "description": "Display order of the image"
+            },
+            {
+                "name": "width",
+                "type": "int",
+                "description": "Image width in pixels"
+            },
+            {
+                "name": "height",
+                "type": "int",
+                "description": "Image height in pixels"
+            },
+            {
+                "name": "fileSize",
+                "type": "long",
+                "description": "Image file size in bytes"
+            },
+            {
+                "name": "uploadedAt",
+                "type": "LocalDateTime",
+                "description": "Image upload timestamp"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getImageId",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get image ID"
+            },
+            {
+                "name": "setImageId",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "imageId",
+                        "type": "String"
+                    }
+                ],
+                "description": "Set image ID"
+            },
+            {
+                "name": "getImageUrl",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get image URL"
+            },
+            {
+                "name": "setImageUrl",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "imageUrl",
+                        "type": "String"
+                    }
+                ],
+                "description": "Set image URL"
+            },
+            {
+                "name": "isPrimaryImage",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Check if this is the primary product image"
+            }
+        ]
+    },
+    {
+        "name": "Price",
+        "package": "com.gradlemedium200.productcatalog.model",
+        "type": "model",
+        "description": "Entity model representing product pricing information with support for multiple pricing tiers",
+        "dependencies": ["com.amazonaws.services.dynamodbv2.datamodeling.DynamoDBTable"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "priceId",
+                "type": "String",
+                "description": "Unique identifier for the price record"
+            },
+            {
+                "name": "productId",
+                "type": "String",
+                "description": "ID of the product this price applies to"
+            },
+            {
+                "name": "priceType",
+                "type": "String",
+                "description": "Type of price (REGULAR, SALE, BULK, MEMBER)"
+            },
+            {
+                "name": "basePrice",
+                "type": "BigDecimal",
+                "description": "Base price amount"
+            },
+            {
+                "name": "salePrice",
+                "type": "BigDecimal",
+                "description": "Sale price if applicable"
+            },
+            {
+                "name": "currency",
+                "type": "String",
+                "description": "Currency code (USD, EUR, etc.)"
+            },
+            {
+                "name": "validFrom",
+                "type": "LocalDateTime",
+                "description": "Price validity start date"
+            },
+            {
+                "name": "validTo",
+                "type": "LocalDateTime",
+                "description": "Price validity end date"
+            },
+            {
+                "name": "minQuantity",
+                "type": "int",
+                "description": "Minimum quantity for this price tier"
+            },
+            {
+                "name": "maxQuantity",
+                "type": "int",
+                "description": "Maximum quantity for this price tier"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getPriceId",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get price ID"
+            },
+            {
+                "name": "setPriceId",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "priceId",
+                        "type": "String"
+                    }
+                ],
+                "description": "Set price ID"
+            },
+            {
+                "name": "getEffectivePrice",
+                "returnType": "BigDecimal",
+                "parameters": [],
+                "description": "Get the effective price (sale price if available, otherwise base price)"
+            },
+            {
+                "name": "isValidPrice",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Check if price is currently valid based on date range"
+            },
+            {
+                "name": "isOnSale",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Check if product is currently on sale"
+            }
+        ]
+    }
+]

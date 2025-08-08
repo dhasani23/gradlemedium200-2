@@ -1,0 +1,628 @@
+[
+    {
+        "name": "GradleMedium200Application",
+        "package": "com.gradlemedium200",
+        "type": "application",
+        "description": "Main Spring Boot application class that bootstraps the entire e-commerce platform",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "main",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "args",
+                        "type": "String[]"
+                    }
+                ],
+                "description": "Main method to start the Spring Boot application"
+            }
+        ]
+    },
+    {
+        "name": "GlobalConfiguration",
+        "package": "com.gradlemedium200.config",
+        "type": "configuration",
+        "description": "Global configuration class for application-wide settings and bean definitions",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "applicationName",
+                "type": "String",
+                "description": "Application name from properties"
+            },
+            {
+                "name": "applicationVersion",
+                "type": "String",
+                "description": "Application version from properties"
+            }
+        ],
+        "methods": [
+            {
+                "name": "objectMapper",
+                "returnType": "ObjectMapper",
+                "parameters": [],
+                "description": "Creates and configures ObjectMapper bean for JSON processing"
+            },
+            {
+                "name": "taskExecutor",
+                "returnType": "TaskExecutor",
+                "parameters": [],
+                "description": "Creates thread pool task executor for async operations"
+            },
+            {
+                "name": "corsConfigurationSource",
+                "returnType": "CorsConfigurationSource",
+                "parameters": [],
+                "description": "Configures CORS settings for cross-origin requests"
+            }
+        ]
+    },
+    {
+        "name": "SecurityConfiguration",
+        "package": "com.gradlemedium200.config",
+        "type": "configuration",
+        "description": "Security configuration for authentication and authorization across the platform",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "jwtSecret",
+                "type": "String",
+                "description": "JWT secret key for token validation"
+            },
+            {
+                "name": "tokenExpiration",
+                "type": "long",
+                "description": "JWT token expiration time in milliseconds"
+            }
+        ],
+        "methods": [
+            {
+                "name": "passwordEncoder",
+                "returnType": "PasswordEncoder",
+                "parameters": [],
+                "description": "Creates BCrypt password encoder bean"
+            },
+            {
+                "name": "authenticationManager",
+                "returnType": "AuthenticationManager",
+                "parameters": [
+                    {
+                        "name": "config",
+                        "type": "AuthenticationConfiguration"
+                    }
+                ],
+                "description": "Creates authentication manager bean"
+            },
+            {
+                "name": "filterChain",
+                "returnType": "SecurityFilterChain",
+                "parameters": [
+                    {
+                        "name": "http",
+                        "type": "HttpSecurity"
+                    }
+                ],
+                "description": "Configures HTTP security filter chain"
+            }
+        ]
+    },
+    {
+        "name": "AwsConfiguration",
+        "package": "com.gradlemedium200.config",
+        "type": "configuration",
+        "description": "AWS services configuration for SNS, SQS, and DynamoDB integration",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "region",
+                "type": "String",
+                "description": "AWS region for service connections"
+            },
+            {
+                "name": "accessKey",
+                "type": "String",
+                "description": "AWS access key ID"
+            },
+            {
+                "name": "secretKey",
+                "type": "String",
+                "description": "AWS secret access key"
+            }
+        ],
+        "methods": [
+            {
+                "name": "amazonSNS",
+                "returnType": "AmazonSNS",
+                "parameters": [],
+                "description": "Creates Amazon SNS client bean"
+            },
+            {
+                "name": "amazonSQS",
+                "returnType": "AmazonSQS",
+                "parameters": [],
+                "description": "Creates Amazon SQS client bean"
+            },
+            {
+                "name": "amazonDynamoDB",
+                "returnType": "AmazonDynamoDB",
+                "parameters": [],
+                "description": "Creates Amazon DynamoDB client bean"
+            },
+            {
+                "name": "awsCredentialsProvider",
+                "returnType": "AWSCredentialsProvider",
+                "parameters": [],
+                "description": "Creates AWS credentials provider"
+            }
+        ]
+    },
+    {
+        "name": "ApiGatewayController",
+        "package": "com.gradlemedium200.controller",
+        "type": "controller",
+        "description": "Main API gateway controller that routes requests to appropriate services",
+        "dependencies": ["com.gradlemedium200.service.OrchestrationService", "com.gradlemedium200.service.HealthCheckService"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "orchestrationService",
+                "type": "OrchestrationService",
+                "description": "Service for orchestrating cross-module operations"
+            },
+            {
+                "name": "healthCheckService",
+                "type": "HealthCheckService",
+                "description": "Service for checking application health"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getUsers",
+                "returnType": "ResponseEntity<ApiResponse>",
+                "parameters": [
+                    {
+                        "name": "page",
+                        "type": "int"
+                    },
+                    {
+                        "name": "size",
+                        "type": "int"
+                    }
+                ],
+                "description": "Gateway endpoint for retrieving users from UserService"
+            },
+            {
+                "name": "getProducts",
+                "returnType": "ResponseEntity<ApiResponse>",
+                "parameters": [
+                    {
+                        "name": "category",
+                        "type": "String"
+                    },
+                    {
+                        "name": "page",
+                        "type": "int"
+                    }
+                ],
+                "description": "Gateway endpoint for retrieving products from ProductCatalog"
+            },
+            {
+                "name": "getOrders",
+                "returnType": "ResponseEntity<ApiResponse>",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "String"
+                    }
+                ],
+                "description": "Gateway endpoint for retrieving orders from OrderService"
+            },
+            {
+                "name": "getHealth",
+                "returnType": "ResponseEntity<HealthStatus>",
+                "parameters": [],
+                "description": "Gateway endpoint for overall system health check"
+            }
+        ]
+    },
+    {
+        "name": "OrchestrationService",
+        "package": "com.gradlemedium200.service",
+        "type": "service",
+        "description": "Service that orchestrates interactions between different modules and services",
+        "dependencies": ["com.gradlemedium200.service.ModuleCoordinationService", "com.gradlemedium200.service.EventPublisherService"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "moduleCoordinationService",
+                "type": "ModuleCoordinationService",
+                "description": "Service for coordinating between modules"
+            },
+            {
+                "name": "eventPublisherService",
+                "type": "EventPublisherService",
+                "description": "Service for publishing events"
+            },
+            {
+                "name": "circuitBreaker",
+                "type": "CircuitBreaker",
+                "description": "Circuit breaker for fault tolerance"
+            }
+        ],
+        "methods": [
+            {
+                "name": "processUserRequest",
+                "returnType": "ApiResponse",
+                "parameters": [
+                    {
+                        "name": "requestType",
+                        "type": "String"
+                    },
+                    {
+                        "name": "requestData",
+                        "type": "Object"
+                    }
+                ],
+                "description": "Orchestrates user-related requests across multiple services"
+            },
+            {
+                "name": "processOrderWorkflow",
+                "returnType": "ApiResponse",
+                "parameters": [
+                    {
+                        "name": "orderData",
+                        "type": "Object"
+                    }
+                ],
+                "description": "Orchestrates the complete order workflow across services"
+            },
+            {
+                "name": "handleServiceEvent",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "eventType",
+                        "type": "String"
+                    },
+                    {
+                        "name": "eventData",
+                        "type": "Object"
+                    }
+                ],
+                "description": "Handles events from various services and coordinates responses"
+            },
+            {
+                "name": "initiateGracefulShutdown",
+                "returnType": "void",
+                "parameters": [],
+                "description": "Initiates graceful shutdown procedure for all services"
+            }
+        ]
+    },
+    {
+        "name": "ModuleCoordinationService",
+        "package": "com.gradlemedium200.service",
+        "type": "service",
+        "description": "Service responsible for coordinating communication between internal modules",
+        "dependencies": ["com.gradlemedium200.client.UserServiceClient", "com.gradlemedium200.client.ProductCatalogClient", "com.gradlemedium200.client.OrderServiceClient", "com.gradlemedium200.client.NotificationServiceClient"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "userServiceClient",
+                "type": "UserServiceClient",
+                "description": "Client for user service operations"
+            },
+            {
+                "name": "productCatalogClient",
+                "type": "ProductCatalogClient",
+                "description": "Client for product catalog operations"
+            },
+            {
+                "name": "orderServiceClient",
+                "type": "OrderServiceClient",
+                "description": "Client for order service operations"
+            },
+            {
+                "name": "notificationServiceClient",
+                "type": "NotificationServiceClient",
+                "description": "Client for notification service operations"
+            }
+        ],
+        "methods": [
+            {
+                "name": "coordinateUserRegistration",
+                "returnType": "Object",
+                "parameters": [
+                    {
+                        "name": "userData",
+                        "type": "Object"
+                    }
+                ],
+                "description": "Coordinates user registration across multiple services"
+            },
+            {
+                "name": "coordinateOrderPlacement",
+                "returnType": "Object",
+                "parameters": [
+                    {
+                        "name": "orderRequest",
+                        "type": "Object"
+                    }
+                ],
+                "description": "Coordinates order placement workflow"
+            },
+            {
+                "name": "fetchAggregatedData",
+                "returnType": "Object",
+                "parameters": [
+                    {
+                        "name": "dataType",
+                        "type": "String"
+                    },
+                    {
+                        "name": "filters",
+                        "type": "Map<String, Object>"
+                    }
+                ],
+                "description": "Fetches and aggregates data from multiple services"
+            },
+            {
+                "name": "validateCrossServiceConstraints",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "operation",
+                        "type": "String"
+                    },
+                    {
+                        "name": "data",
+                        "type": "Object"
+                    }
+                ],
+                "description": "Validates constraints that span multiple services"
+            }
+        ]
+    },
+    {
+        "name": "EventPublisherService",
+        "package": "com.gradlemedium200.service",
+        "type": "service",
+        "description": "Service for publishing events to AWS SNS and SQS for inter-service communication",
+        "dependencies": ["com.gradlemedium200.aws.SnsPublisher", "com.gradlemedium200.aws.SqsPublisher"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "snsPublisher",
+                "type": "SnsPublisher",
+                "description": "SNS publisher for notifications"
+            },
+            {
+                "name": "sqsPublisher",
+                "type": "SqsPublisher",
+                "description": "SQS publisher for message queuing"
+            },
+            {
+                "name": "eventMapping",
+                "type": "Map<String, String>",
+                "description": "Mapping of event types to destinations"
+            }
+        ],
+        "methods": [
+            {
+                "name": "publishUserEvent",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "eventType",
+                        "type": "String"
+                    },
+                    {
+                        "name": "userData",
+                        "type": "Object"
+                    }
+                ],
+                "description": "Publishes user-related events to appropriate channels"
+            },
+            {
+                "name": "publishOrderEvent",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "eventType",
+                        "type": "String"
+                    },
+                    {
+                        "name": "orderData",
+                        "type": "Object"
+                    }
+                ],
+                "description": "Publishes order-related events to appropriate channels"
+            },
+            {
+                "name": "publishSystemEvent",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "eventType",
+                        "type": "String"
+                    },
+                    {
+                        "name": "systemData",
+                        "type": "Object"
+                    }
+                ],
+                "description": "Publishes system-level events to appropriate channels"
+            },
+            {
+                "name": "publishToTopic",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "topicArn",
+                        "type": "String"
+                    },
+                    {
+                        "name": "message",
+                        "type": "String"
+                    }
+                ],
+                "description": "Publishes message to specific SNS topic"
+            }
+        ]
+    },
+    {
+        "name": "HealthCheckService",
+        "package": "com.gradlemedium200.service",
+        "type": "service",
+        "description": "Service that monitors health of all modules and external dependencies",
+        "dependencies": ["com.gradlemedium200.service.ModuleCoordinationService", "com.gradlemedium200.aws.AwsHealthChecker"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "moduleCoordinationService",
+                "type": "ModuleCoordinationService",
+                "description": "Service for checking module health"
+            },
+            {
+                "name": "awsHealthChecker",
+                "type": "AwsHealthChecker",
+                "description": "Checker for AWS services health"
+            },
+            {
+                "name": "healthCache",
+                "type": "Map<String, HealthStatus>",
+                "description": "Cache for health check results"
+            }
+        ],
+        "methods": [
+            {
+                "name": "checkOverallHealth",
+                "returnType": "HealthStatus",
+                "parameters": [],
+                "description": "Performs comprehensive health check of all components"
+            },
+            {
+                "name": "checkModuleHealth",
+                "returnType": "HealthStatus",
+                "parameters": [
+                    {
+                        "name": "moduleName",
+                        "type": "String"
+                    }
+                ],
+                "description": "Checks health of a specific module"
+            },
+            {
+                "name": "checkExternalDependencies",
+                "returnType": "HealthStatus",
+                "parameters": [],
+                "description": "Checks health of external dependencies like AWS services"
+            },
+            {
+                "name": "getCachedHealth",
+                "returnType": "HealthStatus",
+                "parameters": [
+                    {
+                        "name": "component",
+                        "type": "String"
+                    }
+                ],
+                "description": "Retrieves cached health status for a component"
+            }
+        ]
+    },
+    {
+        "name": "MetricsService",
+        "package": "com.gradlemedium200.service",
+        "type": "service",
+        "description": "Service for collecting and exposing application metrics using Micrometer",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "meterRegistry",
+                "type": "MeterRegistry",
+                "description": "Micrometer meter registry for metrics collection"
+            },
+            {
+                "name": "requestCounter",
+                "type": "Counter",
+                "description": "Counter for tracking API requests"
+            },
+            {
+                "name": "responseTimer",
+                "type": "Timer",
+                "description": "Timer for measuring response times"
+            }
+        ],
+        "methods": [
+            {
+                "name": "incrementRequestCounter",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "endpoint",
+                        "type": "String"
+                    },
+                    {
+                        "name": "method",
+                        "type": "String"
+                    }
+                ],
+                "description": "Increments request counter for specific endpoint"
+            },
+            {
+                "name": "recordResponseTime",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "endpoint",
+                        "type": "String"
+                    },
+                    {
+                        "name": "duration",
+                        "type": "long"
+                    }
+                ],
+                "description": "Records response time for specific endpoint"
+            },
+            {
+                "name": "recordCustomMetric",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "metricName",
+                        "type": "String"
+                    },
+                    {
+                        "name": "value",
+                        "type": "double"
+                    }
+                ],
+                "description": "Records custom metric value"
+            },
+            {
+                "name": "getMetricsSummary",
+                "returnType": "Map<String, Object>",
+                "parameters": [],
+                "description": "Returns summary of collected metrics"
+            }
+        ]
+    }
+]

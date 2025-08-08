@@ -1,0 +1,436 @@
+{
+    "module": "Root",
+    "description": "Root module that serves as the main application entry point and orchestrates all other modules. Contains the main Spring Boot application class, global configuration classes, API gateway functionality, cross-cutting concerns like logging and monitoring, and integration tests. Manages application startup, shutdown procedures, health checks, metrics collection, and provides unified REST API endpoints that coordinate between different services. Acts as the facade for the entire e-commerce platform.",
+    "file_count": 45,
+    "module_path": ".",
+    "internal_dependencies": ["Common", "UserService", "ProductCatalog", "NotificationService", "OrderService"],
+    "external_dependencies": {
+        "org.springframework.boot:spring-boot-starter-web": "2.7.0",
+        "org.springframework.boot:spring-boot-starter-actuator": "2.7.0",
+        "org.springframework.boot:spring-boot-starter-security": "2.7.0",
+        "org.springframework.boot:spring-boot-starter-test": "2.7.0",
+        "junit:junit": "4.13.2",
+        "com.amazonaws:aws-java-sdk-sns": "1.12.261",
+        "com.amazonaws:aws-java-sdk-sqs": "1.12.261",
+        "com.amazonaws:aws-java-sdk-dynamodb": "1.12.261",
+        "io.micrometer:micrometer-registry-prometheus": "1.9.0",
+        "org.springdoc:springdoc-openapi-ui": "1.6.9",
+        "org.springframework.boot:spring-boot-configuration-processor": "2.7.0"
+    },
+    "classes": [
+        {
+            "name": "GradleMedium200Application",
+            "package": "com.gradlemedium200",
+            "type": "application",
+            "description": "Main Spring Boot application class that bootstraps the entire e-commerce platform",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "GlobalConfiguration",
+            "package": "com.gradlemedium200.config",
+            "type": "configuration",
+            "description": "Global configuration class for application-wide settings and bean definitions",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "SecurityConfiguration",
+            "package": "com.gradlemedium200.config",
+            "type": "configuration",
+            "description": "Security configuration for authentication and authorization across the platform",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "AwsConfiguration",
+            "package": "com.gradlemedium200.config",
+            "type": "configuration",
+            "description": "AWS services configuration for SNS, SQS, and DynamoDB integration",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "ApiGatewayController",
+            "package": "com.gradlemedium200.controller",
+            "type": "controller",
+            "description": "Main API gateway controller that routes requests to appropriate services",
+            "dependencies": ["com.gradlemedium200.service.OrchestrationService", "com.gradlemedium200.service.HealthCheckService"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "OrchestrationService",
+            "package": "com.gradlemedium200.service",
+            "type": "service",
+            "description": "Service that orchestrates interactions between different modules and services",
+            "dependencies": ["com.gradlemedium200.service.ModuleCoordinationService", "com.gradlemedium200.service.EventPublisherService"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "ModuleCoordinationService",
+            "package": "com.gradlemedium200.service",
+            "type": "service",
+            "description": "Service responsible for coordinating communication between internal modules",
+            "dependencies": ["com.gradlemedium200.client.UserServiceClient", "com.gradlemedium200.client.ProductCatalogClient", "com.gradlemedium200.client.OrderServiceClient", "com.gradlemedium200.client.NotificationServiceClient"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "EventPublisherService",
+            "package": "com.gradlemedium200.service",
+            "type": "service",
+            "description": "Service for publishing events to AWS SNS and SQS for inter-service communication",
+            "dependencies": ["com.gradlemedium200.aws.SnsPublisher", "com.gradlemedium200.aws.SqsPublisher"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "HealthCheckService",
+            "package": "com.gradlemedium200.service",
+            "type": "service",
+            "description": "Service that monitors health of all modules and external dependencies",
+            "dependencies": ["com.gradlemedium200.service.ModuleCoordinationService", "com.gradlemedium200.aws.AwsHealthChecker"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "MetricsService",
+            "package": "com.gradlemedium200.service",
+            "type": "service",
+            "description": "Service for collecting and exposing application metrics using Micrometer",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "UserServiceClient",
+            "package": "com.gradlemedium200.client",
+            "type": "client",
+            "description": "Client for communicating with the UserService module",
+            "dependencies": ["com.gradlemedium200.config.RestTemplateConfig"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "ProductCatalogClient",
+            "package": "com.gradlemedium200.client",
+            "type": "client",
+            "description": "Client for communicating with the ProductCatalog module",
+            "dependencies": ["com.gradlemedium200.config.RestTemplateConfig"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "OrderServiceClient",
+            "package": "com.gradlemedium200.client",
+            "type": "client",
+            "description": "Client for communicating with the OrderService module",
+            "dependencies": ["com.gradlemedium200.config.RestTemplateConfig"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "NotificationServiceClient",
+            "package": "com.gradlemedium200.client",
+            "type": "client",
+            "description": "Client for communicating with the NotificationService module",
+            "dependencies": ["com.gradlemedium200.config.RestTemplateConfig"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "RestTemplateConfig",
+            "package": "com.gradlemedium200.config",
+            "type": "configuration",
+            "description": "Configuration for REST template beans used for inter-service communication",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "SnsPublisher",
+            "package": "com.gradlemedium200.aws",
+            "type": "service",
+            "description": "AWS SNS publisher for sending notifications and events",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "SqsPublisher",
+            "package": "com.gradlemedium200.aws",
+            "type": "service",
+            "description": "AWS SQS publisher for sending messages to queues",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "AwsHealthChecker",
+            "package": "com.gradlemedium200.aws",
+            "type": "service",
+            "description": "Health checker for AWS services connectivity and status",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "DynamoDbHealthIndicator",
+            "package": "com.gradlemedium200.health",
+            "type": "service",
+            "description": "Custom health indicator for DynamoDB connectivity",
+            "dependencies": [],
+            "implements": ["org.springframework.boot.actuator.health.HealthIndicator"],
+            "extends": ""
+        },
+        {
+            "name": "CustomHealthIndicator",
+            "package": "com.gradlemedium200.health",
+            "type": "service",
+            "description": "Custom health indicator for overall application health",
+            "dependencies": ["com.gradlemedium200.service.HealthCheckService"],
+            "implements": ["org.springframework.boot.actuator.health.HealthIndicator"],
+            "extends": ""
+        },
+        {
+            "name": "LoggingConfiguration",
+            "package": "com.gradlemedium200.config",
+            "type": "configuration",
+            "description": "Configuration for centralized logging across the application",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "LoggingAspect",
+            "package": "com.gradlemedium200.aspect",
+            "type": "aspect",
+            "description": "AOP aspect for method-level logging and performance monitoring",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "ExceptionHandlingAspect",
+            "package": "com.gradlemedium200.aspect",
+            "type": "aspect",
+            "description": "AOP aspect for centralized exception handling and logging",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "GlobalExceptionHandler",
+            "package": "com.gradlemedium200.exception",
+            "type": "controller",
+            "description": "Global exception handler for consistent error responses",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "ApplicationException",
+            "package": "com.gradlemedium200.exception",
+            "type": "exception",
+            "description": "Base application exception class for custom exceptions",
+            "dependencies": [],
+            "implements": [],
+            "extends": "java.lang.RuntimeException"
+        },
+        {
+            "name": "ServiceUnavailableException",
+            "package": "com.gradlemedium200.exception",
+            "type": "exception",
+            "description": "Exception thrown when a service is temporarily unavailable",
+            "dependencies": [],
+            "implements": [],
+            "extends": "com.gradlemedium200.exception.ApplicationException"
+        },
+        {
+            "name": "ValidationException",
+            "package": "com.gradlemedium200.exception",
+            "type": "exception",
+            "description": "Exception thrown for validation errors",
+            "dependencies": [],
+            "implements": [],
+            "extends": "com.gradlemedium200.exception.ApplicationException"
+        },
+        {
+            "name": "ApiResponse",
+            "package": "com.gradlemedium200.dto",
+            "type": "model",
+            "description": "Generic API response wrapper for consistent response format",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "ErrorResponse",
+            "package": "com.gradlemedium200.dto",
+            "type": "model",
+            "description": "Error response model for API error responses",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "HealthStatus",
+            "package": "com.gradlemedium200.dto",
+            "type": "model",
+            "description": "Data transfer object for health check status information",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "ApplicationStartupListener",
+            "package": "com.gradlemedium200.listener",
+            "type": "listener",
+            "description": "Event listener for application startup events and initialization",
+            "dependencies": ["com.gradlemedium200.service.OrchestrationService"],
+            "implements": ["org.springframework.context.ApplicationListener"],
+            "extends": ""
+        },
+        {
+            "name": "ApplicationShutdownListener",
+            "package": "com.gradlemedium200.listener",
+            "type": "listener",
+            "description": "Event listener for graceful application shutdown and cleanup",
+            "dependencies": ["com.gradlemedium200.service.OrchestrationService"],
+            "implements": ["org.springframework.context.ApplicationListener"],
+            "extends": ""
+        },
+        {
+            "name": "RequestInterceptor",
+            "package": "com.gradlemedium200.interceptor",
+            "type": "interceptor",
+            "description": "HTTP request interceptor for logging and monitoring incoming requests",
+            "dependencies": [],
+            "implements": ["org.springframework.web.servlet.HandlerInterceptor"],
+            "extends": ""
+        },
+        {
+            "name": "ResponseInterceptor",
+            "package": "com.gradlemedium200.interceptor",
+            "type": "interceptor",
+            "description": "HTTP response interceptor for logging and monitoring outgoing responses",
+            "dependencies": [],
+            "implements": ["org.springframework.web.servlet.HandlerInterceptor"],
+            "extends": ""
+        },
+        {
+            "name": "WebMvcConfiguration",
+            "package": "com.gradlemedium200.config",
+            "type": "configuration",
+            "description": "Web MVC configuration for interceptors and web-related settings",
+            "dependencies": ["com.gradlemedium200.interceptor.RequestInterceptor", "com.gradlemedium200.interceptor.ResponseInterceptor"],
+            "implements": ["org.springframework.web.servlet.config.annotation.WebMvcConfigurer"],
+            "extends": ""
+        },
+        {
+            "name": "ApplicationIntegrationTest",
+            "package": "com.gradlemedium200.integration",
+            "type": "test",
+            "description": "Integration test for the entire application functionality",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "ApiGatewayIntegrationTest",
+            "package": "com.gradlemedium200.integration",
+            "type": "test",
+            "description": "Integration test specifically for API gateway functionality",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "HealthCheckIntegrationTest",
+            "package": "com.gradlemedium200.integration",
+            "type": "test",
+            "description": "Integration test for health check endpoints and functionality",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "ApiGatewayControllerTest",
+            "package": "com.gradlemedium200.controller",
+            "type": "test",
+            "description": "Unit test for ApiGatewayController functionality",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        }
+    ],
+    "configFiles": [
+        {
+            "path": "./build.gradle",
+            "description": "Gradle build file for the Root module with dependencies and build configuration"
+        },
+        {
+            "path": "./src/main/resources/application.yml",
+            "description": "Main application configuration file with Spring Boot and AWS settings"
+        },
+        {
+            "path": "./src/main/resources/application-dev.yml",
+            "description": "Development environment specific configuration"
+        },
+        {
+            "path": "./src/main/resources/application-prod.yml",
+            "description": "Production environment specific configuration"
+        },
+        {
+            "path": "./src/main/resources/logback-spring.xml",
+            "description": "Logging configuration for the application"
+        }
+    ],
+    "generationOrder": [
+        "com.gradlemedium200.exception.ApplicationException",
+        "com.gradlemedium200.exception.ServiceUnavailableException",
+        "com.gradlemedium200.exception.ValidationException",
+        "com.gradlemedium200.dto.ApiResponse",
+        "com.gradlemedium200.dto.ErrorResponse",
+        "com.gradlemedium200.dto.HealthStatus",
+        "com.gradlemedium200.config.GlobalConfiguration",
+        "com.gradlemedium200.config.SecurityConfiguration",
+        "com.gradlemedium200.config.AwsConfiguration",
+        "com.gradlemedium200.config.RestTemplateConfig",
+        "com.gradlemedium200.config.LoggingConfiguration",
+        "com.gradlemedium200.aws.SnsPublisher",
+        "com.gradlemedium200.aws.SqsPublisher",
+        "com.gradlemedium200.aws.AwsHealthChecker",
+        "com.gradlemedium200.client.UserServiceClient",
+        "com.gradlemedium200.client.ProductCatalogClient",
+        "com.gradlemedium200.client.OrderServiceClient",
+        "com.gradlemedium200.client.NotificationServiceClient",
+        "com.gradlemedium200.service.EventPublisherService",
+        "com.gradlemedium200.service.ModuleCoordinationService",
+        "com.gradlemedium200.service.HealthCheckService",
+        "com.gradlemedium200.service.MetricsService",
+        "com.gradlemedium200.service.OrchestrationService",
+        "com.gradlemedium200.health.DynamoDbHealthIndicator",
+        "com.gradlemedium200.health.CustomHealthIndicator",
+        "com.gradlemedium200.aspect.LoggingAspect",
+        "com.gradlemedium200.aspect.ExceptionHandlingAspect",
+        "com.gradlemedium200.exception.GlobalExceptionHandler",
+        "com.gradlemedium200.interceptor.RequestInterceptor",
+        "com.gradlemedium200.interceptor.ResponseInterceptor",
+        "com.gradlemedium200.config.WebMvcConfiguration",
+        "com.gradlemedium200.controller.ApiGatewayController",
+        "com.gradlemedium200.listener.ApplicationStartupListener",
+        "com.gradlemedium200.listener.ApplicationShutdownListener",
+        "com.gradlemedium200.GradleMedium200Application",
+        "com.gradlemedium200.integration.ApplicationIntegrationTest",
+        "com.gradlemedium200.integration.ApiGatewayIntegrationTest",
+        "com.gradlemedium200.integration.HealthCheckIntegrationTest",
+        "com.gradlemedium200.controller.ApiGatewayControllerTest"
+    ]
+}

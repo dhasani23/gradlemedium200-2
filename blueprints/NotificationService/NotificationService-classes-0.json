@@ -1,0 +1,936 @@
+[
+    {
+        "name": "NotificationStatus",
+        "package": "com.gradlemedium200.notification.model",
+        "type": "enum",
+        "description": "Enumeration defining possible notification delivery statuses including PENDING, SENT, DELIVERED, FAILED, RETRY",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "PENDING",
+                "type": "NotificationStatus",
+                "description": "Notification is pending to be sent"
+            },
+            {
+                "name": "SENT",
+                "type": "NotificationStatus",
+                "description": "Notification has been sent to the delivery service"
+            },
+            {
+                "name": "DELIVERED",
+                "type": "NotificationStatus",
+                "description": "Notification has been successfully delivered"
+            },
+            {
+                "name": "FAILED",
+                "type": "NotificationStatus",
+                "description": "Notification delivery failed"
+            },
+            {
+                "name": "RETRY",
+                "type": "NotificationStatus",
+                "description": "Notification is queued for retry"
+            }
+        ],
+        "methods": [
+            {
+                "name": "values",
+                "returnType": "NotificationStatus[]",
+                "parameters": [],
+                "description": "Returns all enum values"
+            },
+            {
+                "name": "valueOf",
+                "returnType": "NotificationStatus",
+                "parameters": [
+                    {
+                        "name": "name",
+                        "type": "String"
+                    }
+                ],
+                "description": "Returns enum value by name"
+            }
+        ]
+    },
+    {
+        "name": "NotificationType",
+        "package": "com.gradlemedium200.notification.model",
+        "type": "enum",
+        "description": "Enumeration defining different types of notifications including ORDER_CONFIRMATION, SHIPPING_UPDATE, PROMOTIONAL, SYSTEM_ALERT",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "ORDER_CONFIRMATION",
+                "type": "NotificationType",
+                "description": "Order confirmation notification type"
+            },
+            {
+                "name": "SHIPPING_UPDATE",
+                "type": "NotificationType",
+                "description": "Shipping update notification type"
+            },
+            {
+                "name": "PROMOTIONAL",
+                "type": "NotificationType",
+                "description": "Promotional message notification type"
+            },
+            {
+                "name": "SYSTEM_ALERT",
+                "type": "NotificationType",
+                "description": "System alert notification type"
+            },
+            {
+                "name": "USER_REGISTRATION",
+                "type": "NotificationType",
+                "description": "User registration notification type"
+            },
+            {
+                "name": "PASSWORD_RESET",
+                "type": "NotificationType",
+                "description": "Password reset notification type"
+            }
+        ],
+        "methods": [
+            {
+                "name": "values",
+                "returnType": "NotificationType[]",
+                "parameters": [],
+                "description": "Returns all enum values"
+            },
+            {
+                "name": "valueOf",
+                "returnType": "NotificationType",
+                "parameters": [
+                    {
+                        "name": "name",
+                        "type": "String"
+                    }
+                ],
+                "description": "Returns enum value by name"
+            }
+        ]
+    },
+    {
+        "name": "Notification",
+        "package": "com.gradlemedium200.notification.model",
+        "type": "model",
+        "description": "Base notification model representing common properties of all notification types including ID, recipient, message, status, and timestamps",
+        "dependencies": ["com.gradlemedium200.notification.model.NotificationStatus", "com.gradlemedium200.notification.model.NotificationType"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "id",
+                "type": "String",
+                "description": "Unique identifier for the notification"
+            },
+            {
+                "name": "recipientId",
+                "type": "String",
+                "description": "ID of the notification recipient"
+            },
+            {
+                "name": "message",
+                "type": "String",
+                "description": "Notification message content"
+            },
+            {
+                "name": "subject",
+                "type": "String",
+                "description": "Notification subject or title"
+            },
+            {
+                "name": "status",
+                "type": "NotificationStatus",
+                "description": "Current delivery status of the notification"
+            },
+            {
+                "name": "type",
+                "type": "NotificationType",
+                "description": "Type classification of the notification"
+            },
+            {
+                "name": "createdAt",
+                "type": "LocalDateTime",
+                "description": "Timestamp when notification was created"
+            },
+            {
+                "name": "sentAt",
+                "type": "LocalDateTime",
+                "description": "Timestamp when notification was sent"
+            },
+            {
+                "name": "retryCount",
+                "type": "int",
+                "description": "Number of delivery retry attempts"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getId",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Gets the notification ID"
+            },
+            {
+                "name": "setId",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "type": "String"
+                    }
+                ],
+                "description": "Sets the notification ID"
+            },
+            {
+                "name": "getRecipientId",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Gets the recipient ID"
+            },
+            {
+                "name": "setRecipientId",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "recipientId",
+                        "type": "String"
+                    }
+                ],
+                "description": "Sets the recipient ID"
+            },
+            {
+                "name": "getMessage",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Gets the notification message"
+            },
+            {
+                "name": "setMessage",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "message",
+                        "type": "String"
+                    }
+                ],
+                "description": "Sets the notification message"
+            },
+            {
+                "name": "getStatus",
+                "returnType": "NotificationStatus",
+                "parameters": [],
+                "description": "Gets the notification status"
+            },
+            {
+                "name": "setStatus",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "status",
+                        "type": "NotificationStatus"
+                    }
+                ],
+                "description": "Sets the notification status"
+            },
+            {
+                "name": "incrementRetryCount",
+                "returnType": "void",
+                "parameters": [],
+                "description": "Increments the retry count"
+            }
+        ]
+    },
+    {
+        "name": "EmailNotification",
+        "package": "com.gradlemedium200.notification.model",
+        "type": "model",
+        "description": "Email-specific notification model with email-related properties including sender, recipient email, and HTML content support",
+        "dependencies": ["com.gradlemedium200.notification.model.Notification"],
+        "implements": [],
+        "extends": "com.gradlemedium200.notification.model.Notification",
+        "fields": [
+            {
+                "name": "fromEmail",
+                "type": "String",
+                "description": "Sender email address"
+            },
+            {
+                "name": "toEmail",
+                "type": "String",
+                "description": "Recipient email address"
+            },
+            {
+                "name": "ccEmails",
+                "type": "List<String>",
+                "description": "CC email addresses"
+            },
+            {
+                "name": "bccEmails",
+                "type": "List<String>",
+                "description": "BCC email addresses"
+            },
+            {
+                "name": "htmlContent",
+                "type": "String",
+                "description": "HTML formatted email content"
+            },
+            {
+                "name": "attachments",
+                "type": "List<String>",
+                "description": "Email attachment file paths"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getFromEmail",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Gets the sender email address"
+            },
+            {
+                "name": "setFromEmail",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "fromEmail",
+                        "type": "String"
+                    }
+                ],
+                "description": "Sets the sender email address"
+            },
+            {
+                "name": "getToEmail",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Gets the recipient email address"
+            },
+            {
+                "name": "setToEmail",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "toEmail",
+                        "type": "String"
+                    }
+                ],
+                "description": "Sets the recipient email address"
+            },
+            {
+                "name": "addAttachment",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "attachmentPath",
+                        "type": "String"
+                    }
+                ],
+                "description": "Adds an attachment to the email"
+            },
+            {
+                "name": "getHtmlContent",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Gets the HTML content of the email"
+            },
+            {
+                "name": "setHtmlContent",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "htmlContent",
+                        "type": "String"
+                    }
+                ],
+                "description": "Sets the HTML content of the email"
+            }
+        ]
+    },
+    {
+        "name": "SmsNotification",
+        "package": "com.gradlemedium200.notification.model",
+        "type": "model",
+        "description": "SMS-specific notification model with SMS-related properties including phone number and SMS service provider information",
+        "dependencies": ["com.gradlemedium200.notification.model.Notification"],
+        "implements": [],
+        "extends": "com.gradlemedium200.notification.model.Notification",
+        "fields": [
+            {
+                "name": "phoneNumber",
+                "type": "String",
+                "description": "Recipient phone number"
+            },
+            {
+                "name": "countryCode",
+                "type": "String",
+                "description": "Country code for the phone number"
+            },
+            {
+                "name": "senderId",
+                "type": "String",
+                "description": "SMS sender ID or shortcode"
+            },
+            {
+                "name": "messageType",
+                "type": "String",
+                "description": "Type of SMS message (promotional or transactional)"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getPhoneNumber",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Gets the recipient phone number"
+            },
+            {
+                "name": "setPhoneNumber",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "phoneNumber",
+                        "type": "String"
+                    }
+                ],
+                "description": "Sets the recipient phone number"
+            },
+            {
+                "name": "getCountryCode",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Gets the country code"
+            },
+            {
+                "name": "setCountryCode",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "countryCode",
+                        "type": "String"
+                    }
+                ],
+                "description": "Sets the country code"
+            },
+            {
+                "name": "getFullPhoneNumber",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Gets the complete phone number with country code"
+            },
+            {
+                "name": "getSenderId",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Gets the SMS sender ID"
+            },
+            {
+                "name": "setSenderId",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "senderId",
+                        "type": "String"
+                    }
+                ],
+                "description": "Sets the SMS sender ID"
+            }
+        ]
+    },
+    {
+        "name": "PushNotification",
+        "package": "com.gradlemedium200.notification.model",
+        "type": "model",
+        "description": "Push notification-specific model with push notification properties including device tokens, platform-specific data, and badge counts",
+        "dependencies": ["com.gradlemedium200.notification.model.Notification"],
+        "implements": [],
+        "extends": "com.gradlemedium200.notification.model.Notification",
+        "fields": [
+            {
+                "name": "deviceToken",
+                "type": "String",
+                "description": "Device token for push notification delivery"
+            },
+            {
+                "name": "platform",
+                "type": "String",
+                "description": "Target platform (iOS, Android, Web)"
+            },
+            {
+                "name": "title",
+                "type": "String",
+                "description": "Push notification title"
+            },
+            {
+                "name": "body",
+                "type": "String",
+                "description": "Push notification body text"
+            },
+            {
+                "name": "badge",
+                "type": "Integer",
+                "description": "Badge count for the application"
+            },
+            {
+                "name": "sound",
+                "type": "String",
+                "description": "Sound file to play for the notification"
+            },
+            {
+                "name": "customData",
+                "type": "Map<String, String>",
+                "description": "Custom data payload for the push notification"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getDeviceToken",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Gets the device token"
+            },
+            {
+                "name": "setDeviceToken",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "deviceToken",
+                        "type": "String"
+                    }
+                ],
+                "description": "Sets the device token"
+            },
+            {
+                "name": "getPlatform",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Gets the target platform"
+            },
+            {
+                "name": "setPlatform",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "platform",
+                        "type": "String"
+                    }
+                ],
+                "description": "Sets the target platform"
+            },
+            {
+                "name": "getTitle",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Gets the push notification title"
+            },
+            {
+                "name": "setTitle",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "title",
+                        "type": "String"
+                    }
+                ],
+                "description": "Sets the push notification title"
+            },
+            {
+                "name": "addCustomData",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "key",
+                        "type": "String"
+                    },
+                    {
+                        "name": "value",
+                        "type": "String"
+                    }
+                ],
+                "description": "Adds custom data to the push notification"
+            }
+        ]
+    },
+    {
+        "name": "InAppNotification",
+        "package": "com.gradlemedium200.notification.model",
+        "type": "model",
+        "description": "In-app notification model for notifications displayed within the application interface with read status and UI-specific properties",
+        "dependencies": ["com.gradlemedium200.notification.model.Notification"],
+        "implements": [],
+        "extends": "com.gradlemedium200.notification.model.Notification",
+        "fields": [
+            {
+                "name": "isRead",
+                "type": "boolean",
+                "description": "Flag indicating if the notification has been read"
+            },
+            {
+                "name": "priority",
+                "type": "String",
+                "description": "Priority level of the notification (HIGH, MEDIUM, LOW)"
+            },
+            {
+                "name": "category",
+                "type": "String",
+                "description": "Category classification for grouping notifications"
+            },
+            {
+                "name": "actionUrl",
+                "type": "String",
+                "description": "URL to navigate when notification is clicked"
+            },
+            {
+                "name": "expiresAt",
+                "type": "LocalDateTime",
+                "description": "Timestamp when the notification expires"
+            },
+            {
+                "name": "iconUrl",
+                "type": "String",
+                "description": "URL of the notification icon"
+            }
+        ],
+        "methods": [
+            {
+                "name": "isRead",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Checks if the notification has been read"
+            },
+            {
+                "name": "markAsRead",
+                "returnType": "void",
+                "parameters": [],
+                "description": "Marks the notification as read"
+            },
+            {
+                "name": "markAsUnread",
+                "returnType": "void",
+                "parameters": [],
+                "description": "Marks the notification as unread"
+            },
+            {
+                "name": "getPriority",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Gets the notification priority"
+            },
+            {
+                "name": "setPriority",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "priority",
+                        "type": "String"
+                    }
+                ],
+                "description": "Sets the notification priority"
+            },
+            {
+                "name": "isExpired",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Checks if the notification has expired"
+            },
+            {
+                "name": "getActionUrl",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Gets the action URL for the notification"
+            }
+        ]
+    },
+    {
+        "name": "NotificationTemplate",
+        "package": "com.gradlemedium200.notification.model",
+        "type": "model",
+        "description": "Model representing notification templates with placeholders and formatting information for dynamic content generation",
+        "dependencies": ["com.gradlemedium200.notification.model.NotificationType"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "id",
+                "type": "String",
+                "description": "Unique identifier for the template"
+            },
+            {
+                "name": "name",
+                "type": "String",
+                "description": "Human-readable name of the template"
+            },
+            {
+                "name": "type",
+                "type": "NotificationType",
+                "description": "Type of notification this template is for"
+            },
+            {
+                "name": "subject",
+                "type": "String",
+                "description": "Template for the notification subject"
+            },
+            {
+                "name": "body",
+                "type": "String",
+                "description": "Template for the notification body"
+            },
+            {
+                "name": "htmlBody",
+                "type": "String",
+                "description": "HTML template for rich content notifications"
+            },
+            {
+                "name": "placeholders",
+                "type": "Set<String>",
+                "description": "Set of placeholder variables in the template"
+            },
+            {
+                "name": "language",
+                "type": "String",
+                "description": "Language code for the template"
+            },
+            {
+                "name": "isActive",
+                "type": "boolean",
+                "description": "Flag indicating if the template is active"
+            },
+            {
+                "name": "createdAt",
+                "type": "LocalDateTime",
+                "description": "Timestamp when template was created"
+            },
+            {
+                "name": "updatedAt",
+                "type": "LocalDateTime",
+                "description": "Timestamp when template was last updated"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getId",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Gets the template ID"
+            },
+            {
+                "name": "setId",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "type": "String"
+                    }
+                ],
+                "description": "Sets the template ID"
+            },
+            {
+                "name": "getName",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Gets the template name"
+            },
+            {
+                "name": "setName",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "name",
+                        "type": "String"
+                    }
+                ],
+                "description": "Sets the template name"
+            },
+            {
+                "name": "getSubject",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Gets the subject template"
+            },
+            {
+                "name": "setSubject",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "subject",
+                        "type": "String"
+                    }
+                ],
+                "description": "Sets the subject template"
+            },
+            {
+                "name": "processTemplate",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "template",
+                        "type": "String"
+                    },
+                    {
+                        "name": "variables",
+                        "type": "Map<String, String>"
+                    }
+                ],
+                "description": "Processes template by replacing placeholders with actual values"
+            },
+            {
+                "name": "extractPlaceholders",
+                "returnType": "Set<String>",
+                "parameters": [
+                    {
+                        "name": "template",
+                        "type": "String"
+                    }
+                ],
+                "description": "Extracts placeholder variables from template text"
+            }
+        ]
+    },
+    {
+        "name": "NotificationPreference",
+        "package": "com.gradlemedium200.notification.model",
+        "type": "model",
+        "description": "Model representing user preferences for notification channels and types including opt-in/opt-out settings and delivery schedules",
+        "dependencies": ["com.gradlemedium200.notification.model.NotificationType"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "id",
+                "type": "String",
+                "description": "Unique identifier for the preference record"
+            },
+            {
+                "name": "userId",
+                "type": "String",
+                "description": "ID of the user these preferences belong to"
+            },
+            {
+                "name": "notificationType",
+                "type": "NotificationType",
+                "description": "Type of notification this preference applies to"
+            },
+            {
+                "name": "emailEnabled",
+                "type": "boolean",
+                "description": "Flag indicating if email notifications are enabled"
+            },
+            {
+                "name": "smsEnabled",
+                "type": "boolean",
+                "description": "Flag indicating if SMS notifications are enabled"
+            },
+            {
+                "name": "pushEnabled",
+                "type": "boolean",
+                "description": "Flag indicating if push notifications are enabled"
+            },
+            {
+                "name": "inAppEnabled",
+                "type": "boolean",
+                "description": "Flag indicating if in-app notifications are enabled"
+            },
+            {
+                "name": "quietHoursStart",
+                "type": "LocalTime",
+                "description": "Start time for quiet hours when notifications should not be sent"
+            },
+            {
+                "name": "quietHoursEnd",
+                "type": "LocalTime",
+                "description": "End time for quiet hours"
+            },
+            {
+                "name": "timezone",
+                "type": "String",
+                "description": "User's timezone for scheduling notifications"
+            },
+            {
+                "name": "frequency",
+                "type": "String",
+                "description": "Notification frequency preference (IMMEDIATE, DAILY, WEEKLY)"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getId",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Gets the preference ID"
+            },
+            {
+                "name": "setId",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "type": "String"
+                    }
+                ],
+                "description": "Sets the preference ID"
+            },
+            {
+                "name": "getUserId",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Gets the user ID"
+            },
+            {
+                "name": "setUserId",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "String"
+                    }
+                ],
+                "description": "Sets the user ID"
+            },
+            {
+                "name": "isEmailEnabled",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Checks if email notifications are enabled"
+            },
+            {
+                "name": "isSmsEnabled",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Checks if SMS notifications are enabled"
+            },
+            {
+                "name": "isPushEnabled",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Checks if push notifications are enabled"
+            },
+            {
+                "name": "isInAppEnabled",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Checks if in-app notifications are enabled"
+            },
+            {
+                "name": "isWithinQuietHours",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "currentTime",
+                        "type": "LocalTime"
+                    }
+                ],
+                "description": "Checks if the current time is within quiet hours"
+            },
+            {
+                "name": "getEnabledChannels",
+                "returnType": "List<String>",
+                "parameters": [],
+                "description": "Returns list of enabled notification channels"
+            }
+        ]
+    }
+]

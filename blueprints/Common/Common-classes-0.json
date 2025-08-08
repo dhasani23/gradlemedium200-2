@@ -1,0 +1,598 @@
+[
+    {
+        "name": "Constants",
+        "package": "com.gradlemedium200.common.constants",
+        "type": "constants",
+        "description": "Application-wide constants for system configuration, status codes, and default values",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "DEFAULT_PAGE_SIZE",
+                "type": "int",
+                "description": "Default page size for paginated responses"
+            },
+            {
+                "name": "MAX_PAGE_SIZE",
+                "type": "int",
+                "description": "Maximum allowed page size"
+            },
+            {
+                "name": "DEFAULT_TIMEOUT_SECONDS",
+                "type": "int",
+                "description": "Default timeout for operations in seconds"
+            },
+            {
+                "name": "DATE_FORMAT_PATTERN",
+                "type": "String",
+                "description": "Standard date format pattern used across the application"
+            },
+            {
+                "name": "DATETIME_FORMAT_PATTERN",
+                "type": "String",
+                "description": "Standard datetime format pattern"
+            },
+            {
+                "name": "UTC_TIMEZONE",
+                "type": "String",
+                "description": "UTC timezone identifier"
+            }
+        ],
+        "methods": []
+    },
+    {
+        "name": "ApplicationConstants",
+        "package": "com.gradlemedium200.common.constants",
+        "type": "constants",
+        "description": "Business logic constants including status values, error codes, and configuration keys",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "SUCCESS_STATUS",
+                "type": "String",
+                "description": "Success status constant"
+            },
+            {
+                "name": "ERROR_STATUS",
+                "type": "String",
+                "description": "Error status constant"
+            },
+            {
+                "name": "PENDING_STATUS",
+                "type": "String",
+                "description": "Pending status constant"
+            },
+            {
+                "name": "SYSTEM_USER",
+                "type": "String",
+                "description": "System user identifier for automated operations"
+            },
+            {
+                "name": "DEFAULT_CURRENCY",
+                "type": "String",
+                "description": "Default currency code"
+            },
+            {
+                "name": "MIN_PASSWORD_LENGTH",
+                "type": "int",
+                "description": "Minimum password length requirement"
+            }
+        ],
+        "methods": []
+    },
+    {
+        "name": "ErrorCodes",
+        "package": "com.gradlemedium200.common.constants",
+        "type": "enum",
+        "description": "Enumeration of all error codes used throughout the application",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "VALIDATION_ERROR",
+                "type": "ErrorCodes",
+                "description": "Validation error code"
+            },
+            {
+                "name": "RESOURCE_NOT_FOUND",
+                "type": "ErrorCodes",
+                "description": "Resource not found error code"
+            },
+            {
+                "name": "BUSINESS_LOGIC_ERROR",
+                "type": "ErrorCodes",
+                "description": "Business logic error code"
+            },
+            {
+                "name": "SYSTEM_ERROR",
+                "type": "ErrorCodes",
+                "description": "System error code"
+            },
+            {
+                "name": "UNAUTHORIZED_ACCESS",
+                "type": "ErrorCodes",
+                "description": "Unauthorized access error code"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getCode",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get the error code string"
+            },
+            {
+                "name": "getMessage",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get the error message"
+            }
+        ]
+    },
+    {
+        "name": "StatusEnum",
+        "package": "com.gradlemedium200.common.enums",
+        "type": "enum",
+        "description": "Common status enumeration for various entities across modules",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "ACTIVE",
+                "type": "StatusEnum",
+                "description": "Active status"
+            },
+            {
+                "name": "INACTIVE",
+                "type": "StatusEnum",
+                "description": "Inactive status"
+            },
+            {
+                "name": "PENDING",
+                "type": "StatusEnum",
+                "description": "Pending status"
+            },
+            {
+                "name": "DELETED",
+                "type": "StatusEnum",
+                "description": "Deleted status"
+            },
+            {
+                "name": "SUSPENDED",
+                "type": "StatusEnum",
+                "description": "Suspended status"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getValue",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get the status value"
+            },
+            {
+                "name": "fromValue",
+                "returnType": "StatusEnum",
+                "parameters": [
+                    {
+                        "name": "value",
+                        "type": "String"
+                    }
+                ],
+                "description": "Get StatusEnum from string value"
+            }
+        ]
+    },
+    {
+        "name": "PriorityEnum",
+        "package": "com.gradlemedium200.common.enums",
+        "type": "enum",
+        "description": "Priority levels enumeration used for ordering and processing",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "LOW",
+                "type": "PriorityEnum",
+                "description": "Low priority"
+            },
+            {
+                "name": "MEDIUM",
+                "type": "PriorityEnum",
+                "description": "Medium priority"
+            },
+            {
+                "name": "HIGH",
+                "type": "PriorityEnum",
+                "description": "High priority"
+            },
+            {
+                "name": "CRITICAL",
+                "type": "PriorityEnum",
+                "description": "Critical priority"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getValue",
+                "returnType": "int",
+                "parameters": [],
+                "description": "Get the numeric priority value"
+            },
+            {
+                "name": "fromValue",
+                "returnType": "PriorityEnum",
+                "parameters": [
+                    {
+                        "name": "value",
+                        "type": "int"
+                    }
+                ],
+                "description": "Get PriorityEnum from numeric value"
+            }
+        ]
+    },
+    {
+        "name": "BaseEntity",
+        "package": "com.gradlemedium200.common.model",
+        "type": "model",
+        "description": "Base entity class with common fields like id, createdDate, updatedDate",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "id",
+                "type": "String",
+                "description": "Unique identifier for the entity"
+            },
+            {
+                "name": "createdDate",
+                "type": "Date",
+                "description": "Date when the entity was created"
+            },
+            {
+                "name": "updatedDate",
+                "type": "Date",
+                "description": "Date when the entity was last updated"
+            },
+            {
+                "name": "createdBy",
+                "type": "String",
+                "description": "User who created the entity"
+            },
+            {
+                "name": "updatedBy",
+                "type": "String",
+                "description": "User who last updated the entity"
+            },
+            {
+                "name": "version",
+                "type": "Long",
+                "description": "Version number for optimistic locking"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getId",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get the entity ID"
+            },
+            {
+                "name": "setId",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "type": "String"
+                    }
+                ],
+                "description": "Set the entity ID"
+            },
+            {
+                "name": "getCreatedDate",
+                "returnType": "Date",
+                "parameters": [],
+                "description": "Get the creation date"
+            },
+            {
+                "name": "setCreatedDate",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "createdDate",
+                        "type": "Date"
+                    }
+                ],
+                "description": "Set the creation date"
+            }
+        ]
+    },
+    {
+        "name": "BaseDTO",
+        "package": "com.gradlemedium200.common.dto",
+        "type": "dto",
+        "description": "Base data transfer object with common properties for all DTOs",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "id",
+                "type": "String",
+                "description": "Unique identifier"
+            },
+            {
+                "name": "timestamp",
+                "type": "Long",
+                "description": "Timestamp for the DTO creation"
+            },
+            {
+                "name": "requestId",
+                "type": "String",
+                "description": "Request tracking identifier"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getId",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get the ID"
+            },
+            {
+                "name": "setId",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "type": "String"
+                    }
+                ],
+                "description": "Set the ID"
+            },
+            {
+                "name": "getTimestamp",
+                "returnType": "Long",
+                "parameters": [],
+                "description": "Get the timestamp"
+            },
+            {
+                "name": "setTimestamp",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "timestamp",
+                        "type": "Long"
+                    }
+                ],
+                "description": "Set the timestamp"
+            }
+        ]
+    },
+    {
+        "name": "ApiResponse",
+        "package": "com.gradlemedium200.common.dto",
+        "type": "dto",
+        "description": "Standardized API response wrapper for all REST endpoints",
+        "dependencies": ["com.gradlemedium200.common.constants.ErrorCodes"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "success",
+                "type": "boolean",
+                "description": "Indicates if the operation was successful"
+            },
+            {
+                "name": "message",
+                "type": "String",
+                "description": "Response message"
+            },
+            {
+                "name": "data",
+                "type": "Object",
+                "description": "Response data payload"
+            },
+            {
+                "name": "errorCode",
+                "type": "ErrorCodes",
+                "description": "Error code if operation failed"
+            },
+            {
+                "name": "timestamp",
+                "type": "Long",
+                "description": "Response timestamp"
+            }
+        ],
+        "methods": [
+            {
+                "name": "success",
+                "returnType": "ApiResponse",
+                "parameters": [
+                    {
+                        "name": "data",
+                        "type": "Object"
+                    }
+                ],
+                "description": "Create a successful response"
+            },
+            {
+                "name": "error",
+                "returnType": "ApiResponse",
+                "parameters": [
+                    {
+                        "name": "errorCode",
+                        "type": "ErrorCodes"
+                    },
+                    {
+                        "name": "message",
+                        "type": "String"
+                    }
+                ],
+                "description": "Create an error response"
+            },
+            {
+                "name": "isSuccess",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Check if response indicates success"
+            }
+        ]
+    },
+    {
+        "name": "PageableResponse",
+        "package": "com.gradlemedium200.common.dto",
+        "type": "dto",
+        "description": "Paginated response DTO for list operations",
+        "dependencies": ["com.gradlemedium200.common.dto.BaseDTO"],
+        "implements": [],
+        "extends": "com.gradlemedium200.common.dto.BaseDTO",
+        "fields": [
+            {
+                "name": "content",
+                "type": "List<Object>",
+                "description": "List of data items"
+            },
+            {
+                "name": "totalElements",
+                "type": "long",
+                "description": "Total number of elements"
+            },
+            {
+                "name": "totalPages",
+                "type": "int",
+                "description": "Total number of pages"
+            },
+            {
+                "name": "pageNumber",
+                "type": "int",
+                "description": "Current page number"
+            },
+            {
+                "name": "pageSize",
+                "type": "int",
+                "description": "Size of each page"
+            },
+            {
+                "name": "hasNext",
+                "type": "boolean",
+                "description": "Indicates if there are more pages"
+            },
+            {
+                "name": "hasPrevious",
+                "type": "boolean",
+                "description": "Indicates if there are previous pages"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getContent",
+                "returnType": "List<Object>",
+                "parameters": [],
+                "description": "Get the content list"
+            },
+            {
+                "name": "setContent",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "content",
+                        "type": "List<Object>"
+                    }
+                ],
+                "description": "Set the content list"
+            },
+            {
+                "name": "getTotalElements",
+                "returnType": "long",
+                "parameters": [],
+                "description": "Get total elements count"
+            },
+            {
+                "name": "isHasNext",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Check if next page exists"
+            }
+        ]
+    },
+    {
+        "name": "ValidationResult",
+        "package": "com.gradlemedium200.common.dto",
+        "type": "dto",
+        "description": "DTO for validation results containing success status and error messages",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "valid",
+                "type": "boolean",
+                "description": "Indicates if validation passed"
+            },
+            {
+                "name": "errorMessages",
+                "type": "List<String>",
+                "description": "List of error messages"
+            },
+            {
+                "name": "fieldErrors",
+                "type": "Map<String, String>",
+                "description": "Field-specific error messages"
+            },
+            {
+                "name": "warningMessages",
+                "type": "List<String>",
+                "description": "List of warning messages"
+            }
+        ],
+        "methods": [
+            {
+                "name": "isValid",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Check if validation is successful"
+            },
+            {
+                "name": "addError",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "message",
+                        "type": "String"
+                    }
+                ],
+                "description": "Add an error message"
+            },
+            {
+                "name": "addFieldError",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "field",
+                        "type": "String"
+                    },
+                    {
+                        "name": "message",
+                        "type": "String"
+                    }
+                ],
+                "description": "Add a field-specific error"
+            },
+            {
+                "name": "hasErrors",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Check if there are any errors"
+            }
+        ]
+    }
+]

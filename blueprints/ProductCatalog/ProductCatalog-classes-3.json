@@ -1,0 +1,831 @@
+[
+    {
+        "name": "ProductService",
+        "package": "com.gradlemedium200.productcatalog.service",
+        "type": "service",
+        "description": "Service layer for product business logic including CRUD operations, validation, and business rules",
+        "dependencies": ["com.gradlemedium200.productcatalog.repository.ProductRepository", "com.gradlemedium200.productcatalog.service.NotificationService", "com.gradlemedium200.productcatalog.mapper.ProductMapper"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "productRepository",
+                "type": "ProductRepository",
+                "description": "Repository for product data access"
+            },
+            {
+                "name": "notificationService",
+                "type": "NotificationService",
+                "description": "Service for sending notifications"
+            },
+            {
+                "name": "productMapper",
+                "type": "ProductMapper",
+                "description": "Mapper for entity-DTO conversion"
+            }
+        ],
+        "methods": [
+            {
+                "name": "createProduct",
+                "returnType": "ProductDto",
+                "parameters": [
+                    {
+                        "name": "productDto",
+                        "type": "ProductDto"
+                    }
+                ],
+                "description": "Create a new product with validation"
+            },
+            {
+                "name": "updateProduct",
+                "returnType": "ProductDto",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "String"
+                    },
+                    {
+                        "name": "productDto",
+                        "type": "ProductDto"
+                    }
+                ],
+                "description": "Update existing product"
+            },
+            {
+                "name": "getProductById",
+                "returnType": "ProductDto",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "String"
+                    }
+                ],
+                "description": "Get product by ID"
+            },
+            {
+                "name": "deleteProduct",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "String"
+                    }
+                ],
+                "description": "Delete product by ID"
+            },
+            {
+                "name": "getAllProducts",
+                "returnType": "List<ProductDto>",
+                "parameters": [],
+                "description": "Get all products"
+            },
+            {
+                "name": "getProductsByCategory",
+                "returnType": "List<ProductDto>",
+                "parameters": [
+                    {
+                        "name": "categoryId",
+                        "type": "String"
+                    }
+                ],
+                "description": "Get products by category"
+            },
+            {
+                "name": "validateProduct",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "productDto",
+                        "type": "ProductDto"
+                    }
+                ],
+                "description": "Validate product data"
+            }
+        ]
+    },
+    {
+        "name": "CategoryService",
+        "package": "com.gradlemedium200.productcatalog.service",
+        "type": "service",
+        "description": "Service layer for category management operations including hierarchical category handling",
+        "dependencies": ["com.gradlemedium200.productcatalog.repository.CategoryRepository"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "categoryRepository",
+                "type": "CategoryRepository",
+                "description": "Repository for category data access"
+            }
+        ],
+        "methods": [
+            {
+                "name": "createCategory",
+                "returnType": "CategoryDto",
+                "parameters": [
+                    {
+                        "name": "categoryDto",
+                        "type": "CategoryDto"
+                    }
+                ],
+                "description": "Create a new category"
+            },
+            {
+                "name": "updateCategory",
+                "returnType": "CategoryDto",
+                "parameters": [
+                    {
+                        "name": "categoryId",
+                        "type": "String"
+                    },
+                    {
+                        "name": "categoryDto",
+                        "type": "CategoryDto"
+                    }
+                ],
+                "description": "Update existing category"
+            },
+            {
+                "name": "getCategoryById",
+                "returnType": "CategoryDto",
+                "parameters": [
+                    {
+                        "name": "categoryId",
+                        "type": "String"
+                    }
+                ],
+                "description": "Get category by ID"
+            },
+            {
+                "name": "getAllCategories",
+                "returnType": "List<CategoryDto>",
+                "parameters": [],
+                "description": "Get all categories"
+            },
+            {
+                "name": "getCategoryHierarchy",
+                "returnType": "List<CategoryDto>",
+                "parameters": [],
+                "description": "Get category hierarchy tree"
+            },
+            {
+                "name": "getSubcategories",
+                "returnType": "List<CategoryDto>",
+                "parameters": [
+                    {
+                        "name": "parentCategoryId",
+                        "type": "String"
+                    }
+                ],
+                "description": "Get subcategories of a parent category"
+            }
+        ]
+    },
+    {
+        "name": "SearchService",
+        "package": "com.gradlemedium200.productcatalog.service",
+        "type": "service",
+        "description": "Service layer for product search, filtering, and sorting operations with advanced search capabilities",
+        "dependencies": ["com.gradlemedium200.productcatalog.repository.SearchRepository", "com.gradlemedium200.productcatalog.repository.ProductRepository"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "searchRepository",
+                "type": "SearchRepository",
+                "description": "Repository for search operations"
+            },
+            {
+                "name": "productRepository",
+                "type": "ProductRepository",
+                "description": "Repository for product data access"
+            }
+        ],
+        "methods": [
+            {
+                "name": "searchProducts",
+                "returnType": "SearchResponseDto",
+                "parameters": [
+                    {
+                        "name": "searchRequest",
+                        "type": "SearchRequestDto"
+                    }
+                ],
+                "description": "Search products with filters and pagination"
+            },
+            {
+                "name": "getSearchSuggestions",
+                "returnType": "List<String>",
+                "parameters": [
+                    {
+                        "name": "query",
+                        "type": "String"
+                    }
+                ],
+                "description": "Get search suggestions for autocomplete"
+            },
+            {
+                "name": "filterProducts",
+                "returnType": "List<ProductDto>",
+                "parameters": [
+                    {
+                        "name": "products",
+                        "type": "List<ProductDto>"
+                    },
+                    {
+                        "name": "filters",
+                        "type": "Map<String, Object>"
+                    }
+                ],
+                "description": "Apply filters to product list"
+            },
+            {
+                "name": "sortProducts",
+                "returnType": "List<ProductDto>",
+                "parameters": [
+                    {
+                        "name": "products",
+                        "type": "List<ProductDto>"
+                    },
+                    {
+                        "name": "sortBy",
+                        "type": "String"
+                    },
+                    {
+                        "name": "sortOrder",
+                        "type": "String"
+                    }
+                ],
+                "description": "Sort products by specified criteria"
+            }
+        ]
+    },
+    {
+        "name": "RecommendationService",
+        "package": "com.gradlemedium200.productcatalog.service",
+        "type": "service",
+        "description": "Service layer for product recommendation algorithms using user activity and product similarity",
+        "dependencies": ["com.gradlemedium200.productcatalog.repository.ProductRepository", "com.gradlemedium200.productcatalog.repository.UserActivityRepository"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "productRepository",
+                "type": "ProductRepository",
+                "description": "Repository for product data access"
+            },
+            {
+                "name": "userActivityRepository",
+                "type": "UserActivityRepository",
+                "description": "Repository for user activity data"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getPersonalizedRecommendations",
+                "returnType": "RecommendationDto",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "String"
+                    },
+                    {
+                        "name": "limit",
+                        "type": "int"
+                    }
+                ],
+                "description": "Get personalized product recommendations for user"
+            },
+            {
+                "name": "getSimilarProducts",
+                "returnType": "List<ProductDto>",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "String"
+                    },
+                    {
+                        "name": "limit",
+                        "type": "int"
+                    }
+                ],
+                "description": "Get products similar to given product"
+            },
+            {
+                "name": "getTrendingProducts",
+                "returnType": "List<ProductDto>",
+                "parameters": [
+                    {
+                        "name": "limit",
+                        "type": "int"
+                    }
+                ],
+                "description": "Get trending products based on activity"
+            },
+            {
+                "name": "getFrequentlyBoughtTogether",
+                "returnType": "List<ProductDto>",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "String"
+                    }
+                ],
+                "description": "Get products frequently bought with given product"
+            }
+        ]
+    },
+    {
+        "name": "InventoryService",
+        "package": "com.gradlemedium200.productcatalog.service",
+        "type": "service",
+        "description": "Service layer for inventory tracking, stock management, and availability checking",
+        "dependencies": ["com.gradlemedium200.productcatalog.repository.InventoryRepository", "com.gradlemedium200.productcatalog.service.NotificationService"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "inventoryRepository",
+                "type": "InventoryRepository",
+                "description": "Repository for inventory data access"
+            },
+            {
+                "name": "notificationService",
+                "type": "NotificationService",
+                "description": "Service for sending inventory notifications"
+            }
+        ],
+        "methods": [
+            {
+                "name": "checkAvailability",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "String"
+                    },
+                    {
+                        "name": "quantity",
+                        "type": "int"
+                    }
+                ],
+                "description": "Check if requested quantity is available"
+            },
+            {
+                "name": "reserveInventory",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "String"
+                    },
+                    {
+                        "name": "quantity",
+                        "type": "int"
+                    }
+                ],
+                "description": "Reserve inventory for an order"
+            },
+            {
+                "name": "updateInventory",
+                "returnType": "InventoryDto",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "String"
+                    },
+                    {
+                        "name": "quantityChange",
+                        "type": "int"
+                    }
+                ],
+                "description": "Update inventory levels"
+            },
+            {
+                "name": "getInventoryStatus",
+                "returnType": "InventoryDto",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "String"
+                    }
+                ],
+                "description": "Get current inventory status for product"
+            },
+            {
+                "name": "getLowStockItems",
+                "returnType": "List<InventoryDto>",
+                "parameters": [],
+                "description": "Get list of items with low stock"
+            }
+        ]
+    },
+    {
+        "name": "ProductController",
+        "package": "com.gradlemedium200.productcatalog.controller",
+        "type": "controller",
+        "description": "REST controller for product management operations providing comprehensive product API endpoints",
+        "dependencies": ["com.gradlemedium200.productcatalog.service.ProductService", "com.gradlemedium200.productcatalog.dto.ProductDto"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "productService",
+                "type": "ProductService",
+                "description": "Service for product operations"
+            }
+        ],
+        "methods": [
+            {
+                "name": "createProduct",
+                "returnType": "ResponseEntity<ProductDto>",
+                "parameters": [
+                    {
+                        "name": "productDto",
+                        "type": "ProductDto"
+                    }
+                ],
+                "description": "Create a new product - POST /api/products"
+            },
+            {
+                "name": "getProduct",
+                "returnType": "ResponseEntity<ProductDto>",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "String"
+                    }
+                ],
+                "description": "Get product by ID - GET /api/products/{id}"
+            },
+            {
+                "name": "updateProduct",
+                "returnType": "ResponseEntity<ProductDto>",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "String"
+                    },
+                    {
+                        "name": "productDto",
+                        "type": "ProductDto"
+                    }
+                ],
+                "description": "Update product - PUT /api/products/{id}"
+            },
+            {
+                "name": "deleteProduct",
+                "returnType": "ResponseEntity<Void>",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "String"
+                    }
+                ],
+                "description": "Delete product - DELETE /api/products/{id}"
+            },
+            {
+                "name": "getAllProducts",
+                "returnType": "ResponseEntity<List<ProductDto>>",
+                "parameters": [],
+                "description": "Get all products - GET /api/products"
+            },
+            {
+                "name": "getProductsByCategory",
+                "returnType": "ResponseEntity<List<ProductDto>>",
+                "parameters": [
+                    {
+                        "name": "categoryId",
+                        "type": "String"
+                    }
+                ],
+                "description": "Get products by category - GET /api/products/category/{categoryId}"
+            }
+        ]
+    },
+    {
+        "name": "CategoryController",
+        "package": "com.gradlemedium200.productcatalog.controller",
+        "type": "controller",
+        "description": "REST controller for category management operations providing category hierarchy and CRUD endpoints",
+        "dependencies": ["com.gradlemedium200.productcatalog.service.CategoryService", "com.gradlemedium200.productcatalog.dto.CategoryDto"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "categoryService",
+                "type": "CategoryService",
+                "description": "Service for category operations"
+            }
+        ],
+        "methods": [
+            {
+                "name": "createCategory",
+                "returnType": "ResponseEntity<CategoryDto>",
+                "parameters": [
+                    {
+                        "name": "categoryDto",
+                        "type": "CategoryDto"
+                    }
+                ],
+                "description": "Create a new category - POST /api/categories"
+            },
+            {
+                "name": "getCategory",
+                "returnType": "ResponseEntity<CategoryDto>",
+                "parameters": [
+                    {
+                        "name": "categoryId",
+                        "type": "String"
+                    }
+                ],
+                "description": "Get category by ID - GET /api/categories/{id}"
+            },
+            {
+                "name": "getAllCategories",
+                "returnType": "ResponseEntity<List<CategoryDto>>",
+                "parameters": [],
+                "description": "Get all categories - GET /api/categories"
+            },
+            {
+                "name": "getCategoryHierarchy",
+                "returnType": "ResponseEntity<List<CategoryDto>>",
+                "parameters": [],
+                "description": "Get category hierarchy - GET /api/categories/hierarchy"
+            },
+            {
+                "name": "updateCategory",
+                "returnType": "ResponseEntity<CategoryDto>",
+                "parameters": [
+                    {
+                        "name": "categoryId",
+                        "type": "String"
+                    },
+                    {
+                        "name": "categoryDto",
+                        "type": "CategoryDto"
+                    }
+                ],
+                "description": "Update category - PUT /api/categories/{id}"
+            }
+        ]
+    },
+    {
+        "name": "SearchController",
+        "package": "com.gradlemedium200.productcatalog.controller",
+        "type": "controller",
+        "description": "REST controller for product search and filtering operations with advanced search capabilities",
+        "dependencies": ["com.gradlemedium200.productcatalog.service.SearchService", "com.gradlemedium200.productcatalog.dto.SearchRequestDto"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "searchService",
+                "type": "SearchService",
+                "description": "Service for search operations"
+            }
+        ],
+        "methods": [
+            {
+                "name": "searchProducts",
+                "returnType": "ResponseEntity<SearchResponseDto>",
+                "parameters": [
+                    {
+                        "name": "searchRequest",
+                        "type": "SearchRequestDto"
+                    }
+                ],
+                "description": "Search products with filters - POST /api/search"
+            },
+            {
+                "name": "getSearchSuggestions",
+                "returnType": "ResponseEntity<List<String>>",
+                "parameters": [
+                    {
+                        "name": "query",
+                        "type": "String"
+                    }
+                ],
+                "description": "Get search suggestions - GET /api/search/suggestions"
+            },
+            {
+                "name": "quickSearch",
+                "returnType": "ResponseEntity<List<ProductDto>>",
+                "parameters": [
+                    {
+                        "name": "query",
+                        "type": "String"
+                    }
+                ],
+                "description": "Quick product search - GET /api/search/quick"
+            }
+        ]
+    },
+    {
+        "name": "RecommendationController",
+        "package": "com.gradlemedium200.productcatalog.controller",
+        "type": "controller",
+        "description": "REST controller for product recommendation operations providing personalized and similarity-based recommendations",
+        "dependencies": ["com.gradlemedium200.productcatalog.service.RecommendationService", "com.gradlemedium200.productcatalog.dto.RecommendationDto"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "recommendationService",
+                "type": "RecommendationService",
+                "description": "Service for recommendation operations"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getPersonalizedRecommendations",
+                "returnType": "ResponseEntity<RecommendationDto>",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "String"
+                    }
+                ],
+                "description": "Get personalized recommendations - GET /api/recommendations/user/{userId}"
+            },
+            {
+                "name": "getSimilarProducts",
+                "returnType": "ResponseEntity<List<ProductDto>>",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "String"
+                    }
+                ],
+                "description": "Get similar products - GET /api/recommendations/similar/{productId}"
+            },
+            {
+                "name": "getTrendingProducts",
+                "returnType": "ResponseEntity<List<ProductDto>>",
+                "parameters": [],
+                "description": "Get trending products - GET /api/recommendations/trending"
+            }
+        ]
+    },
+    {
+        "name": "InventoryController",
+        "package": "com.gradlemedium200.productcatalog.controller",
+        "type": "controller",
+        "description": "REST controller for inventory tracking and management operations",
+        "dependencies": ["com.gradlemedium200.productcatalog.service.InventoryService", "com.gradlemedium200.productcatalog.dto.InventoryDto"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "inventoryService",
+                "type": "InventoryService",
+                "description": "Service for inventory operations"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getInventoryStatus",
+                "returnType": "ResponseEntity<InventoryDto>",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "String"
+                    }
+                ],
+                "description": "Get inventory status - GET /api/inventory/{productId}"
+            },
+            {
+                "name": "checkAvailability",
+                "returnType": "ResponseEntity<Boolean>",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "String"
+                    },
+                    {
+                        "name": "quantity",
+                        "type": "int"
+                    }
+                ],
+                "description": "Check product availability - GET /api/inventory/{productId}/availability"
+            },
+            {
+                "name": "getLowStockItems",
+                "returnType": "ResponseEntity<List<InventoryDto>>",
+                "parameters": [],
+                "description": "Get low stock items - GET /api/inventory/low-stock"
+            },
+            {
+                "name": "updateInventory",
+                "returnType": "ResponseEntity<InventoryDto>",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "String"
+                    },
+                    {
+                        "name": "quantityChange",
+                        "type": "int"
+                    }
+                ],
+                "description": "Update inventory - PUT /api/inventory/{productId}"
+            }
+        ]
+    },
+    {
+        "name": "GlobalExceptionHandler",
+        "package": "com.gradlemedium200.productcatalog.exception",
+        "type": "exception",
+        "description": "Global exception handler for REST API providing centralized error handling and standardized error responses",
+        "dependencies": ["com.gradlemedium200.productcatalog.dto.ErrorResponse"],
+        "implements": [],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "handleProductNotFoundException",
+                "returnType": "ResponseEntity<ErrorResponse>",
+                "parameters": [
+                    {
+                        "name": "ex",
+                        "type": "ProductNotFoundException"
+                    }
+                ],
+                "description": "Handle product not found exceptions"
+            },
+            {
+                "name": "handleCategoryNotFoundException",
+                "returnType": "ResponseEntity<ErrorResponse>",
+                "parameters": [
+                    {
+                        "name": "ex",
+                        "type": "CategoryNotFoundException"
+                    }
+                ],
+                "description": "Handle category not found exceptions"
+            },
+            {
+                "name": "handleInsufficientInventoryException",
+                "returnType": "ResponseEntity<ErrorResponse>",
+                "parameters": [
+                    {
+                        "name": "ex",
+                        "type": "InsufficientInventoryException"
+                    }
+                ],
+                "description": "Handle insufficient inventory exceptions"
+            },
+            {
+                "name": "handleValidationExceptions",
+                "returnType": "ResponseEntity<ErrorResponse>",
+                "parameters": [
+                    {
+                        "name": "ex",
+                        "type": "MethodArgumentNotValidException"
+                    }
+                ],
+                "description": "Handle validation exceptions"
+            },
+            {
+                "name": "handleGenericException",
+                "returnType": "ResponseEntity<ErrorResponse>",
+                "parameters": [
+                    {
+                        "name": "ex",
+                        "type": "Exception"
+                    }
+                ],
+                "description": "Handle generic exceptions"
+            }
+        ]
+    },
+    {
+        "name": "ProductCatalogApplication",
+        "package": "com.gradlemedium200.productcatalog",
+        "type": "application",
+        "description": "Main Spring Boot application class for ProductCatalog module with configuration and startup logic",
+        "dependencies": ["org.springframework.boot.SpringApplication", "org.springframework.boot.autoconfigure.SpringBootApplication"],
+        "implements": [],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "main",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "args",
+                        "type": "String[]"
+                    }
+                ],
+                "description": "Main method to start the Spring Boot application"
+            },
+            {
+                "name": "corsConfigurer",
+                "returnType": "WebMvcConfigurer",
+                "parameters": [],
+                "description": "Configure CORS settings for the application"
+            }
+        ]
+    }
+]

@@ -1,0 +1,101 @@
+{
+    "project": "gradlemedium200",
+    "build_system": "gradle",
+    "multi_module": true,
+    "total_files": 200,
+    "description": "A comprehensive e-commerce platform built with Spring Boot and AWS services. The system handles product management, order processing, inventory management, user authentication, and real-time notifications. It uses AWS SNS for notifications, SQS for asynchronous message processing, and DynamoDB for scalable data storage. The platform is designed with microservices architecture principles, ensuring modularity, scalability, and maintainability. Each module has specific responsibilities ranging from core domain logic to infrastructure concerns, with proper separation of concerns and clean dependencies between modules.",
+    "modules": [
+        {
+            "name": "Common",
+            "blueprint_file": "blueprint-common.json",
+            "module_path": "common",
+            "file_count": 25,
+            "path": "common",
+            "internal_dependencies": [],
+            "external_dependencies": {
+                "spring-boot-starter": "2.0.3",
+                "junit": "4.12",
+                "jackson-core": "2.9.0"
+            },
+            "description": "Shared utilities, common data transfer objects, constants, enums, and helper classes used across all modules. Contains common exception classes, validation utilities, date/time utilities, string manipulation helpers, and shared configuration classes. This module serves as the foundation for other modules and ensures consistency in common operations and data structures throughout the application."
+        },
+        {
+            "name": "UserService",
+            "blueprint_file": "blueprint-user-service.json",
+            "module_path": "user-service",
+            "file_count": 30,
+            "path": "user-service",
+            "internal_dependencies": ["common"],
+            "external_dependencies": {
+                "spring-boot-starter-web": "2.0.3",
+                "spring-boot-starter-security": "2.0.3",
+                "spring-boot-starter-data-jpa": "2.0.3",
+                "aws-java-sdk-dynamodb": "1.11.0",
+                "junit": "4.12"
+            },
+            "description": "Handles user authentication, authorization, user profile management, and user preferences. Manages user registration, login/logout functionality, password reset, email verification, and user role management. Integrates with Spring Security for authentication and authorization. Stores user data in DynamoDB for scalability and provides RESTful APIs for user-related operations. Includes user session management and JWT token handling."
+        },
+        {
+            "name": "ProductCatalog",
+            "blueprint_file": "blueprint-product-catalog.json",
+            "module_path": "product-catalog",
+            "file_count": 35,
+            "path": "product-catalog",
+            "internal_dependencies": ["common"],
+            "external_dependencies": {
+                "spring-boot-starter-web": "2.0.3",
+                "spring-boot-starter-data-jpa": "2.0.3",
+                "aws-java-sdk-dynamodb": "1.11.0",
+                "junit": "4.12"
+            },
+            "description": "Manages product catalog including product information, categories, pricing, product images, and product search functionality. Handles product CRUD operations, category management, product filtering and sorting, product recommendations, and inventory tracking. Stores product data in DynamoDB for high performance and scalability. Provides RESTful APIs for product browsing, searching, and management operations used by both customers and administrators."
+        },
+        {
+            "name": "NotificationService",
+            "blueprint_file": "blueprint-notification-service.json",
+            "module_path": "notification-service",
+            "file_count": 25,
+            "path": "notification-service",
+            "internal_dependencies": ["common"],
+            "external_dependencies": {
+                "spring-boot-starter": "2.0.3",
+                "aws-java-sdk-sns": "1.11.0",
+                "aws-java-sdk-sqs": "1.11.0",
+                "junit": "4.12"
+            },
+            "description": "Handles all notification operations using AWS SNS for publishing notifications and SQS for reliable message delivery. Manages email notifications, SMS notifications, push notifications, and in-app notifications. Processes notification templates, handles notification preferences, and ensures reliable delivery of notifications to users. Supports various notification types including order confirmations, shipping updates, promotional messages, and system alerts."
+        },
+        {
+            "name": "OrderService",
+            "blueprint_file": "blueprint-order-service.json",
+            "module_path": "order-service",
+            "file_count": 40,
+            "path": "order-service",
+            "internal_dependencies": ["common", "user-service", "product-catalog", "notification-service"],
+            "external_dependencies": {
+                "spring-boot-starter-web": "2.0.3",
+                "spring-boot-starter-data-jpa": "2.0.3",
+                "aws-java-sdk-dynamodb": "1.11.0",
+                "aws-java-sdk-sqs": "1.11.0",
+                "junit": "4.12"
+            },
+            "description": "Core order processing module that handles order creation, order lifecycle management, payment processing coordination, and order fulfillment. Manages shopping cart operations, order validation, inventory checks, order status tracking, and order history. Integrates with user service for customer information, product catalog for product details, and notification service for order-related communications. Uses SQS for asynchronous order processing and DynamoDB for order data persistence."
+        },
+        {
+            "name": "Root",
+            "blueprint_file": "blueprint-root.json",
+            "module_path": ".",
+            "file_count": 45,
+            "path": ".",
+            "internal_dependencies": ["common", "user-service", "product-catalog", "notification-service", "order-service"],
+            "external_dependencies": {
+                "spring-boot-starter-web": "2.0.3",
+                "spring-boot-starter-actuator": "2.0.3",
+                "spring-boot-starter-test": "2.0.3",
+                "micrometer-registry-prometheus": "1.0.0",
+                "junit": "4.12"
+            },
+            "description": "Root module that serves as the main application entry point and orchestrates all other modules. Contains the main Spring Boot application class, global configuration classes, API gateway functionality, cross-cutting concerns like logging and monitoring, and integration tests. Manages application startup, shutdown procedures, health checks, metrics collection, and provides unified REST API endpoints that coordinate between different services. Acts as the facade for the entire e-commerce platform."
+        }
+    ]
+}

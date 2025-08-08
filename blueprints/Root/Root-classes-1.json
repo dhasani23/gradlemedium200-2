@@ -1,0 +1,669 @@
+[
+    {
+        "name": "UserServiceClient",
+        "package": "com.gradlemedium200.client",
+        "type": "client",
+        "description": "Client for communicating with the UserService module",
+        "dependencies": ["com.gradlemedium200.config.RestTemplateConfig"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "restTemplate",
+                "type": "RestTemplate",
+                "description": "REST template for HTTP communication"
+            },
+            {
+                "name": "userServiceUrl",
+                "type": "String",
+                "description": "Base URL for the user service"
+            },
+            {
+                "name": "timeout",
+                "type": "int",
+                "description": "Request timeout in milliseconds"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getUser",
+                "returnType": "Object",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "String"
+                    }
+                ],
+                "description": "Retrieves user information by ID"
+            },
+            {
+                "name": "createUser",
+                "returnType": "Object",
+                "parameters": [
+                    {
+                        "name": "userData",
+                        "type": "Object"
+                    }
+                ],
+                "description": "Creates a new user"
+            },
+            {
+                "name": "updateUser",
+                "returnType": "Object",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "String"
+                    },
+                    {
+                        "name": "userData",
+                        "type": "Object"
+                    }
+                ],
+                "description": "Updates existing user information"
+            },
+            {
+                "name": "deleteUser",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "String"
+                    }
+                ],
+                "description": "Deletes a user by ID"
+            }
+        ]
+    },
+    {
+        "name": "ProductCatalogClient",
+        "package": "com.gradlemedium200.client",
+        "type": "client",
+        "description": "Client for communicating with the ProductCatalog module",
+        "dependencies": ["com.gradlemedium200.config.RestTemplateConfig"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "restTemplate",
+                "type": "RestTemplate",
+                "description": "REST template for HTTP communication"
+            },
+            {
+                "name": "productServiceUrl",
+                "type": "String",
+                "description": "Base URL for the product catalog service"
+            },
+            {
+                "name": "timeout",
+                "type": "int",
+                "description": "Request timeout in milliseconds"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getProduct",
+                "returnType": "Object",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "String"
+                    }
+                ],
+                "description": "Retrieves product information by ID"
+            },
+            {
+                "name": "getProductsByCategory",
+                "returnType": "Object",
+                "parameters": [
+                    {
+                        "name": "category",
+                        "type": "String"
+                    },
+                    {
+                        "name": "page",
+                        "type": "int"
+                    }
+                ],
+                "description": "Retrieves products by category with pagination"
+            },
+            {
+                "name": "searchProducts",
+                "returnType": "Object",
+                "parameters": [
+                    {
+                        "name": "searchTerm",
+                        "type": "String"
+                    },
+                    {
+                        "name": "filters",
+                        "type": "Map<String, Object>"
+                    }
+                ],
+                "description": "Searches products with filters"
+            },
+            {
+                "name": "checkProductAvailability",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "String"
+                    },
+                    {
+                        "name": "quantity",
+                        "type": "int"
+                    }
+                ],
+                "description": "Checks if product is available in required quantity"
+            }
+        ]
+    },
+    {
+        "name": "OrderServiceClient",
+        "package": "com.gradlemedium200.client",
+        "type": "client",
+        "description": "Client for communicating with the OrderService module",
+        "dependencies": ["com.gradlemedium200.config.RestTemplateConfig"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "restTemplate",
+                "type": "RestTemplate",
+                "description": "REST template for HTTP communication"
+            },
+            {
+                "name": "orderServiceUrl",
+                "type": "String",
+                "description": "Base URL for the order service"
+            },
+            {
+                "name": "timeout",
+                "type": "int",
+                "description": "Request timeout in milliseconds"
+            }
+        ],
+        "methods": [
+            {
+                "name": "createOrder",
+                "returnType": "Object",
+                "parameters": [
+                    {
+                        "name": "orderData",
+                        "type": "Object"
+                    }
+                ],
+                "description": "Creates a new order"
+            },
+            {
+                "name": "getOrder",
+                "returnType": "Object",
+                "parameters": [
+                    {
+                        "name": "orderId",
+                        "type": "String"
+                    }
+                ],
+                "description": "Retrieves order information by ID"
+            },
+            {
+                "name": "getOrdersByUser",
+                "returnType": "Object",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "String"
+                    },
+                    {
+                        "name": "page",
+                        "type": "int"
+                    }
+                ],
+                "description": "Retrieves orders for a specific user with pagination"
+            },
+            {
+                "name": "updateOrderStatus",
+                "returnType": "Object",
+                "parameters": [
+                    {
+                        "name": "orderId",
+                        "type": "String"
+                    },
+                    {
+                        "name": "status",
+                        "type": "String"
+                    }
+                ],
+                "description": "Updates the status of an order"
+            }
+        ]
+    },
+    {
+        "name": "NotificationServiceClient",
+        "package": "com.gradlemedium200.client",
+        "type": "client",
+        "description": "Client for communicating with the NotificationService module",
+        "dependencies": ["com.gradlemedium200.config.RestTemplateConfig"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "restTemplate",
+                "type": "RestTemplate",
+                "description": "REST template for HTTP communication"
+            },
+            {
+                "name": "notificationServiceUrl",
+                "type": "String",
+                "description": "Base URL for the notification service"
+            },
+            {
+                "name": "timeout",
+                "type": "int",
+                "description": "Request timeout in milliseconds"
+            }
+        ],
+        "methods": [
+            {
+                "name": "sendNotification",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "notificationData",
+                        "type": "Object"
+                    }
+                ],
+                "description": "Sends a notification through the notification service"
+            },
+            {
+                "name": "sendBulkNotification",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "recipients",
+                        "type": "List<String>"
+                    },
+                    {
+                        "name": "message",
+                        "type": "String"
+                    }
+                ],
+                "description": "Sends bulk notifications to multiple recipients"
+            },
+            {
+                "name": "getNotificationHistory",
+                "returnType": "Object",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "String"
+                    },
+                    {
+                        "name": "page",
+                        "type": "int"
+                    }
+                ],
+                "description": "Retrieves notification history for a user"
+            },
+            {
+                "name": "updateNotificationPreferences",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "String"
+                    },
+                    {
+                        "name": "preferences",
+                        "type": "Object"
+                    }
+                ],
+                "description": "Updates notification preferences for a user"
+            }
+        ]
+    },
+    {
+        "name": "RestTemplateConfig",
+        "package": "com.gradlemedium200.config",
+        "type": "configuration",
+        "description": "Configuration for REST template beans used for inter-service communication",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "connectTimeout",
+                "type": "int",
+                "description": "Connection timeout in milliseconds"
+            },
+            {
+                "name": "readTimeout",
+                "type": "int",
+                "description": "Read timeout in milliseconds"
+            }
+        ],
+        "methods": [
+            {
+                "name": "restTemplate",
+                "returnType": "RestTemplate",
+                "parameters": [],
+                "description": "Creates and configures RestTemplate bean"
+            },
+            {
+                "name": "clientHttpRequestFactory",
+                "returnType": "ClientHttpRequestFactory",
+                "parameters": [],
+                "description": "Creates HTTP request factory with timeout configuration"
+            },
+            {
+                "name": "restTemplateBuilder",
+                "returnType": "RestTemplateBuilder",
+                "parameters": [],
+                "description": "Creates RestTemplate builder with common configuration"
+            }
+        ]
+    },
+    {
+        "name": "SnsPublisher",
+        "package": "com.gradlemedium200.aws",
+        "type": "service",
+        "description": "AWS SNS publisher for sending notifications and events",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "amazonSNS",
+                "type": "AmazonSNS",
+                "description": "Amazon SNS client"
+            },
+            {
+                "name": "defaultTopicArn",
+                "type": "String",
+                "description": "Default SNS topic ARN"
+            },
+            {
+                "name": "retryCount",
+                "type": "int",
+                "description": "Number of retry attempts for failed publishes"
+            }
+        ],
+        "methods": [
+            {
+                "name": "publish",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "message",
+                        "type": "String"
+                    }
+                ],
+                "description": "Publishes message to default topic"
+            },
+            {
+                "name": "publishToTopic",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "topicArn",
+                        "type": "String"
+                    },
+                    {
+                        "name": "message",
+                        "type": "String"
+                    }
+                ],
+                "description": "Publishes message to specific topic"
+            },
+            {
+                "name": "publishWithAttributes",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "topicArn",
+                        "type": "String"
+                    },
+                    {
+                        "name": "message",
+                        "type": "String"
+                    },
+                    {
+                        "name": "attributes",
+                        "type": "Map<String, MessageAttributeValue>"
+                    }
+                ],
+                "description": "Publishes message with custom attributes"
+            },
+            {
+                "name": "createTopic",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "topicName",
+                        "type": "String"
+                    }
+                ],
+                "description": "Creates a new SNS topic and returns its ARN"
+            }
+        ]
+    },
+    {
+        "name": "SqsPublisher",
+        "package": "com.gradlemedium200.aws",
+        "type": "service",
+        "description": "AWS SQS publisher for sending messages to queues",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "amazonSQS",
+                "type": "AmazonSQS",
+                "description": "Amazon SQS client"
+            },
+            {
+                "name": "defaultQueueUrl",
+                "type": "String",
+                "description": "Default SQS queue URL"
+            },
+            {
+                "name": "messageRetention",
+                "type": "int",
+                "description": "Message retention period in seconds"
+            }
+        ],
+        "methods": [
+            {
+                "name": "sendMessage",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "message",
+                        "type": "String"
+                    }
+                ],
+                "description": "Sends message to default queue"
+            },
+            {
+                "name": "sendMessageToQueue",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "queueUrl",
+                        "type": "String"
+                    },
+                    {
+                        "name": "message",
+                        "type": "String"
+                    }
+                ],
+                "description": "Sends message to specific queue"
+            },
+            {
+                "name": "sendDelayedMessage",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "queueUrl",
+                        "type": "String"
+                    },
+                    {
+                        "name": "message",
+                        "type": "String"
+                    },
+                    {
+                        "name": "delaySeconds",
+                        "type": "int"
+                    }
+                ],
+                "description": "Sends message with delay to specific queue"
+            },
+            {
+                "name": "createQueue",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "queueName",
+                        "type": "String"
+                    }
+                ],
+                "description": "Creates a new SQS queue and returns its URL"
+            }
+        ]
+    },
+    {
+        "name": "AwsHealthChecker",
+        "package": "com.gradlemedium200.aws",
+        "type": "service",
+        "description": "Health checker for AWS services connectivity and status",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "amazonSNS",
+                "type": "AmazonSNS",
+                "description": "Amazon SNS client for health checks"
+            },
+            {
+                "name": "amazonSQS",
+                "type": "AmazonSQS",
+                "description": "Amazon SQS client for health checks"
+            },
+            {
+                "name": "amazonDynamoDB",
+                "type": "AmazonDynamoDB",
+                "description": "Amazon DynamoDB client for health checks"
+            }
+        ],
+        "methods": [
+            {
+                "name": "checkSnsHealth",
+                "returnType": "HealthStatus",
+                "parameters": [],
+                "description": "Checks SNS service connectivity and health"
+            },
+            {
+                "name": "checkSqsHealth",
+                "returnType": "HealthStatus",
+                "parameters": [],
+                "description": "Checks SQS service connectivity and health"
+            },
+            {
+                "name": "checkDynamoDbHealth",
+                "returnType": "HealthStatus",
+                "parameters": [],
+                "description": "Checks DynamoDB service connectivity and health"
+            },
+            {
+                "name": "checkAllAwsServices",
+                "returnType": "Map<String, HealthStatus>",
+                "parameters": [],
+                "description": "Performs health check on all AWS services"
+            }
+        ]
+    },
+    {
+        "name": "DynamoDbHealthIndicator",
+        "package": "com.gradlemedium200.health",
+        "type": "service",
+        "description": "Custom health indicator for DynamoDB connectivity",
+        "dependencies": [],
+        "implements": ["org.springframework.boot.actuator.health.HealthIndicator"],
+        "extends": "",
+        "fields": [
+            {
+                "name": "amazonDynamoDB",
+                "type": "AmazonDynamoDB",
+                "description": "DynamoDB client for health checks"
+            },
+            {
+                "name": "testTableName",
+                "type": "String",
+                "description": "Name of test table for health checks"
+            }
+        ],
+        "methods": [
+            {
+                "name": "health",
+                "returnType": "Health",
+                "parameters": [],
+                "description": "Performs DynamoDB health check and returns status"
+            },
+            {
+                "name": "checkDynamoDbConnection",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Checks DynamoDB connection by listing tables"
+            },
+            {
+                "name": "measureLatency",
+                "returnType": "long",
+                "parameters": [],
+                "description": "Measures DynamoDB response latency"
+            }
+        ]
+    },
+    {
+        "name": "CustomHealthIndicator",
+        "package": "com.gradlemedium200.health",
+        "type": "service",
+        "description": "Custom health indicator for overall application health",
+        "dependencies": ["com.gradlemedium200.service.HealthCheckService"],
+        "implements": ["org.springframework.boot.actuator.health.HealthIndicator"],
+        "extends": "",
+        "fields": [
+            {
+                "name": "healthCheckService",
+                "type": "HealthCheckService",
+                "description": "Service for comprehensive health checks"
+            },
+            {
+                "name": "healthThreshold",
+                "type": "double",
+                "description": "Threshold for determining overall health"
+            }
+        ],
+        "methods": [
+            {
+                "name": "health",
+                "returnType": "Health",
+                "parameters": [],
+                "description": "Performs comprehensive health check and returns status"
+            },
+            {
+                "name": "calculateHealthScore",
+                "returnType": "double",
+                "parameters": [],
+                "description": "Calculates overall health score based on all components"
+            },
+            {
+                "name": "getHealthDetails",
+                "returnType": "Map<String, Object>",
+                "parameters": [],
+                "description": "Returns detailed health information for all components"
+            }
+        ]
+    }
+]

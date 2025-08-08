@@ -1,0 +1,614 @@
+[
+    {
+        "name": "UserController",
+        "package": "com.gradlemedium200.userservice.controller",
+        "type": "controller",
+        "description": "REST controller handling user-related HTTP requests including registration, authentication, profile management, and user preferences",
+        "dependencies": ["com.gradlemedium200.userservice.service.UserService", "com.gradlemedium200.userservice.service.AuthService", "com.gradlemedium200.userservice.dto.UserDto", "com.gradlemedium200.userservice.dto.AuthRequest", "com.gradlemedium200.userservice.dto.AuthResponse"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "userService",
+                "type": "UserService",
+                "description": "Service for user management operations"
+            },
+            {
+                "name": "authService",
+                "type": "AuthService",
+                "description": "Service for authentication operations"
+            }
+        ],
+        "methods": [
+            {
+                "name": "registerUser",
+                "returnType": "ResponseEntity<AuthResponse>",
+                "parameters": [
+                    {
+                        "name": "request",
+                        "type": "UserRegistrationRequest"
+                    }
+                ],
+                "description": "Register a new user in the system"
+            },
+            {
+                "name": "getUserProfile",
+                "returnType": "ResponseEntity<UserDto>",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "String"
+                    }
+                ],
+                "description": "Get user profile information"
+            },
+            {
+                "name": "updateUserProfile",
+                "returnType": "ResponseEntity<UserDto>",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "String"
+                    },
+                    {
+                        "name": "userDto",
+                        "type": "UserDto"
+                    }
+                ],
+                "description": "Update user profile information"
+            },
+            {
+                "name": "deleteUser",
+                "returnType": "ResponseEntity<Void>",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "String"
+                    }
+                ],
+                "description": "Delete a user from the system"
+            }
+        ]
+    },
+    {
+        "name": "AuthController",
+        "package": "com.gradlemedium200.userservice.controller",
+        "type": "controller",
+        "description": "REST controller handling authentication and authorization requests including login, logout, token refresh, and password reset",
+        "dependencies": ["com.gradlemedium200.userservice.service.AuthService", "com.gradlemedium200.userservice.service.TokenService", "com.gradlemedium200.userservice.dto.AuthRequest", "com.gradlemedium200.userservice.dto.AuthResponse"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "authService",
+                "type": "AuthService",
+                "description": "Service for authentication operations"
+            },
+            {
+                "name": "tokenService",
+                "type": "TokenService",
+                "description": "Service for token management"
+            }
+        ],
+        "methods": [
+            {
+                "name": "login",
+                "returnType": "ResponseEntity<AuthResponse>",
+                "parameters": [
+                    {
+                        "name": "request",
+                        "type": "AuthRequest"
+                    }
+                ],
+                "description": "Authenticate user and return JWT token"
+            },
+            {
+                "name": "logout",
+                "returnType": "ResponseEntity<Void>",
+                "parameters": [
+                    {
+                        "name": "token",
+                        "type": "String"
+                    }
+                ],
+                "description": "Logout user and invalidate token"
+            },
+            {
+                "name": "refreshToken",
+                "returnType": "ResponseEntity<AuthResponse>",
+                "parameters": [
+                    {
+                        "name": "refreshToken",
+                        "type": "String"
+                    }
+                ],
+                "description": "Refresh JWT token using refresh token"
+            },
+            {
+                "name": "resetPassword",
+                "returnType": "ResponseEntity<Void>",
+                "parameters": [
+                    {
+                        "name": "request",
+                        "type": "PasswordResetRequest"
+                    }
+                ],
+                "description": "Reset user password"
+            }
+        ]
+    },
+    {
+        "name": "UserService",
+        "package": "com.gradlemedium200.userservice.service",
+        "type": "service",
+        "description": "Service layer handling business logic for user management including profile updates, user preferences, and user data validation",
+        "dependencies": ["com.gradlemedium200.userservice.repository.UserRepository", "com.gradlemedium200.userservice.model.User", "com.gradlemedium200.userservice.dto.UserDto", "com.gradlemedium200.userservice.service.NotificationService"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "userRepository",
+                "type": "UserRepository",
+                "description": "Repository for user data access"
+            },
+            {
+                "name": "notificationService",
+                "type": "NotificationService",
+                "description": "Service for sending notifications"
+            }
+        ],
+        "methods": [
+            {
+                "name": "createUser",
+                "returnType": "User",
+                "parameters": [
+                    {
+                        "name": "userDto",
+                        "type": "UserDto"
+                    }
+                ],
+                "description": "Create a new user"
+            },
+            {
+                "name": "getUserById",
+                "returnType": "User",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "String"
+                    }
+                ],
+                "description": "Find user by ID"
+            },
+            {
+                "name": "updateUser",
+                "returnType": "User",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "String"
+                    },
+                    {
+                        "name": "userDto",
+                        "type": "UserDto"
+                    }
+                ],
+                "description": "Update user information"
+            },
+            {
+                "name": "deleteUser",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "String"
+                    }
+                ],
+                "description": "Delete user by ID"
+            },
+            {
+                "name": "validateUser",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "userDto",
+                        "type": "UserDto"
+                    }
+                ],
+                "description": "Validate user data"
+            }
+        ]
+    },
+    {
+        "name": "AuthService",
+        "package": "com.gradlemedium200.userservice.service",
+        "type": "service",
+        "description": "Service handling authentication logic including user registration, login validation, password management, and email verification",
+        "dependencies": ["com.gradlemedium200.userservice.repository.UserRepository", "com.gradlemedium200.userservice.service.TokenService", "com.gradlemedium200.userservice.service.EmailService", "com.gradlemedium200.userservice.model.User", "com.gradlemedium200.userservice.security.PasswordEncoder"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "userRepository",
+                "type": "UserRepository",
+                "description": "Repository for user data access"
+            },
+            {
+                "name": "tokenService",
+                "type": "TokenService",
+                "description": "Service for token management"
+            },
+            {
+                "name": "emailService",
+                "type": "EmailService",
+                "description": "Service for email operations"
+            },
+            {
+                "name": "passwordEncoder",
+                "type": "PasswordEncoder",
+                "description": "Utility for password encoding"
+            }
+        ],
+        "methods": [
+            {
+                "name": "authenticate",
+                "returnType": "AuthResponse",
+                "parameters": [
+                    {
+                        "name": "authRequest",
+                        "type": "AuthRequest"
+                    }
+                ],
+                "description": "Authenticate user credentials"
+            },
+            {
+                "name": "register",
+                "returnType": "User",
+                "parameters": [
+                    {
+                        "name": "registrationRequest",
+                        "type": "UserRegistrationRequest"
+                    }
+                ],
+                "description": "Register new user"
+            },
+            {
+                "name": "verifyEmail",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "token",
+                        "type": "String"
+                    }
+                ],
+                "description": "Verify user email using token"
+            },
+            {
+                "name": "resetPassword",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "resetRequest",
+                        "type": "PasswordResetRequest"
+                    }
+                ],
+                "description": "Reset user password"
+            }
+        ]
+    },
+    {
+        "name": "TokenService",
+        "package": "com.gradlemedium200.userservice.service",
+        "type": "service",
+        "description": "Service managing JWT token creation, validation, refresh, and expiration for user sessions",
+        "dependencies": ["com.gradlemedium200.userservice.model.User", "com.gradlemedium200.userservice.security.JwtUtil"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "jwtUtil",
+                "type": "JwtUtil",
+                "description": "Utility for JWT operations"
+            }
+        ],
+        "methods": [
+            {
+                "name": "generateToken",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "user",
+                        "type": "User"
+                    }
+                ],
+                "description": "Generate JWT token for user"
+            },
+            {
+                "name": "validateToken",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "token",
+                        "type": "String"
+                    }
+                ],
+                "description": "Validate JWT token"
+            },
+            {
+                "name": "refreshToken",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "refreshToken",
+                        "type": "String"
+                    }
+                ],
+                "description": "Generate new token from refresh token"
+            },
+            {
+                "name": "invalidateToken",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "token",
+                        "type": "String"
+                    }
+                ],
+                "description": "Invalidate JWT token"
+            }
+        ]
+    },
+    {
+        "name": "EmailService",
+        "package": "com.gradlemedium200.userservice.service",
+        "type": "service",
+        "description": "Service handling email operations including verification emails, password reset emails, and notifications via AWS SNS",
+        "dependencies": ["com.gradlemedium200.userservice.config.AwsSnsConfig", "com.gradlemedium200.userservice.model.EmailTemplate"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "snsConfig",
+                "type": "AwsSnsConfig",
+                "description": "AWS SNS configuration"
+            }
+        ],
+        "methods": [
+            {
+                "name": "sendVerificationEmail",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "email",
+                        "type": "String"
+                    },
+                    {
+                        "name": "token",
+                        "type": "String"
+                    }
+                ],
+                "description": "Send email verification"
+            },
+            {
+                "name": "sendPasswordResetEmail",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "email",
+                        "type": "String"
+                    },
+                    {
+                        "name": "resetToken",
+                        "type": "String"
+                    }
+                ],
+                "description": "Send password reset email"
+            },
+            {
+                "name": "sendNotificationEmail",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "email",
+                        "type": "String"
+                    },
+                    {
+                        "name": "subject",
+                        "type": "String"
+                    },
+                    {
+                        "name": "content",
+                        "type": "String"
+                    }
+                ],
+                "description": "Send general notification email"
+            }
+        ]
+    },
+    {
+        "name": "NotificationService",
+        "package": "com.gradlemedium200.userservice.service",
+        "type": "service",
+        "description": "Service managing user notifications and messaging through AWS SQS and SNS integration",
+        "dependencies": ["com.gradlemedium200.userservice.config.AwsSqsConfig", "com.gradlemedium200.userservice.config.AwsSnsConfig", "com.gradlemedium200.userservice.model.Notification"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "sqsConfig",
+                "type": "AwsSqsConfig",
+                "description": "AWS SQS configuration"
+            },
+            {
+                "name": "snsConfig",
+                "type": "AwsSnsConfig",
+                "description": "AWS SNS configuration"
+            }
+        ],
+        "methods": [
+            {
+                "name": "sendNotification",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "notification",
+                        "type": "Notification"
+                    }
+                ],
+                "description": "Send notification to user"
+            },
+            {
+                "name": "queueNotification",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "notification",
+                        "type": "Notification"
+                    }
+                ],
+                "description": "Queue notification for later processing"
+            },
+            {
+                "name": "processNotificationQueue",
+                "returnType": "void",
+                "parameters": [],
+                "description": "Process queued notifications"
+            }
+        ]
+    },
+    {
+        "name": "UserRepository",
+        "package": "com.gradlemedium200.userservice.repository",
+        "type": "repository",
+        "description": "Repository interface for user data access operations with DynamoDB integration",
+        "dependencies": ["com.gradlemedium200.userservice.model.User"],
+        "implements": ["org.springframework.data.repository.CrudRepository"],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "findByEmail",
+                "returnType": "Optional<User>",
+                "parameters": [
+                    {
+                        "name": "email",
+                        "type": "String"
+                    }
+                ],
+                "description": "Find user by email address"
+            },
+            {
+                "name": "findByUsername",
+                "returnType": "Optional<User>",
+                "parameters": [
+                    {
+                        "name": "username",
+                        "type": "String"
+                    }
+                ],
+                "description": "Find user by username"
+            },
+            {
+                "name": "existsByEmail",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "email",
+                        "type": "String"
+                    }
+                ],
+                "description": "Check if user exists by email"
+            },
+            {
+                "name": "existsByUsername",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "username",
+                        "type": "String"
+                    }
+                ],
+                "description": "Check if user exists by username"
+            }
+        ]
+    },
+    {
+        "name": "UserRoleRepository",
+        "package": "com.gradlemedium200.userservice.repository",
+        "type": "repository",
+        "description": "Repository interface for user role management and access control data operations",
+        "dependencies": ["com.gradlemedium200.userservice.model.UserRole"],
+        "implements": ["org.springframework.data.repository.CrudRepository"],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "findByName",
+                "returnType": "Optional<UserRole>",
+                "parameters": [
+                    {
+                        "name": "name",
+                        "type": "String"
+                    }
+                ],
+                "description": "Find role by name"
+            },
+            {
+                "name": "findByUserId",
+                "returnType": "List<UserRole>",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "String"
+                    }
+                ],
+                "description": "Find roles by user ID"
+            }
+        ]
+    },
+    {
+        "name": "UserSessionRepository",
+        "package": "com.gradlemedium200.userservice.repository",
+        "type": "repository",
+        "description": "Repository interface for managing user session data and tracking active sessions",
+        "dependencies": ["com.gradlemedium200.userservice.model.UserSession"],
+        "implements": ["org.springframework.data.repository.CrudRepository"],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "findByUserId",
+                "returnType": "List<UserSession>",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "String"
+                    }
+                ],
+                "description": "Find sessions by user ID"
+            },
+            {
+                "name": "findByToken",
+                "returnType": "Optional<UserSession>",
+                "parameters": [
+                    {
+                        "name": "token",
+                        "type": "String"
+                    }
+                ],
+                "description": "Find session by token"
+            },
+            {
+                "name": "deleteExpiredSessions",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "expirationTime",
+                        "type": "LocalDateTime"
+                    }
+                ],
+                "description": "Delete expired sessions"
+            }
+        ]
+    }
+]

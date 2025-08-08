@@ -1,0 +1,597 @@
+[
+    {
+        "name": "ApplicationStartupListener",
+        "package": "com.gradlemedium200.listener",
+        "type": "listener",
+        "description": "Event listener for application startup events and initialization",
+        "dependencies": ["com.gradlemedium200.service.OrchestrationService"],
+        "implements": ["org.springframework.context.ApplicationListener"],
+        "extends": "",
+        "fields": [
+            {
+                "name": "orchestrationService",
+                "type": "OrchestrationService",
+                "description": "Service for coordinating startup activities"
+            },
+            {
+                "name": "logger",
+                "type": "Logger",
+                "description": "Logger for startup events"
+            },
+            {
+                "name": "startupTasks",
+                "type": "List<String>",
+                "description": "List of startup tasks to execute"
+            }
+        ],
+        "methods": [
+            {
+                "name": "onApplicationEvent",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "event",
+                        "type": "ApplicationReadyEvent"
+                    }
+                ],
+                "description": "Handles application ready event"
+            },
+            {
+                "name": "performStartupTasks",
+                "returnType": "void",
+                "parameters": [],
+                "description": "Executes all configured startup tasks"
+            },
+            {
+                "name": "validateStartupConditions",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Validates that all startup conditions are met"
+            },
+            {
+                "name": "initializeServices",
+                "returnType": "void",
+                "parameters": [],
+                "description": "Initializes all dependent services"
+            }
+        ]
+    },
+    {
+        "name": "ApplicationShutdownListener",
+        "package": "com.gradlemedium200.listener",
+        "type": "listener",
+        "description": "Event listener for graceful application shutdown and cleanup",
+        "dependencies": ["com.gradlemedium200.service.OrchestrationService"],
+        "implements": ["org.springframework.context.ApplicationListener"],
+        "extends": "",
+        "fields": [
+            {
+                "name": "orchestrationService",
+                "type": "OrchestrationService",
+                "description": "Service for coordinating shutdown activities"
+            },
+            {
+                "name": "logger",
+                "type": "Logger",
+                "description": "Logger for shutdown events"
+            },
+            {
+                "name": "shutdownTimeout",
+                "type": "long",
+                "description": "Maximum time to wait for graceful shutdown"
+            }
+        ],
+        "methods": [
+            {
+                "name": "onApplicationEvent",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "event",
+                        "type": "ContextClosedEvent"
+                    }
+                ],
+                "description": "Handles application context closed event"
+            },
+            {
+                "name": "performShutdownTasks",
+                "returnType": "void",
+                "parameters": [],
+                "description": "Executes all configured shutdown tasks"
+            },
+            {
+                "name": "cleanupResources",
+                "returnType": "void",
+                "parameters": [],
+                "description": "Cleans up application resources"
+            },
+            {
+                "name": "notifyShutdown",
+                "returnType": "void",
+                "parameters": [],
+                "description": "Notifies dependent services of shutdown"
+            }
+        ]
+    },
+    {
+        "name": "RequestInterceptor",
+        "package": "com.gradlemedium200.interceptor",
+        "type": "interceptor",
+        "description": "HTTP request interceptor for logging and monitoring incoming requests",
+        "dependencies": [],
+        "implements": ["org.springframework.web.servlet.HandlerInterceptor"],
+        "extends": "",
+        "fields": [
+            {
+                "name": "logger",
+                "type": "Logger",
+                "description": "Logger for request logging"
+            },
+            {
+                "name": "metricsService",
+                "type": "MetricsService",
+                "description": "Service for recording request metrics"
+            },
+            {
+                "name": "enableDetailedLogging",
+                "type": "boolean",
+                "description": "Flag to enable detailed request logging"
+            }
+        ],
+        "methods": [
+            {
+                "name": "preHandle",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "request",
+                        "type": "HttpServletRequest"
+                    },
+                    {
+                        "name": "response",
+                        "type": "HttpServletResponse"
+                    },
+                    {
+                        "name": "handler",
+                        "type": "Object"
+                    }
+                ],
+                "description": "Pre-processes incoming requests before handling"
+            },
+            {
+                "name": "logRequestDetails",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "request",
+                        "type": "HttpServletRequest"
+                    }
+                ],
+                "description": "Logs detailed request information"
+            },
+            {
+                "name": "generateRequestId",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Generates unique request identifier"
+            },
+            {
+                "name": "recordRequestStart",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "requestId",
+                        "type": "String"
+                    }
+                ],
+                "description": "Records request start time for metrics"
+            }
+        ]
+    },
+    {
+        "name": "ResponseInterceptor",
+        "package": "com.gradlemedium200.interceptor",
+        "type": "interceptor",
+        "description": "HTTP response interceptor for logging and monitoring outgoing responses",
+        "dependencies": [],
+        "implements": ["org.springframework.web.servlet.HandlerInterceptor"],
+        "extends": "",
+        "fields": [
+            {
+                "name": "logger",
+                "type": "Logger",
+                "description": "Logger for response logging"
+            },
+            {
+                "name": "metricsService",
+                "type": "MetricsService",
+                "description": "Service for recording response metrics"
+            },
+            {
+                "name": "logResponseBody",
+                "type": "boolean",
+                "description": "Flag to enable response body logging"
+            }
+        ],
+        "methods": [
+            {
+                "name": "postHandle",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "request",
+                        "type": "HttpServletRequest"
+                    },
+                    {
+                        "name": "response",
+                        "type": "HttpServletResponse"
+                    },
+                    {
+                        "name": "handler",
+                        "type": "Object"
+                    },
+                    {
+                        "name": "modelAndView",
+                        "type": "ModelAndView"
+                    }
+                ],
+                "description": "Post-processes responses after handling"
+            },
+            {
+                "name": "afterCompletion",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "request",
+                        "type": "HttpServletRequest"
+                    },
+                    {
+                        "name": "response",
+                        "type": "HttpServletResponse"
+                    },
+                    {
+                        "name": "handler",
+                        "type": "Object"
+                    },
+                    {
+                        "name": "ex",
+                        "type": "Exception"
+                    }
+                ],
+                "description": "Executes after request completion"
+            },
+            {
+                "name": "logResponseDetails",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "response",
+                        "type": "HttpServletResponse"
+                    }
+                ],
+                "description": "Logs detailed response information"
+            },
+            {
+                "name": "recordResponseTime",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "requestId",
+                        "type": "String"
+                    },
+                    {
+                        "name": "duration",
+                        "type": "long"
+                    }
+                ],
+                "description": "Records response time for metrics"
+            }
+        ]
+    },
+    {
+        "name": "WebMvcConfiguration",
+        "package": "com.gradlemedium200.config",
+        "type": "configuration",
+        "description": "Web MVC configuration for interceptors and web-related settings",
+        "dependencies": ["com.gradlemedium200.interceptor.RequestInterceptor", "com.gradlemedium200.interceptor.ResponseInterceptor"],
+        "implements": ["org.springframework.web.servlet.config.annotation.WebMvcConfigurer"],
+        "extends": "",
+        "fields": [
+            {
+                "name": "requestInterceptor",
+                "type": "RequestInterceptor",
+                "description": "Request interceptor for logging"
+            },
+            {
+                "name": "responseInterceptor",
+                "type": "ResponseInterceptor",
+                "description": "Response interceptor for logging"
+            }
+        ],
+        "methods": [
+            {
+                "name": "addInterceptors",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "registry",
+                        "type": "InterceptorRegistry"
+                    }
+                ],
+                "description": "Registers custom interceptors"
+            },
+            {
+                "name": "addCorsMappings",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "registry",
+                        "type": "CorsRegistry"
+                    }
+                ],
+                "description": "Configures CORS mappings"
+            },
+            {
+                "name": "configurePathMatch",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "configurer",
+                        "type": "PathMatchConfigurer"
+                    }
+                ],
+                "description": "Configures path matching settings"
+            }
+        ]
+    },
+    {
+        "name": "ApplicationIntegrationTest",
+        "package": "com.gradlemedium200.integration",
+        "type": "test",
+        "description": "Integration test for the entire application functionality",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "testRestTemplate",
+                "type": "TestRestTemplate",
+                "description": "Test REST template for integration testing"
+            },
+            {
+                "name": "port",
+                "type": "int",
+                "description": "Random port for test server"
+            },
+            {
+                "name": "baseUrl",
+                "type": "String",
+                "description": "Base URL for test requests"
+            }
+        ],
+        "methods": [
+            {
+                "name": "testApplicationStartup",
+                "returnType": "void",
+                "parameters": [],
+                "description": "Tests that application starts up correctly"
+            },
+            {
+                "name": "testHealthEndpoint",
+                "returnType": "void",
+                "parameters": [],
+                "description": "Tests health check endpoint functionality"
+            },
+            {
+                "name": "testApiGatewayEndpoints",
+                "returnType": "void",
+                "parameters": [],
+                "description": "Tests all API gateway endpoints"
+            },
+            {
+                "name": "testCrossServiceIntegration",
+                "returnType": "void",
+                "parameters": [],
+                "description": "Tests integration between different services"
+            }
+        ]
+    },
+    {
+        "name": "ApiGatewayIntegrationTest",
+        "package": "com.gradlemedium200.integration",
+        "type": "test",
+        "description": "Integration test specifically for API gateway functionality",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "mockMvc",
+                "type": "MockMvc",
+                "description": "Mock MVC for testing web layer"
+            },
+            {
+                "name": "objectMapper",
+                "type": "ObjectMapper",
+                "description": "Object mapper for JSON serialization"
+            }
+        ],
+        "methods": [
+            {
+                "name": "testUserServiceRouting",
+                "returnType": "void",
+                "parameters": [],
+                "description": "Tests routing to user service endpoints"
+            },
+            {
+                "name": "testProductServiceRouting",
+                "returnType": "void",
+                "parameters": [],
+                "description": "Tests routing to product service endpoints"
+            },
+            {
+                "name": "testOrderServiceRouting",
+                "returnType": "void",
+                "parameters": [],
+                "description": "Tests routing to order service endpoints"
+            },
+            {
+                "name": "testErrorHandling",
+                "returnType": "void",
+                "parameters": [],
+                "description": "Tests error handling in API gateway"
+            }
+        ]
+    },
+    {
+        "name": "HealthCheckIntegrationTest",
+        "package": "com.gradlemedium200.integration",
+        "type": "test",
+        "description": "Integration test for health check endpoints and functionality",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "testRestTemplate",
+                "type": "TestRestTemplate",
+                "description": "Test REST template for health check testing"
+            },
+            {
+                "name": "healthCheckService",
+                "type": "HealthCheckService",
+                "description": "Health check service for testing"
+            }
+        ],
+        "methods": [
+            {
+                "name": "testBasicHealthCheck",
+                "returnType": "void",
+                "parameters": [],
+                "description": "Tests basic health check endpoint"
+            },
+            {
+                "name": "testDetailedHealthCheck",
+                "returnType": "void",
+                "parameters": [],
+                "description": "Tests detailed health check with component status"
+            },
+            {
+                "name": "testAwsServicesHealth",
+                "returnType": "void",
+                "parameters": [],
+                "description": "Tests AWS services health indicators"
+            },
+            {
+                "name": "testCustomHealthIndicators",
+                "returnType": "void",
+                "parameters": [],
+                "description": "Tests custom health indicators"
+            }
+        ]
+    },
+    {
+        "name": "OrchestrationServiceTest",
+        "package": "com.gradlemedium200.service",
+        "type": "test",
+        "description": "Unit test for OrchestrationService functionality",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "orchestrationService",
+                "type": "OrchestrationService",
+                "description": "Service under test"
+            },
+            {
+                "name": "moduleCoordinationService",
+                "type": "ModuleCoordinationService",
+                "description": "Mocked module coordination service"
+            },
+            {
+                "name": "eventPublisherService",
+                "type": "EventPublisherService",
+                "description": "Mocked event publisher service"
+            }
+        ],
+        "methods": [
+            {
+                "name": "testProcessUserRequest",
+                "returnType": "void",
+                "parameters": [],
+                "description": "Tests user request processing"
+            },
+            {
+                "name": "testProcessOrderWorkflow",
+                "returnType": "void",
+                "parameters": [],
+                "description": "Tests order workflow processing"
+            },
+            {
+                "name": "testHandleServiceEvent",
+                "returnType": "void",
+                "parameters": [],
+                "description": "Tests service event handling"
+            },
+            {
+                "name": "testGracefulShutdown",
+                "returnType": "void",
+                "parameters": [],
+                "description": "Tests graceful shutdown procedure"
+            }
+        ]
+    },
+    {
+        "name": "ModuleCoordinationServiceTest",
+        "package": "com.gradlemedium200.service",
+        "type": "test",
+        "description": "Unit test for ModuleCoordinationService functionality",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "moduleCoordinationService",
+                "type": "ModuleCoordinationService",
+                "description": "Service under test"
+            },
+            {
+                "name": "userServiceClient",
+                "type": "UserServiceClient",
+                "description": "Mocked user service client"
+            },
+            {
+                "name": "productCatalogClient",
+                "type": "ProductCatalogClient",
+                "description": "Mocked product catalog client"
+            }
+        ],
+        "methods": [
+            {
+                "name": "testCoordinateUserRegistration",
+                "returnType": "void",
+                "parameters": [],
+                "description": "Tests user registration coordination"
+            },
+            {
+                "name": "testCoordinateOrderPlacement",
+                "returnType": "void",
+                "parameters": [],
+                "description": "Tests order placement coordination"
+            },
+            {
+                "name": "testFetchAggregatedData",
+                "returnType": "void",
+                "parameters": [],
+                "description": "Tests aggregated data fetching"
+            },
+            {
+                "name": "testValidateCrossServiceConstraints",
+                "returnType": "void",
+                "parameters": [],
+                "description": "Tests cross-service constraint validation"
+            }
+        ]
+    }
+]

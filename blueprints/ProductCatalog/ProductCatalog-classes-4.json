@@ -1,0 +1,137 @@
+[
+    {
+        "name": "GlobalExceptionHandler",
+        "package": "com.gradlemedium200.productcatalog.exception",
+        "type": "exception",
+        "description": "Global exception handler for REST API error responses and centralized error handling",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "logger",
+                "type": "Logger",
+                "description": "Logger for exception handling"
+            }
+        ],
+        "methods": [
+            {
+                "name": "GlobalExceptionHandler",
+                "returnType": "",
+                "parameters": [],
+                "description": "Default constructor"
+            },
+            {
+                "name": "handleProductNotFoundException",
+                "returnType": "ResponseEntity<ErrorResponse>",
+                "parameters": [
+                    {
+                        "name": "ex",
+                        "type": "ProductNotFoundException"
+                    }
+                ],
+                "description": "Handles ProductNotFoundException and returns 404 response"
+            },
+            {
+                "name": "handleCategoryNotFoundException",
+                "returnType": "ResponseEntity<ErrorResponse>",
+                "parameters": [
+                    {
+                        "name": "ex",
+                        "type": "CategoryNotFoundException"
+                    }
+                ],
+                "description": "Handles CategoryNotFoundException and returns 404 response"
+            },
+            {
+                "name": "handleInsufficientInventoryException",
+                "returnType": "ResponseEntity<ErrorResponse>",
+                "parameters": [
+                    {
+                        "name": "ex",
+                        "type": "InsufficientInventoryException"
+                    }
+                ],
+                "description": "Handles InsufficientInventoryException and returns 409 response"
+            },
+            {
+                "name": "handleValidationException",
+                "returnType": "ResponseEntity<ErrorResponse>",
+                "parameters": [
+                    {
+                        "name": "ex",
+                        "type": "MethodArgumentNotValidException"
+                    }
+                ],
+                "description": "Handles validation errors and returns 400 response"
+            },
+            {
+                "name": "handleGenericException",
+                "returnType": "ResponseEntity<ErrorResponse>",
+                "parameters": [
+                    {
+                        "name": "ex",
+                        "type": "Exception"
+                    }
+                ],
+                "description": "Handles generic exceptions and returns 500 response"
+            },
+            {
+                "name": "buildErrorResponse",
+                "returnType": "ErrorResponse",
+                "parameters": [
+                    {
+                        "name": "message",
+                        "type": "String"
+                    },
+                    {
+                        "name": "code",
+                        "type": "String"
+                    }
+                ],
+                "description": "Builds standardized error response"
+            }
+        ]
+    },
+    {
+        "name": "ProductCatalogApplication",
+        "package": "com.gradlemedium200.productcatalog",
+        "type": "application",
+        "description": "Main Spring Boot application class for ProductCatalog module with configuration",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "ProductCatalogApplication",
+                "returnType": "",
+                "parameters": [],
+                "description": "Default constructor"
+            },
+            {
+                "name": "main",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "args",
+                        "type": "String[]"
+                    }
+                ],
+                "description": "Main method to start the Spring Boot application"
+            },
+            {
+                "name": "corsConfigurer",
+                "returnType": "WebMvcConfigurer",
+                "parameters": [],
+                "description": "Configures CORS settings for the application"
+            },
+            {
+                "name": "taskExecutor",
+                "returnType": "TaskExecutor",
+                "parameters": [],
+                "description": "Configures async task executor"
+            }
+        ]
+    }
+]

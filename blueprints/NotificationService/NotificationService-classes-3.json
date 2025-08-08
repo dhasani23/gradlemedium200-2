@@ -1,0 +1,334 @@
+[
+    {
+        "name": "SqsConsumer",
+        "package": "com.gradlemedium200.notification.aws",
+        "type": "service",
+        "description": "AWS SQS integration service for consuming messages from SQS queues for retry and dead letter handling with automatic message processing and error handling",
+        "dependencies": ["com.amazonaws.services.sqs.AmazonSQS", "com.amazonaws.services.sqs.model.Message", "com.amazonaws.services.sqs.model.ReceiveMessageRequest", "com.gradlemedium200.notification.service.NotificationService"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "amazonSQS",
+                "type": "AmazonSQS",
+                "description": "AWS SQS client instance"
+            },
+            {
+                "name": "notificationService",
+                "type": "NotificationService",
+                "description": "Notification service for processing retry messages"
+            },
+            {
+                "name": "queueUrl",
+                "type": "String",
+                "description": "URL of the SQS queue for notification retries"
+            },
+            {
+                "name": "deadLetterQueueUrl",
+                "type": "String",
+                "description": "URL of the dead letter queue for failed messages"
+            },
+            {
+                "name": "maxReceiveCount",
+                "type": "int",
+                "description": "Maximum number of messages to receive in one request"
+            },
+            {
+                "name": "visibilityTimeoutSeconds",
+                "type": "int",
+                "description": "Visibility timeout for SQS messages in seconds"
+            },
+            {
+                "name": "isProcessingEnabled",
+                "type": "boolean",
+                "description": "Flag to control message processing"
+            }
+        ],
+        "methods": [
+            {
+                "name": "startMessageProcessing",
+                "returnType": "void",
+                "parameters": [],
+                "description": "Starts the message processing loop"
+            },
+            {
+                "name": "stopMessageProcessing",
+                "returnType": "void",
+                "parameters": [],
+                "description": "Stops the message processing loop"
+            },
+            {
+                "name": "processMessages",
+                "returnType": "void",
+                "parameters": [],
+                "description": "Processes messages from the SQS queue"
+            },
+            {
+                "name": "handleMessage",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "message",
+                        "type": "Message"
+                    }
+                ],
+                "description": "Handles a single SQS message and returns success status"
+            },
+            {
+                "name": "parseNotificationFromMessage",
+                "returnType": "Optional<Notification>",
+                "parameters": [
+                    {
+                        "name": "message",
+                        "type": "Message"
+                    }
+                ],
+                "description": "Parses notification object from SQS message body"
+            },
+            {
+                "name": "deleteMessage",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "receiptHandle",
+                        "type": "String"
+                    }
+                ],
+                "description": "Deletes a processed message from the queue"
+            },
+            {
+                "name": "sendToDeadLetterQueue",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "message",
+                        "type": "Message"
+                    },
+                    {
+                        "name": "error",
+                        "type": "String"
+                    }
+                ],
+                "description": "Sends a failed message to the dead letter queue"
+            },
+            {
+                "name": "getQueueAttributes",
+                "returnType": "Map<String, String>",
+                "parameters": [
+                    {
+                        "name": "queueUrl",
+                        "type": "String"
+                    }
+                ],
+                "description": "Gets attributes of the specified queue"
+            },
+            {
+                "name": "getApproximateMessageCount",
+                "returnType": "int",
+                "parameters": [],
+                "description": "Gets approximate number of messages in the queue"
+            }
+        ]
+    },
+    {
+        "name": "NotificationController",
+        "package": "com.gradlemedium200.notification.controller",
+        "type": "controller",
+        "description": "REST controller for handling notification-related HTTP requests including sending notifications, managing templates, and retrieving notification status with comprehensive API endpoints",
+        "dependencies": ["com.gradlemedium200.notification.service.NotificationService", "com.gradlemedium200.notification.service.TemplateService", "com.gradlemedium200.notification.service.NotificationPreferenceService", "com.gradlemedium200.notification.model.Notification", "org.springframework.http.ResponseEntity"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "notificationService",
+                "type": "NotificationService",
+                "description": "Main notification service for orchestrating operations"
+            },
+            {
+                "name": "templateService",
+                "type": "TemplateService",
+                "description": "Service for managing notification templates"
+            },
+            {
+                "name": "preferenceService",
+                "type": "NotificationPreferenceService",
+                "description": "Service for managing user notification preferences"
+            }
+        ],
+        "methods": [
+            {
+                "name": "sendNotification",
+                "returnType": "ResponseEntity<Map<String, Object>>",
+                "parameters": [
+                    {
+                        "name": "notification",
+                        "type": "Notification"
+                    }
+                ],
+                "description": "Sends a single notification via REST API"
+            },
+            {
+                "name": "sendTemplatedNotification",
+                "returnType": "ResponseEntity<Map<String, Object>>",
+                "parameters": [
+                    {
+                        "name": "recipientId",
+                        "type": "String"
+                    },
+                    {
+                        "name": "type",
+                        "type": "String"
+                    },
+                    {
+                        "name": "variables",
+                        "type": "Map<String, String>"
+                    }
+                ],
+                "description": "Sends a templated notification via REST API"
+            },
+            {
+                "name": "sendBulkNotification",
+                "returnType": "ResponseEntity<Map<String, Object>>",
+                "parameters": [
+                    {
+                        "name": "request",
+                        "type": "BulkNotificationRequest"
+                    }
+                ],
+                "description": "Sends notifications to multiple recipients"
+            },
+            {
+                "name": "getNotificationStatus",
+                "returnType": "ResponseEntity<Map<String, Object>>",
+                "parameters": [
+                    {
+                        "name": "notificationId",
+                        "type": "String"
+                    }
+                ],
+                "description": "Gets the status of a specific notification"
+            },
+            {
+                "name": "getNotificationHistory",
+                "returnType": "ResponseEntity<List<Notification>>",
+                "parameters": [
+                    {
+                        "name": "recipientId",
+                        "type": "String"
+                    },
+                    {
+                        "name": "page",
+                        "type": "int"
+                    },
+                    {
+                        "name": "size",
+                        "type": "int"
+                    }
+                ],
+                "description": "Gets paginated notification history for a recipient"
+            },
+            {
+                "name": "getUserPreferences",
+                "returnType": "ResponseEntity<List<NotificationPreference>>",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "String"
+                    }
+                ],
+                "description": "Gets notification preferences for a user"
+            },
+            {
+                "name": "updateUserPreferences",
+                "returnType": "ResponseEntity<NotificationPreference>",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "String"
+                    },
+                    {
+                        "name": "preference",
+                        "type": "NotificationPreference"
+                    }
+                ],
+                "description": "Updates notification preferences for a user"
+            },
+            {
+                "name": "getTemplates",
+                "returnType": "ResponseEntity<List<NotificationTemplate>>",
+                "parameters": [
+                    {
+                        "name": "type",
+                        "type": "String"
+                    }
+                ],
+                "description": "Gets notification templates by type"
+            },
+            {
+                "name": "createTemplate",
+                "returnType": "ResponseEntity<NotificationTemplate>",
+                "parameters": [
+                    {
+                        "name": "template",
+                        "type": "NotificationTemplate"
+                    }
+                ],
+                "description": "Creates a new notification template"
+            },
+            {
+                "name": "updateTemplate",
+                "returnType": "ResponseEntity<NotificationTemplate>",
+                "parameters": [
+                    {
+                        "name": "templateId",
+                        "type": "String"
+                    },
+                    {
+                        "name": "template",
+                        "type": "NotificationTemplate"
+                    }
+                ],
+                "description": "Updates an existing notification template"
+            },
+            {
+                "name": "deleteTemplate",
+                "returnType": "ResponseEntity<Void>",
+                "parameters": [
+                    {
+                        "name": "templateId",
+                        "type": "String"
+                    }
+                ],
+                "description": "Deletes a notification template"
+            },
+            {
+                "name": "retryFailedNotifications",
+                "returnType": "ResponseEntity<Map<String, Object>>",
+                "parameters": [],
+                "description": "Triggers retry of failed notifications"
+            },
+            {
+                "name": "getUnreadInAppNotifications",
+                "returnType": "ResponseEntity<List<InAppNotification>>",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "String"
+                    }
+                ],
+                "description": "Gets unread in-app notifications for a user"
+            },
+            {
+                "name": "markNotificationAsRead",
+                "returnType": "ResponseEntity<Void>",
+                "parameters": [
+                    {
+                        "name": "notificationId",
+                        "type": "String"
+                    }
+                ],
+                "description": "Marks an in-app notification as read"
+            }
+        ]
+    }
+]

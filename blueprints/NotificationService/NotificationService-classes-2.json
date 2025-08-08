@@ -1,0 +1,738 @@
+[
+    {
+        "name": "PushNotificationService",
+        "package": "com.gradlemedium200.notification.service",
+        "type": "service",
+        "description": "Service responsible for handling push notification delivery to mobile devices through AWS SNS with platform-specific formatting and device token management",
+        "dependencies": ["com.gradlemedium200.notification.aws.SnsPublisher", "com.gradlemedium200.notification.model.PushNotification", "com.gradlemedium200.notification.service.NotificationChannel"],
+        "implements": ["com.gradlemedium200.notification.service.NotificationChannel"],
+        "extends": "",
+        "fields": [
+            {
+                "name": "snsPublisher",
+                "type": "SnsPublisher",
+                "description": "SNS publisher for sending push notifications"
+            },
+            {
+                "name": "iosApplicationArn",
+                "type": "String",
+                "description": "ARN of the iOS platform application"
+            },
+            {
+                "name": "androidApplicationArn",
+                "type": "String",
+                "description": "ARN of the Android platform application"
+            },
+            {
+                "name": "maxRetryAttempts",
+                "type": "int",
+                "description": "Maximum retry attempts for push notification delivery"
+            },
+            {
+                "name": "enabled",
+                "type": "boolean",
+                "description": "Flag indicating if push notification channel is enabled"
+            }
+        ],
+        "methods": [
+            {
+                "name": "send",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "notification",
+                        "type": "Notification"
+                    }
+                ],
+                "description": "Sends a push notification through SNS"
+            },
+            {
+                "name": "validate",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "notification",
+                        "type": "Notification"
+                    }
+                ],
+                "description": "Validates push notification before sending"
+            },
+            {
+                "name": "sendPushNotification",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "pushNotification",
+                        "type": "PushNotification"
+                    }
+                ],
+                "description": "Sends a specific push notification"
+            },
+            {
+                "name": "formatForPlatform",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "pushNotification",
+                        "type": "PushNotification"
+                    }
+                ],
+                "description": "Formats push notification message for specific platform"
+            },
+            {
+                "name": "validateDeviceToken",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "deviceToken",
+                        "type": "String"
+                    },
+                    {
+                        "name": "platform",
+                        "type": "String"
+                    }
+                ],
+                "description": "Validates device token format for the platform"
+            },
+            {
+                "name": "getPlatformApplicationArn",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "platform",
+                        "type": "String"
+                    }
+                ],
+                "description": "Gets the platform application ARN for the specified platform"
+            },
+            {
+                "name": "createIOSPayload",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "pushNotification",
+                        "type": "PushNotification"
+                    }
+                ],
+                "description": "Creates iOS-specific push notification payload"
+            },
+            {
+                "name": "createAndroidPayload",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "pushNotification",
+                        "type": "PushNotification"
+                    }
+                ],
+                "description": "Creates Android-specific push notification payload"
+            },
+            {
+                "name": "getChannelName",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Returns the name of the push notification channel"
+            },
+            {
+                "name": "isEnabled",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Checks if push notification channel is enabled"
+            }
+        ]
+    },
+    {
+        "name": "InAppNotificationService",
+        "package": "com.gradlemedium200.notification.service",
+        "type": "service",
+        "description": "Service responsible for handling in-app notifications stored in database for real-time user interface updates with read status management",
+        "dependencies": ["com.gradlemedium200.notification.repository.InAppNotificationRepository", "com.gradlemedium200.notification.model.InAppNotification", "com.gradlemedium200.notification.service.NotificationChannel"],
+        "implements": ["com.gradlemedium200.notification.service.NotificationChannel"],
+        "extends": "",
+        "fields": [
+            {
+                "name": "inAppNotificationRepository",
+                "type": "InAppNotificationRepository",
+                "description": "Repository for managing in-app notifications"
+            },
+            {
+                "name": "maxRetryAttempts",
+                "type": "int",
+                "description": "Maximum retry attempts for in-app notification storage"
+            },
+            {
+                "name": "enabled",
+                "type": "boolean",
+                "description": "Flag indicating if in-app notification channel is enabled"
+            },
+            {
+                "name": "defaultExpirationHours",
+                "type": "int",
+                "description": "Default expiration time for in-app notifications in hours"
+            }
+        ],
+        "methods": [
+            {
+                "name": "send",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "notification",
+                        "type": "Notification"
+                    }
+                ],
+                "description": "Stores an in-app notification in the database"
+            },
+            {
+                "name": "validate",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "notification",
+                        "type": "Notification"
+                    }
+                ],
+                "description": "Validates in-app notification before storing"
+            },
+            {
+                "name": "createInAppNotification",
+                "returnType": "InAppNotification",
+                "parameters": [
+                    {
+                        "name": "notification",
+                        "type": "Notification"
+                    }
+                ],
+                "description": "Creates in-app notification from generic notification"
+            },
+            {
+                "name": "getUnreadNotifications",
+                "returnType": "List<InAppNotification>",
+                "parameters": [
+                    {
+                        "name": "recipientId",
+                        "type": "String"
+                    }
+                ],
+                "description": "Gets all unread notifications for a user"
+            },
+            {
+                "name": "markAsRead",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "notificationId",
+                        "type": "String"
+                    }
+                ],
+                "description": "Marks a notification as read"
+            },
+            {
+                "name": "markAllAsRead",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "recipientId",
+                        "type": "String"
+                    }
+                ],
+                "description": "Marks all notifications as read for a user"
+            },
+            {
+                "name": "getNotificationsByCategory",
+                "returnType": "List<InAppNotification>",
+                "parameters": [
+                    {
+                        "name": "recipientId",
+                        "type": "String"
+                    },
+                    {
+                        "name": "category",
+                        "type": "String"
+                    }
+                ],
+                "description": "Gets notifications by category for a user"
+            },
+            {
+                "name": "cleanupExpiredNotifications",
+                "returnType": "int",
+                "parameters": [],
+                "description": "Removes expired notifications and returns count"
+            },
+            {
+                "name": "getChannelName",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Returns the name of the in-app notification channel"
+            }
+        ]
+    },
+    {
+        "name": "TemplateService",
+        "package": "com.gradlemedium200.notification.service",
+        "type": "service",
+        "description": "Service for managing notification templates, template processing, and dynamic content generation with placeholder replacement and internationalization support",
+        "dependencies": ["com.gradlemedium200.notification.repository.TemplateRepository", "com.gradlemedium200.notification.model.NotificationTemplate", "com.gradlemedium200.notification.model.NotificationType"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "templateRepository",
+                "type": "TemplateRepository",
+                "description": "Repository for managing notification templates"
+            },
+            {
+                "name": "defaultLanguage",
+                "type": "String",
+                "description": "Default language for templates"
+            },
+            {
+                "name": "templateCache",
+                "type": "Map<String, NotificationTemplate>",
+                "description": "In-memory cache for frequently used templates"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getTemplate",
+                "returnType": "Optional<NotificationTemplate>",
+                "parameters": [
+                    {
+                        "name": "type",
+                        "type": "NotificationType"
+                    },
+                    {
+                        "name": "language",
+                        "type": "String"
+                    }
+                ],
+                "description": "Gets a template by type and language"
+            },
+            {
+                "name": "processTemplate",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "template",
+                        "type": "NotificationTemplate"
+                    },
+                    {
+                        "name": "variables",
+                        "type": "Map<String, String>"
+                    }
+                ],
+                "description": "Processes template by replacing placeholders with values"
+            },
+            {
+                "name": "createTemplate",
+                "returnType": "NotificationTemplate",
+                "parameters": [
+                    {
+                        "name": "template",
+                        "type": "NotificationTemplate"
+                    }
+                ],
+                "description": "Creates a new notification template"
+            },
+            {
+                "name": "updateTemplate",
+                "returnType": "NotificationTemplate",
+                "parameters": [
+                    {
+                        "name": "template",
+                        "type": "NotificationTemplate"
+                    }
+                ],
+                "description": "Updates an existing notification template"
+            },
+            {
+                "name": "deleteTemplate",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "templateId",
+                        "type": "String"
+                    }
+                ],
+                "description": "Deletes a notification template"
+            },
+            {
+                "name": "validateTemplate",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "template",
+                        "type": "NotificationTemplate"
+                    }
+                ],
+                "description": "Validates template structure and placeholders"
+            },
+            {
+                "name": "getTemplatesByType",
+                "returnType": "List<NotificationTemplate>",
+                "parameters": [
+                    {
+                        "name": "type",
+                        "type": "NotificationType"
+                    }
+                ],
+                "description": "Gets all templates for a specific notification type"
+            },
+            {
+                "name": "extractPlaceholders",
+                "returnType": "Set<String>",
+                "parameters": [
+                    {
+                        "name": "templateText",
+                        "type": "String"
+                    }
+                ],
+                "description": "Extracts placeholder variables from template text"
+            },
+            {
+                "name": "replacePlaceholders",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "text",
+                        "type": "String"
+                    },
+                    {
+                        "name": "variables",
+                        "type": "Map<String, String>"
+                    }
+                ],
+                "description": "Replaces placeholders in text with actual values"
+            },
+            {
+                "name": "clearCache",
+                "returnType": "void",
+                "parameters": [],
+                "description": "Clears the template cache"
+            }
+        ]
+    },
+    {
+        "name": "NotificationPreferenceService",
+        "package": "com.gradlemedium200.notification.service",
+        "type": "service",
+        "description": "Service for managing user notification preferences and channel selection logic with support for quiet hours and frequency settings",
+        "dependencies": ["com.gradlemedium200.notification.repository.NotificationPreferenceRepository", "com.gradlemedium200.notification.model.NotificationPreference", "com.gradlemedium200.notification.model.NotificationType"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "preferenceRepository",
+                "type": "NotificationPreferenceRepository",
+                "description": "Repository for managing notification preferences"
+            },
+            {
+                "name": "defaultPreferences",
+                "type": "Map<NotificationType, NotificationPreference>",
+                "description": "Default preference settings for new users"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getUserPreferences",
+                "returnType": "List<NotificationPreference>",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "String"
+                    }
+                ],
+                "description": "Gets all notification preferences for a user"
+            },
+            {
+                "name": "getUserPreference",
+                "returnType": "Optional<NotificationPreference>",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "String"
+                    },
+                    {
+                        "name": "type",
+                        "type": "NotificationType"
+                    }
+                ],
+                "description": "Gets preference for specific user and notification type"
+            },
+            {
+                "name": "updatePreference",
+                "returnType": "NotificationPreference",
+                "parameters": [
+                    {
+                        "name": "preference",
+                        "type": "NotificationPreference"
+                    }
+                ],
+                "description": "Updates a user's notification preference"
+            },
+            {
+                "name": "createDefaultPreferences",
+                "returnType": "List<NotificationPreference>",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "String"
+                    }
+                ],
+                "description": "Creates default preferences for a new user"
+            },
+            {
+                "name": "isChannelEnabled",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "String"
+                    },
+                    {
+                        "name": "type",
+                        "type": "NotificationType"
+                    },
+                    {
+                        "name": "channel",
+                        "type": "String"
+                    }
+                ],
+                "description": "Checks if a specific channel is enabled for user and notification type"
+            },
+            {
+                "name": "isWithinQuietHours",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "String"
+                    }
+                ],
+                "description": "Checks if current time is within user's quiet hours"
+            },
+            {
+                "name": "getEnabledChannels",
+                "returnType": "List<String>",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "String"
+                    },
+                    {
+                        "name": "type",
+                        "type": "NotificationType"
+                    }
+                ],
+                "description": "Gets list of enabled channels for user and notification type"
+            },
+            {
+                "name": "shouldSendNotification",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "String"
+                    },
+                    {
+                        "name": "type",
+                        "type": "NotificationType"
+                    },
+                    {
+                        "name": "channel",
+                        "type": "String"
+                    }
+                ],
+                "description": "Determines if notification should be sent based on preferences"
+            },
+            {
+                "name": "deleteUserPreferences",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "String"
+                    }
+                ],
+                "description": "Deletes all preferences for a user"
+            }
+        ]
+    },
+    {
+        "name": "NotificationService",
+        "package": "com.gradlemedium200.notification.service",
+        "type": "service",
+        "description": "Main service for orchestrating notification operations, coordinating between different notification channels and managing notification lifecycle with retry logic and status tracking",
+        "dependencies": ["com.gradlemedium200.notification.service.EmailNotificationService", "com.gradlemedium200.notification.service.SmsNotificationService", "com.gradlemedium200.notification.service.PushNotificationService", "com.gradlemedium200.notification.service.InAppNotificationService", "com.gradlemedium200.notification.service.TemplateService", "com.gradlemedium200.notification.service.NotificationPreferenceService", "com.gradlemedium200.notification.repository.NotificationRepository"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "emailNotificationService",
+                "type": "EmailNotificationService",
+                "description": "Service for handling email notifications"
+            },
+            {
+                "name": "smsNotificationService",
+                "type": "SmsNotificationService",
+                "description": "Service for handling SMS notifications"
+            },
+            {
+                "name": "pushNotificationService",
+                "type": "PushNotificationService",
+                "description": "Service for handling push notifications"
+            },
+            {
+                "name": "inAppNotificationService",
+                "type": "InAppNotificationService",
+                "description": "Service for handling in-app notifications"
+            },
+            {
+                "name": "templateService",
+                "type": "TemplateService",
+                "description": "Service for template processing"
+            },
+            {
+                "name": "preferenceService",
+                "type": "NotificationPreferenceService",
+                "description": "Service for managing user preferences"
+            },
+            {
+                "name": "notificationRepository",
+                "type": "NotificationRepository",
+                "description": "Repository for notification persistence"
+            },
+            {
+                "name": "channelServices",
+                "type": "Map<String, NotificationChannel>",
+                "description": "Map of notification channels"
+            }
+        ],
+        "methods": [
+            {
+                "name": "sendNotification",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "notification",
+                        "type": "Notification"
+                    }
+                ],
+                "description": "Sends a notification through appropriate channels"
+            },
+            {
+                "name": "sendTemplatedNotification",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "recipientId",
+                        "type": "String"
+                    },
+                    {
+                        "name": "type",
+                        "type": "NotificationType"
+                    },
+                    {
+                        "name": "variables",
+                        "type": "Map<String, String>"
+                    }
+                ],
+                "description": "Sends notification using template with variable substitution"
+            },
+            {
+                "name": "sendBulkNotification",
+                "returnType": "List<String>",
+                "parameters": [
+                    {
+                        "name": "recipientIds",
+                        "type": "List<String>"
+                    },
+                    {
+                        "name": "type",
+                        "type": "NotificationType"
+                    },
+                    {
+                        "name": "message",
+                        "type": "String"
+                    }
+                ],
+                "description": "Sends notifications to multiple recipients"
+            },
+            {
+                "name": "retryFailedNotifications",
+                "returnType": "int",
+                "parameters": [],
+                "description": "Retries failed notifications and returns count of retried notifications"
+            },
+            {
+                "name": "getNotificationStatus",
+                "returnType": "Optional<NotificationStatus>",
+                "parameters": [
+                    {
+                        "name": "notificationId",
+                        "type": "String"
+                    }
+                ],
+                "description": "Gets the current status of a notification"
+            },
+            {
+                "name": "getNotificationHistory",
+                "returnType": "List<Notification>",
+                "parameters": [
+                    {
+                        "name": "recipientId",
+                        "type": "String"
+                    }
+                ],
+                "description": "Gets notification history for a recipient"
+            },
+            {
+                "name": "processNotificationQueue",
+                "returnType": "void",
+                "parameters": [],
+                "description": "Processes pending notifications in the queue"
+            },
+            {
+                "name": "validateAndPrepareNotification",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "notification",
+                        "type": "Notification"
+                    }
+                ],
+                "description": "Validates and prepares notification for sending"
+            },
+            {
+                "name": "determineChannels",
+                "returnType": "List<String>",
+                "parameters": [
+                    {
+                        "name": "recipientId",
+                        "type": "String"
+                    },
+                    {
+                        "name": "type",
+                        "type": "NotificationType"
+                    }
+                ],
+                "description": "Determines which channels to use for notification delivery"
+            },
+            {
+                "name": "updateNotificationStatus",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "notificationId",
+                        "type": "String"
+                    },
+                    {
+                        "name": "status",
+                        "type": "NotificationStatus"
+                    }
+                ],
+                "description": "Updates the status of a notification"
+            }
+        ]
+    }
+]

@@ -1,0 +1,451 @@
+{
+    "module": "OrderService",
+    "description": "Core order processing module that handles order creation, order lifecycle management, payment processing coordination, and order fulfillment. Manages shopping cart operations, order validation, inventory checks, order status tracking, and order history. Integrates with user service for customer information, product catalog for product details, and notification service for order-related communications. Uses SQS for asynchronous order processing and DynamoDB for order data persistence.",
+    "file_count": 40,
+    "module_path": "order-service",
+    "internal_dependencies": ["Common", "UserService", "ProductCatalog", "NotificationService"],
+    "external_dependencies": {
+        "spring-boot-starter-web": "2.0.3",
+        "spring-boot-starter-data-jpa": "2.0.3",
+        "spring-boot-starter-validation": "2.0.3",
+        "spring-boot-starter-test": "2.0.3",
+        "junit": "4.12",
+        "aws-java-sdk-sns": "1.11.327",
+        "aws-java-sdk-sqs": "1.11.327",
+        "aws-java-sdk-dynamodb": "1.11.327",
+        "jackson-databind": "2.9.5",
+        "slf4j-api": "1.7.25"
+    },
+    "classes": [
+        {
+            "name": "Order",
+            "package": "com.gradlemedium200.orderservice.model",
+            "type": "model",
+            "description": "Core order entity representing customer orders with all order details, status, and metadata",
+            "dependencies": ["com.gradlemedium200.orderservice.model.OrderItem", "com.gradlemedium200.orderservice.model.OrderStatus"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "OrderItem",
+            "package": "com.gradlemedium200.orderservice.model",
+            "type": "model",
+            "description": "Individual item within an order containing product details, quantity, and pricing information",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "OrderStatus",
+            "package": "com.gradlemedium200.orderservice.model",
+            "type": "enum",
+            "description": "Enumeration defining all possible order states throughout the order lifecycle",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "ShoppingCart",
+            "package": "com.gradlemedium200.orderservice.model",
+            "type": "model",
+            "description": "Shopping cart entity for managing items before order creation",
+            "dependencies": ["com.gradlemedium200.orderservice.model.CartItem"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "CartItem",
+            "package": "com.gradlemedium200.orderservice.model",
+            "type": "model",
+            "description": "Individual item in shopping cart with product reference and quantity",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "OrderController",
+            "package": "com.gradlemedium200.orderservice.controller",
+            "type": "controller",
+            "description": "REST controller for order management operations including creation, retrieval, and status updates",
+            "dependencies": ["com.gradlemedium200.orderservice.service.OrderService", "com.gradlemedium200.orderservice.dto.OrderRequestDto", "com.gradlemedium200.orderservice.dto.OrderResponseDto"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "CartController",
+            "package": "com.gradlemedium200.orderservice.controller",
+            "type": "controller",
+            "description": "REST controller for shopping cart operations including adding items, removing items, and cart management",
+            "dependencies": ["com.gradlemedium200.orderservice.service.CartService", "com.gradlemedium200.orderservice.dto.CartRequestDto", "com.gradlemedium200.orderservice.dto.CartResponseDto"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "OrderService",
+            "package": "com.gradlemedium200.orderservice.service",
+            "type": "service",
+            "description": "Core business logic service for order processing, validation, and lifecycle management",
+            "dependencies": ["com.gradlemedium200.orderservice.repository.OrderRepository", "com.gradlemedium200.orderservice.service.PaymentService", "com.gradlemedium200.orderservice.service.InventoryService", "com.gradlemedium200.orderservice.service.NotificationService"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "CartService",
+            "package": "com.gradlemedium200.orderservice.service",
+            "type": "service",
+            "description": "Business logic service for shopping cart operations and cart-to-order conversion",
+            "dependencies": ["com.gradlemedium200.orderservice.repository.CartRepository", "com.gradlemedium200.orderservice.service.ProductValidationService"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "PaymentService",
+            "package": "com.gradlemedium200.orderservice.service",
+            "type": "service",
+            "description": "Service for coordinating payment processing and payment status management",
+            "dependencies": ["com.gradlemedium200.orderservice.integration.PaymentGatewayClient"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "InventoryService",
+            "package": "com.gradlemedium200.orderservice.service",
+            "type": "service",
+            "description": "Service for inventory validation and reservation during order processing",
+            "dependencies": ["com.gradlemedium200.orderservice.integration.InventoryClient"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "NotificationService",
+            "package": "com.gradlemedium200.orderservice.service",
+            "type": "service",
+            "description": "Service for sending order-related notifications via SNS",
+            "dependencies": ["com.gradlemedium200.orderservice.integration.SnsClient"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "ProductValidationService",
+            "package": "com.gradlemedium200.orderservice.service",
+            "type": "service",
+            "description": "Service for validating product availability and details",
+            "dependencies": ["com.gradlemedium200.orderservice.integration.ProductCatalogClient"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "OrderRepository",
+            "package": "com.gradlemedium200.orderservice.repository",
+            "type": "repository",
+            "description": "Data access layer for order persistence operations using DynamoDB",
+            "dependencies": ["com.gradlemedium200.orderservice.model.Order"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "CartRepository",
+            "package": "com.gradlemedium200.orderservice.repository",
+            "type": "repository",
+            "description": "Data access layer for shopping cart persistence operations",
+            "dependencies": ["com.gradlemedium200.orderservice.model.ShoppingCart"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "OrderRequestDto",
+            "package": "com.gradlemedium200.orderservice.dto",
+            "type": "dto",
+            "description": "Data transfer object for order creation requests",
+            "dependencies": ["com.gradlemedium200.orderservice.dto.OrderItemDto"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "OrderResponseDto",
+            "package": "com.gradlemedium200.orderservice.dto",
+            "type": "dto",
+            "description": "Data transfer object for order response data",
+            "dependencies": ["com.gradlemedium200.orderservice.dto.OrderItemDto"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "OrderItemDto",
+            "package": "com.gradlemedium200.orderservice.dto",
+            "type": "dto",
+            "description": "Data transfer object for order item data",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "CartRequestDto",
+            "package": "com.gradlemedium200.orderservice.dto",
+            "type": "dto",
+            "description": "Data transfer object for cart operation requests",
+            "dependencies": ["com.gradlemedium200.orderservice.dto.CartItemDto"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "CartResponseDto",
+            "package": "com.gradlemedium200.orderservice.dto",
+            "type": "dto",
+            "description": "Data transfer object for cart response data",
+            "dependencies": ["com.gradlemedium200.orderservice.dto.CartItemDto"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "CartItemDto",
+            "package": "com.gradlemedium200.orderservice.dto",
+            "type": "dto",
+            "description": "Data transfer object for cart item data",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "PaymentGatewayClient",
+            "package": "com.gradlemedium200.orderservice.integration",
+            "type": "client",
+            "description": "Client for external payment gateway integration",
+            "dependencies": ["com.gradlemedium200.orderservice.dto.PaymentRequestDto", "com.gradlemedium200.orderservice.dto.PaymentResponseDto"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "InventoryClient",
+            "package": "com.gradlemedium200.orderservice.integration",
+            "type": "client",
+            "description": "Client for inventory service integration",
+            "dependencies": ["com.gradlemedium200.orderservice.dto.InventoryCheckDto"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "ProductCatalogClient",
+            "package": "com.gradlemedium200.orderservice.integration",
+            "type": "client",
+            "description": "Client for product catalog service integration",
+            "dependencies": ["com.gradlemedium200.orderservice.dto.ProductDto"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "SnsClient",
+            "package": "com.gradlemedium200.orderservice.integration",
+            "type": "client",
+            "description": "Client for AWS SNS integration for notifications",
+            "dependencies": ["com.gradlemedium200.orderservice.dto.NotificationDto"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "SqsMessageHandler",
+            "package": "com.gradlemedium200.orderservice.messaging",
+            "type": "handler",
+            "description": "Handler for processing SQS messages for asynchronous order processing",
+            "dependencies": ["com.gradlemedium200.orderservice.service.OrderService", "com.gradlemedium200.orderservice.dto.OrderEventDto"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "PaymentRequestDto",
+            "package": "com.gradlemedium200.orderservice.dto",
+            "type": "dto",
+            "description": "Data transfer object for payment requests",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "PaymentResponseDto",
+            "package": "com.gradlemedium200.orderservice.dto",
+            "type": "dto",
+            "description": "Data transfer object for payment responses",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "InventoryCheckDto",
+            "package": "com.gradlemedium200.orderservice.dto",
+            "type": "dto",
+            "description": "Data transfer object for inventory check requests",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "ProductDto",
+            "package": "com.gradlemedium200.orderservice.dto",
+            "type": "dto",
+            "description": "Data transfer object for product information",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "NotificationDto",
+            "package": "com.gradlemedium200.orderservice.dto",
+            "type": "dto",
+            "description": "Data transfer object for notification messages",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "OrderEventDto",
+            "package": "com.gradlemedium200.orderservice.dto",
+            "type": "dto",
+            "description": "Data transfer object for order events in SQS messages",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "OrderValidator",
+            "package": "com.gradlemedium200.orderservice.validator",
+            "type": "validator",
+            "description": "Validator for order data validation and business rules",
+            "dependencies": ["com.gradlemedium200.orderservice.model.Order"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "CartValidator",
+            "package": "com.gradlemedium200.orderservice.validator",
+            "type": "validator",
+            "description": "Validator for cart data validation",
+            "dependencies": ["com.gradlemedium200.orderservice.model.ShoppingCart"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "OrderMapper",
+            "package": "com.gradlemedium200.orderservice.mapper",
+            "type": "mapper",
+            "description": "Mapper for converting between order entities and DTOs",
+            "dependencies": ["com.gradlemedium200.orderservice.model.Order", "com.gradlemedium200.orderservice.dto.OrderResponseDto"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "CartMapper",
+            "package": "com.gradlemedium200.orderservice.mapper",
+            "type": "mapper",
+            "description": "Mapper for converting between cart entities and DTOs",
+            "dependencies": ["com.gradlemedium200.orderservice.model.ShoppingCart", "com.gradlemedium200.orderservice.dto.CartResponseDto"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "OrderException",
+            "package": "com.gradlemedium200.orderservice.exception",
+            "type": "exception",
+            "description": "Custom exception for order-related errors",
+            "dependencies": [],
+            "implements": [],
+            "extends": "java.lang.RuntimeException"
+        },
+        {
+            "name": "CartException",
+            "package": "com.gradlemedium200.orderservice.exception",
+            "type": "exception",
+            "description": "Custom exception for cart-related errors",
+            "dependencies": [],
+            "implements": [],
+            "extends": "java.lang.RuntimeException"
+        },
+        {
+            "name": "PaymentException",
+            "package": "com.gradlemedium200.orderservice.exception",
+            "type": "exception",
+            "description": "Custom exception for payment-related errors",
+            "dependencies": [],
+            "implements": [],
+            "extends": "java.lang.RuntimeException"
+        },
+        {
+            "name": "GlobalExceptionHandler",
+            "package": "com.gradlemedium200.orderservice.exception",
+            "type": "handler",
+            "description": "Global exception handler for REST API error handling",
+            "dependencies": ["com.gradlemedium200.orderservice.exception.OrderException", "com.gradlemedium200.orderservice.exception.CartException"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "DynamoDbConfig",
+            "package": "com.gradlemedium200.orderservice.config",
+            "type": "config",
+            "description": "Configuration class for DynamoDB setup and connection",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        }
+    ],
+    "configFiles": [
+        {
+            "path": "order-service/build.gradle",
+            "description": "Gradle build file for the OrderService module with dependencies and build configuration"
+        },
+        {
+            "path": "order-service/src/main/resources/application.yml",
+            "description": "Spring Boot configuration properties for the OrderService module"
+        },
+        {
+            "path": "order-service/src/main/resources/application-dev.yml",
+            "description": "Development environment configuration properties"
+        },
+        {
+            "path": "order-service/src/main/resources/application-prod.yml",
+            "description": "Production environment configuration properties"
+        }
+    ],
+    "generationOrder": [
+        "com.gradlemedium200.orderservice.model.OrderStatus",
+        "com.gradlemedium200.orderservice.model.OrderItem",
+        "com.gradlemedium200.orderservice.model.CartItem",
+        "com.gradlemedium200.orderservice.dto.OrderItemDto",
+        "com.gradlemedium200.orderservice.dto.CartItemDto",
+        "com.gradlemedium200.orderservice.dto.PaymentRequestDto",
+        "com.gradlemedium200.orderservice.dto.PaymentResponseDto",
+        "com.gradlemedium200.orderservice.dto.InventoryCheckDto",
+        "com.gradlemedium200.orderservice.dto.ProductDto",
+        "com.gradlemedium200.orderservice.dto.NotificationDto",
+        "com.gradlemedium200.orderservice.dto.OrderEventDto",
+        "com.gradlemedium200.orderservice.model.Order",
+        "com.gradlemedium200.orderservice.model.ShoppingCart",
+        "com.gradlemedium200.orderservice.dto.OrderRequestDto",
+        "com.gradlemedium200.orderservice.dto.OrderResponseDto",
+        "com.gradlemedium200.orderservice.dto.CartRequestDto",
+        "com.gradlemedium200.orderservice.dto.CartResponseDto",
+        "com.gradlemedium200.orderservice.exception.OrderException",
+        "com.gradlemedium200.orderservice.exception.CartException",
+        "com.gradlemedium200.orderservice.exception.PaymentException",
+        "com.gradlemedium200.orderservice.validator.OrderValidator",
+        "com.gradlemedium200.orderservice.validator.CartValidator",
+        "com.gradlemedium200.orderservice.mapper.OrderMapper",
+        "com.gradlemedium200.orderservice.mapper.CartMapper",
+        "com.gradlemedium200.orderservice.repository.OrderRepository",
+        "com.gradlemedium200.orderservice.repository.CartRepository",
+        "com.gradlemedium200.orderservice.integration.PaymentGatewayClient",
+        "com.gradlemedium200.orderservice.integration.InventoryClient",
+        "com.gradlemedium200.orderservice.integration.ProductCatalogClient",
+        "com.gradlemedium200.orderservice.integration.SnsClient",
+        "com.gradlemedium200.orderservice.service.PaymentService",
+        "com.gradlemedium200.orderservice.service.InventoryService",
+        "com.gradlemedium200.orderservice.service.NotificationService",
+        "com.gradlemedium200.orderservice.service.ProductValidationService",
+        "com.gradlemedium200.orderservice.service.CartService",
+        "com.gradlemedium200.orderservice.service.OrderService",
+        "com.gradlemedium200.orderservice.messaging.SqsMessageHandler",
+        "com.gradlemedium200.orderservice.exception.GlobalExceptionHandler",
+        "com.gradlemedium200.orderservice.controller.CartController",
+        "com.gradlemedium200.orderservice.controller.OrderController",
+        "com.gradlemedium200.orderservice.config.DynamoDbConfig"
+    ]
+}

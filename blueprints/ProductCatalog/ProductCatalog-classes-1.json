@@ -1,0 +1,743 @@
+[
+    {
+        "name": "ProductDto",
+        "package": "com.gradlemedium200.productcatalog.dto",
+        "type": "dto",
+        "description": "Data transfer object for product information used in API requests and responses",
+        "dependencies": ["javax.validation.constraints.NotNull", "javax.validation.constraints.NotBlank"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "productId",
+                "type": "String",
+                "description": "Product identifier"
+            },
+            {
+                "name": "name",
+                "type": "String",
+                "description": "Product name"
+            },
+            {
+                "name": "description",
+                "type": "String",
+                "description": "Product description"
+            },
+            {
+                "name": "categoryId",
+                "type": "String",
+                "description": "Category identifier"
+            },
+            {
+                "name": "categoryName",
+                "type": "String",
+                "description": "Category name for display"
+            },
+            {
+                "name": "price",
+                "type": "BigDecimal",
+                "description": "Product price"
+            },
+            {
+                "name": "salePrice",
+                "type": "BigDecimal",
+                "description": "Sale price if applicable"
+            },
+            {
+                "name": "currency",
+                "type": "String",
+                "description": "Price currency"
+            },
+            {
+                "name": "imageUrls",
+                "type": "List<String>",
+                "description": "Product image URLs"
+            },
+            {
+                "name": "inStock",
+                "type": "boolean",
+                "description": "Whether product is in stock"
+            },
+            {
+                "name": "tags",
+                "type": "Set<String>",
+                "description": "Product tags"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getProductId",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get product ID"
+            },
+            {
+                "name": "setProductId",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "String"
+                    }
+                ],
+                "description": "Set product ID"
+            },
+            {
+                "name": "getName",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get product name"
+            },
+            {
+                "name": "setName",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "name",
+                        "type": "String"
+                    }
+                ],
+                "description": "Set product name"
+            }
+        ]
+    },
+    {
+        "name": "CategoryDto",
+        "package": "com.gradlemedium200.productcatalog.dto",
+        "type": "dto",
+        "description": "Data transfer object for category information used in API operations",
+        "dependencies": ["javax.validation.constraints.NotBlank"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "categoryId",
+                "type": "String",
+                "description": "Category identifier"
+            },
+            {
+                "name": "name",
+                "type": "String",
+                "description": "Category name"
+            },
+            {
+                "name": "description",
+                "type": "String",
+                "description": "Category description"
+            },
+            {
+                "name": "parentCategoryId",
+                "type": "String",
+                "description": "Parent category ID"
+            },
+            {
+                "name": "level",
+                "type": "int",
+                "description": "Category hierarchy level"
+            },
+            {
+                "name": "productCount",
+                "type": "long",
+                "description": "Number of products in this category"
+            },
+            {
+                "name": "subcategories",
+                "type": "List<CategoryDto>",
+                "description": "List of subcategories"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getCategoryId",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get category ID"
+            },
+            {
+                "name": "setCategoryId",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "categoryId",
+                        "type": "String"
+                    }
+                ],
+                "description": "Set category ID"
+            },
+            {
+                "name": "getName",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get category name"
+            },
+            {
+                "name": "setName",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "name",
+                        "type": "String"
+                    }
+                ],
+                "description": "Set category name"
+            }
+        ]
+    },
+    {
+        "name": "SearchRequestDto",
+        "package": "com.gradlemedium200.productcatalog.dto",
+        "type": "dto",
+        "description": "Data transfer object for search request parameters including filters and sorting options",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "query",
+                "type": "String",
+                "description": "Search query string"
+            },
+            {
+                "name": "categoryId",
+                "type": "String",
+                "description": "Category filter"
+            },
+            {
+                "name": "minPrice",
+                "type": "BigDecimal",
+                "description": "Minimum price filter"
+            },
+            {
+                "name": "maxPrice",
+                "type": "BigDecimal",
+                "description": "Maximum price filter"
+            },
+            {
+                "name": "brand",
+                "type": "String",
+                "description": "Brand filter"
+            },
+            {
+                "name": "tags",
+                "type": "Set<String>",
+                "description": "Tag filters"
+            },
+            {
+                "name": "inStockOnly",
+                "type": "boolean",
+                "description": "Filter for in-stock products only"
+            },
+            {
+                "name": "sortBy",
+                "type": "String",
+                "description": "Sort field (price, name, popularity, rating)"
+            },
+            {
+                "name": "sortOrder",
+                "type": "String",
+                "description": "Sort order (ASC, DESC)"
+            },
+            {
+                "name": "page",
+                "type": "int",
+                "description": "Page number for pagination"
+            },
+            {
+                "name": "size",
+                "type": "int",
+                "description": "Page size for pagination"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getQuery",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get search query"
+            },
+            {
+                "name": "setQuery",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "query",
+                        "type": "String"
+                    }
+                ],
+                "description": "Set search query"
+            },
+            {
+                "name": "hasFilters",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Check if any filters are applied"
+            },
+            {
+                "name": "isValidPageRequest",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Validate pagination parameters"
+            }
+        ]
+    },
+    {
+        "name": "SearchResponseDto",
+        "package": "com.gradlemedium200.productcatalog.dto",
+        "type": "dto",
+        "description": "Data transfer object for search response containing results and metadata",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "products",
+                "type": "List<ProductDto>",
+                "description": "List of matching products"
+            },
+            {
+                "name": "totalElements",
+                "type": "long",
+                "description": "Total number of matching products"
+            },
+            {
+                "name": "totalPages",
+                "type": "int",
+                "description": "Total number of pages"
+            },
+            {
+                "name": "currentPage",
+                "type": "int",
+                "description": "Current page number"
+            },
+            {
+                "name": "pageSize",
+                "type": "int",
+                "description": "Number of items per page"
+            },
+            {
+                "name": "searchTime",
+                "type": "long",
+                "description": "Search execution time in milliseconds"
+            },
+            {
+                "name": "facets",
+                "type": "Map<String, List<String>>",
+                "description": "Search facets for filtering"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getProducts",
+                "returnType": "List<ProductDto>",
+                "parameters": [],
+                "description": "Get product list"
+            },
+            {
+                "name": "setProducts",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "products",
+                        "type": "List<ProductDto>"
+                    }
+                ],
+                "description": "Set product list"
+            },
+            {
+                "name": "hasMore",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Check if there are more pages available"
+            },
+            {
+                "name": "isEmpty",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Check if search returned any results"
+            }
+        ]
+    },
+    {
+        "name": "RecommendationDto",
+        "package": "com.gradlemedium200.productcatalog.dto",
+        "type": "dto",
+        "description": "Data transfer object for product recommendations with reasoning",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "userId",
+                "type": "String",
+                "description": "User ID for personalized recommendations"
+            },
+            {
+                "name": "recommendationType",
+                "type": "String",
+                "description": "Type of recommendation (SIMILAR, FREQUENTLY_BOUGHT, TRENDING, PERSONALIZED)"
+            },
+            {
+                "name": "products",
+                "type": "List<ProductDto>",
+                "description": "List of recommended products"
+            },
+            {
+                "name": "reasoning",
+                "type": "String",
+                "description": "Explanation of why products were recommended"
+            },
+            {
+                "name": "confidence",
+                "type": "double",
+                "description": "Confidence score of recommendations (0-1)"
+            },
+            {
+                "name": "generatedAt",
+                "type": "LocalDateTime",
+                "description": "When recommendations were generated"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getUserId",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get user ID"
+            },
+            {
+                "name": "setUserId",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "String"
+                    }
+                ],
+                "description": "Set user ID"
+            },
+            {
+                "name": "getProducts",
+                "returnType": "List<ProductDto>",
+                "parameters": [],
+                "description": "Get recommended products"
+            },
+            {
+                "name": "isHighConfidence",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Check if recommendations have high confidence (>0.7)"
+            }
+        ]
+    },
+    {
+        "name": "InventoryDto",
+        "package": "com.gradlemedium200.productcatalog.dto",
+        "type": "dto",
+        "description": "Data transfer object for inventory information used in API operations",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "productId",
+                "type": "String",
+                "description": "Product identifier"
+            },
+            {
+                "name": "warehouseId",
+                "type": "String",
+                "description": "Warehouse identifier"
+            },
+            {
+                "name": "quantityAvailable",
+                "type": "int",
+                "description": "Available quantity"
+            },
+            {
+                "name": "quantityReserved",
+                "type": "int",
+                "description": "Reserved quantity"
+            },
+            {
+                "name": "totalQuantity",
+                "type": "int",
+                "description": "Total quantity in warehouse"
+            },
+            {
+                "name": "reorderLevel",
+                "type": "int",
+                "description": "Reorder threshold"
+            },
+            {
+                "name": "isLowStock",
+                "type": "boolean",
+                "description": "Whether inventory is below reorder level"
+            },
+            {
+                "name": "lastUpdated",
+                "type": "LocalDateTime",
+                "description": "Last inventory update time"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getProductId",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Get product ID"
+            },
+            {
+                "name": "setProductId",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "String"
+                    }
+                ],
+                "description": "Set product ID"
+            },
+            {
+                "name": "getQuantityAvailable",
+                "returnType": "int",
+                "parameters": [],
+                "description": "Get available quantity"
+            },
+            {
+                "name": "canFulfillOrder",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "requestedQuantity",
+                        "type": "int"
+                    }
+                ],
+                "description": "Check if requested quantity can be fulfilled"
+            }
+        ]
+    },
+    {
+        "name": "ErrorResponse",
+        "package": "com.gradlemedium200.productcatalog.dto",
+        "type": "dto",
+        "description": "Data transfer object for standardized error responses in API",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "timestamp",
+                "type": "LocalDateTime",
+                "description": "Error occurrence timestamp"
+            },
+            {
+                "name": "status",
+                "type": "int",
+                "description": "HTTP status code"
+            },
+            {
+                "name": "error",
+                "type": "String",
+                "description": "Error type or category"
+            },
+            {
+                "name": "message",
+                "type": "String",
+                "description": "Detailed error message"
+            },
+            {
+                "name": "path",
+                "type": "String",
+                "description": "Request path that caused the error"
+            },
+            {
+                "name": "requestId",
+                "type": "String",
+                "description": "Unique request identifier for tracing"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getTimestamp",
+                "returnType": "LocalDateTime",
+                "parameters": [],
+                "description": "Get error timestamp"
+            },
+            {
+                "name": "setTimestamp",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "timestamp",
+                        "type": "LocalDateTime"
+                    }
+                ],
+                "description": "Set error timestamp"
+            },
+            {
+                "name": "getStatus",
+                "returnType": "int",
+                "parameters": [],
+                "description": "Get HTTP status code"
+            },
+            {
+                "name": "setStatus",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "status",
+                        "type": "int"
+                    }
+                ],
+                "description": "Set HTTP status code"
+            }
+        ]
+    },
+    {
+        "name": "PaginatedSearchResult",
+        "package": "com.gradlemedium200.productcatalog.dto",
+        "type": "dto",
+        "description": "Data transfer object for paginated search results with comprehensive metadata",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "content",
+                "type": "List<ProductDto>",
+                "description": "List of products in current page"
+            },
+            {
+                "name": "totalElements",
+                "type": "long",
+                "description": "Total number of elements across all pages"
+            },
+            {
+                "name": "totalPages",
+                "type": "int",
+                "description": "Total number of pages"
+            },
+            {
+                "name": "currentPage",
+                "type": "int",
+                "description": "Current page number (0-based)"
+            },
+            {
+                "name": "pageSize",
+                "type": "int",
+                "description": "Number of elements per page"
+            },
+            {
+                "name": "isFirst",
+                "type": "boolean",
+                "description": "Whether this is the first page"
+            },
+            {
+                "name": "isLast",
+                "type": "boolean",
+                "description": "Whether this is the last page"
+            },
+            {
+                "name": "hasNext",
+                "type": "boolean",
+                "description": "Whether there is a next page"
+            },
+            {
+                "name": "hasPrevious",
+                "type": "boolean",
+                "description": "Whether there is a previous page"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getContent",
+                "returnType": "List<ProductDto>",
+                "parameters": [],
+                "description": "Get page content"
+            },
+            {
+                "name": "setContent",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "content",
+                        "type": "List<ProductDto>"
+                    }
+                ],
+                "description": "Set page content"
+            },
+            {
+                "name": "isEmpty",
+                "returnType": "boolean",
+                "parameters": [],
+                "description": "Check if page is empty"
+            },
+            {
+                "name": "getNumberOfElements",
+                "returnType": "int",
+                "parameters": [],
+                "description": "Get number of elements in current page"
+            }
+        ]
+    },
+    {
+        "name": "ProductMapper",
+        "package": "com.gradlemedium200.productcatalog.mapper",
+        "type": "mapper",
+        "description": "Utility class for mapping between Product entities and ProductDto objects",
+        "dependencies": ["com.gradlemedium200.productcatalog.model.Product", "com.gradlemedium200.productcatalog.dto.ProductDto"],
+        "implements": [],
+        "extends": "",
+        "fields": [],
+        "methods": [
+            {
+                "name": "toDto",
+                "returnType": "ProductDto",
+                "parameters": [
+                    {
+                        "name": "product",
+                        "type": "Product"
+                    }
+                ],
+                "description": "Convert Product entity to ProductDto"
+            },
+            {
+                "name": "toEntity",
+                "returnType": "Product",
+                "parameters": [
+                    {
+                        "name": "productDto",
+                        "type": "ProductDto"
+                    }
+                ],
+                "description": "Convert ProductDto to Product entity"
+            },
+            {
+                "name": "toDtoList",
+                "returnType": "List<ProductDto>",
+                "parameters": [
+                    {
+                        "name": "products",
+                        "type": "List<Product>"
+                    }
+                ],
+                "description": "Convert list of Product entities to ProductDto list"
+            },
+            {
+                "name": "updateEntityFromDto",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "product",
+                        "type": "Product"
+                    },
+                    {
+                        "name": "productDto",
+                        "type": "ProductDto"
+                    }
+                ],
+                "description": "Update existing Product entity with data from ProductDto"
+            }
+        ]
+    }
+]

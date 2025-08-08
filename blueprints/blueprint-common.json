@@ -1,0 +1,283 @@
+{
+    "module": "Common",
+    "description": "Shared utilities, common data transfer objects, constants, enums, and helper classes used across all modules. Contains common exception classes, validation utilities, date/time utilities, string manipulation helpers, and shared configuration classes. This module serves as the foundation for other modules and ensures consistency in common operations and data structures throughout the application.",
+    "file_count": 25,
+    "module_path": "common",
+    "internal_dependencies": [],
+    "external_dependencies": {
+        "org.springframework.boot:spring-boot-starter": "2.0.3",
+        "org.springframework.boot:spring-boot-starter-test": "2.0.3",
+        "junit:junit": "4.12",
+        "com.amazonaws:aws-java-sdk-sns": "1.11.300",
+        "com.amazonaws:aws-java-sdk-sqs": "1.11.300",
+        "com.amazonaws:aws-java-sdk-dynamodb": "1.11.300"
+    },
+    "classes": [
+        {
+            "name": "Constants",
+            "package": "com.gradlemedium200.common.constants",
+            "type": "constants",
+            "description": "Application-wide constants for system configuration, status codes, and default values",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "ApplicationConstants",
+            "package": "com.gradlemedium200.common.constants",
+            "type": "constants",
+            "description": "Business logic constants including status values, error codes, and configuration keys",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "ErrorCodes",
+            "package": "com.gradlemedium200.common.constants",
+            "type": "enum",
+            "description": "Enumeration of all error codes used throughout the application",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "StatusEnum",
+            "package": "com.gradlemedium200.common.enums",
+            "type": "enum",
+            "description": "Common status enumeration for various entities across modules",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "PriorityEnum",
+            "package": "com.gradlemedium200.common.enums",
+            "type": "enum",
+            "description": "Priority levels enumeration used for ordering and processing",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "BaseEntity",
+            "package": "com.gradlemedium200.common.model",
+            "type": "model",
+            "description": "Base entity class with common fields like id, createdDate, updatedDate",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "BaseDTO",
+            "package": "com.gradlemedium200.common.dto",
+            "type": "dto",
+            "description": "Base data transfer object with common properties for all DTOs",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "ApiResponse",
+            "package": "com.gradlemedium200.common.dto",
+            "type": "dto",
+            "description": "Standardized API response wrapper for all REST endpoints",
+            "dependencies": ["com.gradlemedium200.common.constants.ErrorCodes"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "PageableResponse",
+            "package": "com.gradlemedium200.common.dto",
+            "type": "dto",
+            "description": "Paginated response DTO for list operations",
+            "dependencies": ["com.gradlemedium200.common.dto.BaseDTO"],
+            "implements": [],
+            "extends": "com.gradlemedium200.common.dto.BaseDTO"
+        },
+        {
+            "name": "ValidationResult",
+            "package": "com.gradlemedium200.common.dto",
+            "type": "dto",
+            "description": "DTO for validation results containing success status and error messages",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "BaseException",
+            "package": "com.gradlemedium200.common.exception",
+            "type": "exception",
+            "description": "Base exception class for all custom exceptions in the application",
+            "dependencies": ["com.gradlemedium200.common.constants.ErrorCodes"],
+            "implements": [],
+            "extends": "java.lang.RuntimeException"
+        },
+        {
+            "name": "ValidationException",
+            "package": "com.gradlemedium200.common.exception",
+            "type": "exception",
+            "description": "Exception thrown when validation fails",
+            "dependencies": ["com.gradlemedium200.common.exception.BaseException"],
+            "implements": [],
+            "extends": "com.gradlemedium200.common.exception.BaseException"
+        },
+        {
+            "name": "BusinessException",
+            "package": "com.gradlemedium200.common.exception",
+            "type": "exception",
+            "description": "Exception for business logic violations",
+            "dependencies": ["com.gradlemedium200.common.exception.BaseException"],
+            "implements": [],
+            "extends": "com.gradlemedium200.common.exception.BaseException"
+        },
+        {
+            "name": "ResourceNotFoundException",
+            "package": "com.gradlemedium200.common.exception",
+            "type": "exception",
+            "description": "Exception thrown when requested resource is not found",
+            "dependencies": ["com.gradlemedium200.common.exception.BaseException"],
+            "implements": [],
+            "extends": "com.gradlemedium200.common.exception.BaseException"
+        },
+        {
+            "name": "DateTimeUtil",
+            "package": "com.gradlemedium200.common.util",
+            "type": "utility",
+            "description": "Utility class for date and time operations, formatting, and conversion",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "StringUtil",
+            "package": "com.gradlemedium200.common.util",
+            "type": "utility",
+            "description": "Utility class for string manipulation, validation, and formatting",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "ValidationUtil",
+            "package": "com.gradlemedium200.common.util",
+            "type": "utility",
+            "description": "Utility class for common validation operations",
+            "dependencies": ["com.gradlemedium200.common.dto.ValidationResult"],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "JsonUtil",
+            "package": "com.gradlemedium200.common.util",
+            "type": "utility",
+            "description": "Utility class for JSON serialization and deserialization operations",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "CollectionUtil",
+            "package": "com.gradlemedium200.common.util",
+            "type": "utility",
+            "description": "Utility class for collection operations and manipulations",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "AwsConfig",
+            "package": "com.gradlemedium200.common.config",
+            "type": "configuration",
+            "description": "AWS configuration class for SNS, SQS, and DynamoDB clients",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "ApplicationConfig",
+            "package": "com.gradlemedium200.common.config",
+            "type": "configuration",
+            "description": "Main application configuration class with common beans and settings",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "LoggingConfig",
+            "package": "com.gradlemedium200.common.config",
+            "type": "configuration",
+            "description": "Logging configuration and custom loggers setup",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "CacheHelper",
+            "package": "com.gradlemedium200.common.helper",
+            "type": "helper",
+            "description": "Helper class for caching operations and cache management",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "SecurityHelper",
+            "package": "com.gradlemedium200.common.helper",
+            "type": "helper",
+            "description": "Helper class for security-related operations like encryption and hashing",
+            "dependencies": [],
+            "implements": [],
+            "extends": ""
+        },
+        {
+            "name": "MessageHelper",
+            "package": "com.gradlemedium200.common.helper",
+            "type": "helper",
+            "description": "Helper class for message formatting and internationalization support",
+            "dependencies": ["com.gradlemedium200.common.util.StringUtil"],
+            "implements": [],
+            "extends": ""
+        }
+    ],
+    "configFiles": [
+        {
+            "path": "common/build.gradle",
+            "description": "Gradle build file for the Common module with dependencies and build configuration"
+        },
+        {
+            "path": "common/src/main/resources/application-common.properties",
+            "description": "Common configuration properties for shared settings across modules"
+        },
+        {
+            "path": "common/src/main/resources/logback-spring.xml",
+            "description": "Logging configuration file for structured logging"
+        }
+    ],
+    "generationOrder": [
+        "com.gradlemedium200.common.constants.Constants",
+        "com.gradlemedium200.common.constants.ApplicationConstants",
+        "com.gradlemedium200.common.constants.ErrorCodes",
+        "com.gradlemedium200.common.enums.StatusEnum",
+        "com.gradlemedium200.common.enums.PriorityEnum",
+        "com.gradlemedium200.common.model.BaseEntity",
+        "com.gradlemedium200.common.dto.BaseDTO",
+        "com.gradlemedium200.common.dto.ValidationResult",
+        "com.gradlemedium200.common.dto.ApiResponse",
+        "com.gradlemedium200.common.dto.PageableResponse",
+        "com.gradlemedium200.common.exception.BaseException",
+        "com.gradlemedium200.common.exception.ValidationException",
+        "com.gradlemedium200.common.exception.BusinessException",
+        "com.gradlemedium200.common.exception.ResourceNotFoundException",
+        "com.gradlemedium200.common.util.DateTimeUtil",
+        "com.gradlemedium200.common.util.StringUtil",
+        "com.gradlemedium200.common.util.CollectionUtil",
+        "com.gradlemedium200.common.util.JsonUtil",
+        "com.gradlemedium200.common.util.ValidationUtil",
+        "com.gradlemedium200.common.config.AwsConfig",
+        "com.gradlemedium200.common.config.ApplicationConfig",
+        "com.gradlemedium200.common.config.LoggingConfig",
+        "com.gradlemedium200.common.helper.CacheHelper",
+        "com.gradlemedium200.common.helper.SecurityHelper",
+        "com.gradlemedium200.common.helper.MessageHelper"
+    ]
+}

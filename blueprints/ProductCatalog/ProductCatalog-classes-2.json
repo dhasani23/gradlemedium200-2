@@ -1,0 +1,671 @@
+[
+    {
+        "name": "DynamoDbConfig",
+        "package": "com.gradlemedium200.productcatalog.config",
+        "type": "config",
+        "description": "Configuration class for DynamoDB connection and AWS SDK setup",
+        "dependencies": ["com.amazonaws.services.dynamodbv2.AmazonDynamoDB", "com.amazonaws.services.dynamodbv2.AmazonDynamoDBClientBuilder"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "region",
+                "type": "String",
+                "description": "AWS region for DynamoDB"
+            },
+            {
+                "name": "endpoint",
+                "type": "String",
+                "description": "DynamoDB endpoint URL"
+            },
+            {
+                "name": "accessKey",
+                "type": "String",
+                "description": "AWS access key"
+            },
+            {
+                "name": "secretKey",
+                "type": "String",
+                "description": "AWS secret key"
+            }
+        ],
+        "methods": [
+            {
+                "name": "amazonDynamoDB",
+                "returnType": "AmazonDynamoDB",
+                "parameters": [],
+                "description": "Create and configure DynamoDB client bean"
+            },
+            {
+                "name": "dynamoDBMapper",
+                "returnType": "DynamoDBMapper",
+                "parameters": [
+                    {
+                        "name": "amazonDynamoDB",
+                        "type": "AmazonDynamoDB"
+                    }
+                ],
+                "description": "Create DynamoDB mapper bean"
+            },
+            {
+                "name": "createTablesIfNotExists",
+                "returnType": "void",
+                "parameters": [],
+                "description": "Initialize DynamoDB tables if they don't exist"
+            }
+        ]
+    },
+    {
+        "name": "AwsConfig",
+        "package": "com.gradlemedium200.productcatalog.config",
+        "type": "config",
+        "description": "Configuration class for AWS services including SNS, SQS, and S3",
+        "dependencies": ["com.amazonaws.services.sns.AmazonSNS", "com.amazonaws.services.sqs.AmazonSQS", "com.amazonaws.services.s3.AmazonS3"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "region",
+                "type": "String",
+                "description": "AWS region"
+            },
+            {
+                "name": "accessKey",
+                "type": "String",
+                "description": "AWS access key"
+            },
+            {
+                "name": "secretKey",
+                "type": "String",
+                "description": "AWS secret key"
+            },
+            {
+                "name": "snsTopicArn",
+                "type": "String",
+                "description": "SNS topic ARN for notifications"
+            },
+            {
+                "name": "sqsQueueUrl",
+                "type": "String",
+                "description": "SQS queue URL for message processing"
+            },
+            {
+                "name": "s3BucketName",
+                "type": "String",
+                "description": "S3 bucket name for image storage"
+            }
+        ],
+        "methods": [
+            {
+                "name": "amazonSNS",
+                "returnType": "AmazonSNS",
+                "parameters": [],
+                "description": "Create SNS client bean"
+            },
+            {
+                "name": "amazonSQS",
+                "returnType": "AmazonSQS",
+                "parameters": [],
+                "description": "Create SQS client bean"
+            },
+            {
+                "name": "amazonS3",
+                "returnType": "AmazonS3",
+                "parameters": [],
+                "description": "Create S3 client bean"
+            }
+        ]
+    },
+    {
+        "name": "ProductRepository",
+        "package": "com.gradlemedium200.productcatalog.repository",
+        "type": "repository",
+        "description": "Repository interface for product data access operations using DynamoDB",
+        "dependencies": ["com.gradlemedium200.productcatalog.model.Product", "com.amazonaws.services.dynamodbv2.datamodeling.DynamoDBMapper"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "dynamoDBMapper",
+                "type": "DynamoDBMapper",
+                "description": "DynamoDB mapper for data operations"
+            }
+        ],
+        "methods": [
+            {
+                "name": "save",
+                "returnType": "Product",
+                "parameters": [
+                    {
+                        "name": "product",
+                        "type": "Product"
+                    }
+                ],
+                "description": "Save or update a product"
+            },
+            {
+                "name": "findById",
+                "returnType": "Optional<Product>",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "String"
+                    }
+                ],
+                "description": "Find product by ID"
+            },
+            {
+                "name": "findAll",
+                "returnType": "List<Product>",
+                "parameters": [],
+                "description": "Find all products"
+            },
+            {
+                "name": "findByCategoryId",
+                "returnType": "List<Product>",
+                "parameters": [
+                    {
+                        "name": "categoryId",
+                        "type": "String"
+                    }
+                ],
+                "description": "Find products by category ID"
+            },
+            {
+                "name": "deleteById",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "String"
+                    }
+                ],
+                "description": "Delete product by ID"
+            },
+            {
+                "name": "findByStatus",
+                "returnType": "List<Product>",
+                "parameters": [
+                    {
+                        "name": "status",
+                        "type": "String"
+                    }
+                ],
+                "description": "Find products by status"
+            }
+        ]
+    },
+    {
+        "name": "CategoryRepository",
+        "package": "com.gradlemedium200.productcatalog.repository",
+        "type": "repository",
+        "description": "Repository interface for category data access operations using DynamoDB",
+        "dependencies": ["com.gradlemedium200.productcatalog.model.Category", "com.amazonaws.services.dynamodbv2.datamodeling.DynamoDBMapper"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "dynamoDBMapper",
+                "type": "DynamoDBMapper",
+                "description": "DynamoDB mapper for data operations"
+            }
+        ],
+        "methods": [
+            {
+                "name": "save",
+                "returnType": "Category",
+                "parameters": [
+                    {
+                        "name": "category",
+                        "type": "Category"
+                    }
+                ],
+                "description": "Save or update a category"
+            },
+            {
+                "name": "findById",
+                "returnType": "Optional<Category>",
+                "parameters": [
+                    {
+                        "name": "categoryId",
+                        "type": "String"
+                    }
+                ],
+                "description": "Find category by ID"
+            },
+            {
+                "name": "findAll",
+                "returnType": "List<Category>",
+                "parameters": [],
+                "description": "Find all categories"
+            },
+            {
+                "name": "findByParentCategoryId",
+                "returnType": "List<Category>",
+                "parameters": [
+                    {
+                        "name": "parentCategoryId",
+                        "type": "String"
+                    }
+                ],
+                "description": "Find subcategories by parent category ID"
+            },
+            {
+                "name": "findRootCategories",
+                "returnType": "List<Category>",
+                "parameters": [],
+                "description": "Find all root level categories"
+            },
+            {
+                "name": "deleteById",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "categoryId",
+                        "type": "String"
+                    }
+                ],
+                "description": "Delete category by ID"
+            }
+        ]
+    },
+    {
+        "name": "SearchRepository",
+        "package": "com.gradlemedium200.productcatalog.repository",
+        "type": "repository",
+        "description": "Repository for advanced search and filtering operations using DynamoDB scan operations",
+        "dependencies": ["com.gradlemedium200.productcatalog.model.Product", "com.amazonaws.services.dynamodbv2.datamodeling.DynamoDBMapper"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "dynamoDBMapper",
+                "type": "DynamoDBMapper",
+                "description": "DynamoDB mapper for search operations"
+            }
+        ],
+        "methods": [
+            {
+                "name": "searchProducts",
+                "returnType": "List<Product>",
+                "parameters": [
+                    {
+                        "name": "query",
+                        "type": "String"
+                    },
+                    {
+                        "name": "categoryId",
+                        "type": "String"
+                    },
+                    {
+                        "name": "minPrice",
+                        "type": "BigDecimal"
+                    },
+                    {
+                        "name": "maxPrice",
+                        "type": "BigDecimal"
+                    }
+                ],
+                "description": "Search products with filters"
+            },
+            {
+                "name": "searchByTags",
+                "returnType": "List<Product>",
+                "parameters": [
+                    {
+                        "name": "tags",
+                        "type": "Set<String>"
+                    }
+                ],
+                "description": "Search products by tags"
+            },
+            {
+                "name": "findSimilarProducts",
+                "returnType": "List<Product>",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "String"
+                    },
+                    {
+                        "name": "limit",
+                        "type": "int"
+                    }
+                ],
+                "description": "Find products similar to given product"
+            },
+            {
+                "name": "findTrendingProducts",
+                "returnType": "List<Product>",
+                "parameters": [
+                    {
+                        "name": "limit",
+                        "type": "int"
+                    }
+                ],
+                "description": "Find trending products based on activity"
+            }
+        ]
+    },
+    {
+        "name": "InventoryRepository",
+        "package": "com.gradlemedium200.productcatalog.repository",
+        "type": "repository",
+        "description": "Repository interface for inventory data access operations using DynamoDB",
+        "dependencies": ["com.gradlemedium200.productcatalog.model.Inventory", "com.amazonaws.services.dynamodbv2.datamodeling.DynamoDBMapper"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "dynamoDBMapper",
+                "type": "DynamoDBMapper",
+                "description": "DynamoDB mapper for inventory operations"
+            }
+        ],
+        "methods": [
+            {
+                "name": "save",
+                "returnType": "Inventory",
+                "parameters": [
+                    {
+                        "name": "inventory",
+                        "type": "Inventory"
+                    }
+                ],
+                "description": "Save or update inventory record"
+            },
+            {
+                "name": "findByProductId",
+                "returnType": "Optional<Inventory>",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "String"
+                    }
+                ],
+                "description": "Find inventory by product ID"
+            },
+            {
+                "name": "findByWarehouseId",
+                "returnType": "List<Inventory>",
+                "parameters": [
+                    {
+                        "name": "warehouseId",
+                        "type": "String"
+                    }
+                ],
+                "description": "Find all inventory records for a warehouse"
+            },
+            {
+                "name": "findLowStockItems",
+                "returnType": "List<Inventory>",
+                "parameters": [],
+                "description": "Find items with low stock levels"
+            },
+            {
+                "name": "updateQuantity",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "String"
+                    },
+                    {
+                        "name": "quantityChange",
+                        "type": "int"
+                    }
+                ],
+                "description": "Update inventory quantity for a product"
+            }
+        ]
+    },
+    {
+        "name": "UserActivityRepository",
+        "package": "com.gradlemedium200.productcatalog.repository",
+        "type": "repository",
+        "description": "Repository for tracking user activity data for recommendation engine using DynamoDB",
+        "dependencies": ["com.gradlemedium200.productcatalog.model.UserActivity", "com.amazonaws.services.dynamodbv2.datamodeling.DynamoDBMapper"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "dynamoDBMapper",
+                "type": "DynamoDBMapper",
+                "description": "DynamoDB mapper for user activity operations"
+            }
+        ],
+        "methods": [
+            {
+                "name": "save",
+                "returnType": "UserActivity",
+                "parameters": [
+                    {
+                        "name": "activity",
+                        "type": "UserActivity"
+                    }
+                ],
+                "description": "Save user activity record"
+            },
+            {
+                "name": "findByUserId",
+                "returnType": "List<UserActivity>",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "String"
+                    }
+                ],
+                "description": "Find activities by user ID"
+            },
+            {
+                "name": "findByProductId",
+                "returnType": "List<UserActivity>",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "String"
+                    }
+                ],
+                "description": "Find activities for a specific product"
+            },
+            {
+                "name": "findRecentActivities",
+                "returnType": "List<UserActivity>",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "String"
+                    },
+                    {
+                        "name": "hours",
+                        "type": "int"
+                    }
+                ],
+                "description": "Find recent activities for a user within specified hours"
+            },
+            {
+                "name": "findByActivityType",
+                "returnType": "List<UserActivity>",
+                "parameters": [
+                    {
+                        "name": "activityType",
+                        "type": "String"
+                    }
+                ],
+                "description": "Find activities by type"
+            }
+        ]
+    },
+    {
+        "name": "NotificationService",
+        "package": "com.gradlemedium200.productcatalog.service",
+        "type": "service",
+        "description": "Service for sending notifications via AWS SNS and SQS for product-related events",
+        "dependencies": ["com.gradlemedium200.productcatalog.config.AwsConfig", "com.amazonaws.services.sns.AmazonSNS", "com.amazonaws.services.sqs.AmazonSQS"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "amazonSNS",
+                "type": "AmazonSNS",
+                "description": "SNS client for publishing notifications"
+            },
+            {
+                "name": "amazonSQS",
+                "type": "AmazonSQS",
+                "description": "SQS client for queuing messages"
+            },
+            {
+                "name": "snsTopicArn",
+                "type": "String",
+                "description": "SNS topic ARN"
+            },
+            {
+                "name": "sqsQueueUrl",
+                "type": "String",
+                "description": "SQS queue URL"
+            }
+        ],
+        "methods": [
+            {
+                "name": "sendProductUpdateNotification",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "String"
+                    },
+                    {
+                        "name": "updateType",
+                        "type": "String"
+                    }
+                ],
+                "description": "Send notification when product is updated"
+            },
+            {
+                "name": "sendInventoryAlert",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "String"
+                    },
+                    {
+                        "name": "currentStock",
+                        "type": "int"
+                    }
+                ],
+                "description": "Send alert for low inventory"
+            },
+            {
+                "name": "queueRecommendationUpdate",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "type": "String"
+                    },
+                    {
+                        "name": "activityType",
+                        "type": "String"
+                    }
+                ],
+                "description": "Queue message to update user recommendations"
+            },
+            {
+                "name": "sendPriceChangeNotification",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "String"
+                    },
+                    {
+                        "name": "oldPrice",
+                        "type": "BigDecimal"
+                    },
+                    {
+                        "name": "newPrice",
+                        "type": "BigDecimal"
+                    }
+                ],
+                "description": "Send notification for price changes"
+            }
+        ]
+    },
+    {
+        "name": "ImageService",
+        "package": "com.gradlemedium200.productcatalog.service",
+        "type": "service",
+        "description": "Service for managing product images and S3 storage operations",
+        "dependencies": ["com.gradlemedium200.productcatalog.config.AwsConfig", "com.amazonaws.services.s3.AmazonS3"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "amazonS3",
+                "type": "AmazonS3",
+                "description": "S3 client for image operations"
+            },
+            {
+                "name": "bucketName",
+                "type": "String",
+                "description": "S3 bucket name for image storage"
+            }
+        ],
+        "methods": [
+            {
+                "name": "uploadImage",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "type": "String"
+                    },
+                    {
+                        "name": "imageData",
+                        "type": "byte[]"
+                    },
+                    {
+                        "name": "contentType",
+                        "type": "String"
+                    }
+                ],
+                "description": "Upload product image to S3 and return URL"
+            },
+            {
+                "name": "deleteImage",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "imageUrl",
+                        "type": "String"
+                    }
+                ],
+                "description": "Delete image from S3"
+            },
+            {
+                "name": "generateThumbnail",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "originalImageUrl",
+                        "type": "String"
+                    }
+                ],
+                "description": "Generate thumbnail for product image"
+            },
+            {
+                "name": "getImageMetadata",
+                "returnType": "Map<String, Object>",
+                "parameters": [
+                    {
+                        "name": "imageUrl",
+                        "type": "String"
+                    }
+                ],
+                "description": "Get metadata for an image"
+            }
+        ]
+    }
+]

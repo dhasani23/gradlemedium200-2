@@ -1,0 +1,421 @@
+[
+    {
+        "name": "ApplicationConfig",
+        "package": "com.gradlemedium200.common.config",
+        "type": "configuration",
+        "description": "Main application configuration class with common beans and settings",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "appName",
+                "type": "String",
+                "description": "Application name from configuration"
+            },
+            {
+                "name": "appVersion",
+                "type": "String",
+                "description": "Application version from configuration"
+            },
+            {
+                "name": "environment",
+                "type": "String",
+                "description": "Current environment (dev, test, prod)"
+            }
+        ],
+        "methods": [
+            {
+                "name": "taskExecutor",
+                "returnType": "TaskExecutor",
+                "parameters": [],
+                "description": "Create thread pool task executor bean"
+            },
+            {
+                "name": "restTemplate",
+                "returnType": "RestTemplate",
+                "parameters": [],
+                "description": "Create REST template bean with custom configuration"
+            },
+            {
+                "name": "objectMapper",
+                "returnType": "ObjectMapper",
+                "parameters": [],
+                "description": "Create Jackson ObjectMapper bean with custom settings"
+            },
+            {
+                "name": "messageSource",
+                "returnType": "MessageSource",
+                "parameters": [],
+                "description": "Create message source for internationalization"
+            },
+            {
+                "name": "applicationEventMulticaster",
+                "returnType": "ApplicationEventMulticaster",
+                "parameters": [],
+                "description": "Create asynchronous event multicaster"
+            }
+        ]
+    },
+    {
+        "name": "LoggingConfig",
+        "package": "com.gradlemedium200.common.config",
+        "type": "configuration",
+        "description": "Logging configuration and custom loggers setup",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "logLevel",
+                "type": "String",
+                "description": "Default log level configuration"
+            },
+            {
+                "name": "logPattern",
+                "type": "String",
+                "description": "Log pattern format"
+            },
+            {
+                "name": "logPath",
+                "type": "String",
+                "description": "Log file path"
+            }
+        ],
+        "methods": [
+            {
+                "name": "auditLogger",
+                "returnType": "Logger",
+                "parameters": [],
+                "description": "Create audit logger bean"
+            },
+            {
+                "name": "performanceLogger",
+                "returnType": "Logger",
+                "parameters": [],
+                "description": "Create performance logger bean"
+            },
+            {
+                "name": "securityLogger",
+                "returnType": "Logger",
+                "parameters": [],
+                "description": "Create security logger bean"
+            },
+            {
+                "name": "configureLogLevel",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "loggerName",
+                        "type": "String"
+                    },
+                    {
+                        "name": "level",
+                        "type": "String"
+                    }
+                ],
+                "description": "Dynamically configure log level for specific logger"
+            }
+        ]
+    },
+    {
+        "name": "CacheHelper",
+        "package": "com.gradlemedium200.common.helper",
+        "type": "helper",
+        "description": "Helper class for caching operations and cache management",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "cacheManager",
+                "type": "CacheManager",
+                "description": "Spring cache manager instance"
+            },
+            {
+                "name": "defaultTtl",
+                "type": "long",
+                "description": "Default time-to-live for cache entries"
+            }
+        ],
+        "methods": [
+            {
+                "name": "put",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "cacheName",
+                        "type": "String"
+                    },
+                    {
+                        "name": "key",
+                        "type": "String"
+                    },
+                    {
+                        "name": "value",
+                        "type": "Object"
+                    }
+                ],
+                "description": "Put value into cache with specified key"
+            },
+            {
+                "name": "get",
+                "returnType": "Object",
+                "parameters": [
+                    {
+                        "name": "cacheName",
+                        "type": "String"
+                    },
+                    {
+                        "name": "key",
+                        "type": "String"
+                    }
+                ],
+                "description": "Get value from cache by key"
+            },
+            {
+                "name": "evict",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "cacheName",
+                        "type": "String"
+                    },
+                    {
+                        "name": "key",
+                        "type": "String"
+                    }
+                ],
+                "description": "Evict specific entry from cache"
+            },
+            {
+                "name": "clear",
+                "returnType": "void",
+                "parameters": [
+                    {
+                        "name": "cacheName",
+                        "type": "String"
+                    }
+                ],
+                "description": "Clear all entries from specified cache"
+            },
+            {
+                "name": "getOrCompute",
+                "returnType": "T",
+                "parameters": [
+                    {
+                        "name": "cacheName",
+                        "type": "String"
+                    },
+                    {
+                        "name": "key",
+                        "type": "String"
+                    },
+                    {
+                        "name": "supplier",
+                        "type": "Supplier<T>"
+                    }
+                ],
+                "description": "Get value from cache or compute and cache if not present"
+            }
+        ]
+    },
+    {
+        "name": "SecurityHelper",
+        "package": "com.gradlemedium200.common.helper",
+        "type": "helper",
+        "description": "Helper class for security-related operations like encryption and hashing",
+        "dependencies": [],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "HASH_ALGORITHM",
+                "type": "String",
+                "description": "Default hash algorithm name"
+            },
+            {
+                "name": "ENCRYPTION_ALGORITHM",
+                "type": "String",
+                "description": "Default encryption algorithm name"
+            },
+            {
+                "name": "SALT_LENGTH",
+                "type": "int",
+                "description": "Salt length for password hashing"
+            }
+        ],
+        "methods": [
+            {
+                "name": "hashPassword",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "password",
+                        "type": "String"
+                    },
+                    {
+                        "name": "salt",
+                        "type": "String"
+                    }
+                ],
+                "description": "Hash password with salt using secure algorithm"
+            },
+            {
+                "name": "generateSalt",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Generate random salt for password hashing"
+            },
+            {
+                "name": "verifyPassword",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "password",
+                        "type": "String"
+                    },
+                    {
+                        "name": "hashedPassword",
+                        "type": "String"
+                    },
+                    {
+                        "name": "salt",
+                        "type": "String"
+                    }
+                ],
+                "description": "Verify password against hashed password"
+            },
+            {
+                "name": "encrypt",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "plainText",
+                        "type": "String"
+                    },
+                    {
+                        "name": "key",
+                        "type": "String"
+                    }
+                ],
+                "description": "Encrypt plain text using specified key"
+            },
+            {
+                "name": "decrypt",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "encryptedText",
+                        "type": "String"
+                    },
+                    {
+                        "name": "key",
+                        "type": "String"
+                    }
+                ],
+                "description": "Decrypt encrypted text using specified key"
+            },
+            {
+                "name": "generateApiKey",
+                "returnType": "String",
+                "parameters": [],
+                "description": "Generate secure API key"
+            }
+        ]
+    },
+    {
+        "name": "MessageHelper",
+        "package": "com.gradlemedium200.common.helper",
+        "type": "helper",
+        "description": "Helper class for message formatting and internationalization support",
+        "dependencies": ["com.gradlemedium200.common.util.StringUtil"],
+        "implements": [],
+        "extends": "",
+        "fields": [
+            {
+                "name": "messageSource",
+                "type": "MessageSource",
+                "description": "Spring message source for internationalization"
+            },
+            {
+                "name": "defaultLocale",
+                "type": "Locale",
+                "description": "Default locale for message resolution"
+            }
+        ],
+        "methods": [
+            {
+                "name": "getMessage",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "key",
+                        "type": "String"
+                    }
+                ],
+                "description": "Get message by key using default locale"
+            },
+            {
+                "name": "getMessage",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "key",
+                        "type": "String"
+                    },
+                    {
+                        "name": "locale",
+                        "type": "Locale"
+                    }
+                ],
+                "description": "Get message by key for specific locale"
+            },
+            {
+                "name": "getMessage",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "key",
+                        "type": "String"
+                    },
+                    {
+                        "name": "args",
+                        "type": "Object[]"
+                    }
+                ],
+                "description": "Get formatted message by key with arguments"
+            },
+            {
+                "name": "formatMessage",
+                "returnType": "String",
+                "parameters": [
+                    {
+                        "name": "template",
+                        "type": "String"
+                    },
+                    {
+                        "name": "parameters",
+                        "type": "Map<String, Object>"
+                    }
+                ],
+                "description": "Format message template with named parameters"
+            },
+            {
+                "name": "hasMessage",
+                "returnType": "boolean",
+                "parameters": [
+                    {
+                        "name": "key",
+                        "type": "String"
+                    },
+                    {
+                        "name": "locale",
+                        "type": "Locale"
+                    }
+                ],
+                "description": "Check if message exists for given key and locale"
+            }
+        ]
+    }
+]
